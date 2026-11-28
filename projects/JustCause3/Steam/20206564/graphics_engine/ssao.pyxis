@@ -1,3 +1,5 @@
+use graphics_engine::device::Device;
+
 /// The screen-space ambient-occlusion render pass.
 ///
 /// It maintains a two-slot temporal AO history, blended in when `m_EnableTemporalFilter` is set. The
@@ -33,9 +35,23 @@ pub type SSAOPass {
     /// The "no valid history" lever. When set, it skips the history resolve and weights the temporal
     /// shader fully toward the current AO; the render block clears it after the first apply.
     pub m_FirstPass: bool,
+
+    /// The scale of the pass's working size against the display size, 1 by default.
+    /// [`ResizeTextures`](Self::ResizeTextures) reads it, and nothing else does, so a change takes
+    /// effect at the next resize.
+    #[address(0xA94)]
+    pub m_Resolution: f32,
 }
 impl SSAOPass {
     /// Sets up the render context and enqueues the AO render block onto the active draw list.
     #[address(0x140_1A3_ED0)]
     pub fn Draw(&mut self);
+
+    /// Resizes the pass's targets for a display of `width` by `height` and re-creates their render
+    /// setups: the linearised depth and its mip chain at the display size times
+    /// [`m_Resolution`](Self::m_Resolution), and the occlusion, its blur, and the temporal history at
+    /// half of that on each axis. Called from `CRenderEngine::ResizeTextures`. Returns whether every
+    /// resize succeeded.
+    #[address(0x140_175_570)]
+    pub fn ResizeTextures(&mut self, device: *mut Device, width: i32, height: i32) -> bool;
 }
