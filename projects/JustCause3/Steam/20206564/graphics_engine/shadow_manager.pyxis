@@ -43,6 +43,10 @@ pub type CascadeData {
 /// an unscheduled cascade keeps its previous fit and contents.
 #[min_size(0x6208)]
 pub type ShadowManager {
+    /// How many spot-light shadow slices each frame parity's table holds; see
+    /// [`GetSpotlightTextureIndex`](Self::GetSpotlightTextureIndex).
+    pub const SPOT_SHADOW_SLOTS: i32 = 8,
+
     /// The settings-side enable flag. The per-frame [`UpdateRender`](Self::UpdateRender)
     /// syncs the engine to it via [`SetEnabled`](Self::SetEnabled) whenever it differs
     /// from the live state -- the graphics-menu path for toggling shadows.
@@ -199,6 +203,14 @@ impl ShadowManager {
     /// [`UpdateRender`](Self::UpdateRender).
     #[address(0x140_18A_7D0)]
     pub fn SetActiveShadowPassCount(&mut self, count: i32);
+
+    /// The atlas slice of the `index`-th shadow-casting spot light, for the current frame parity:
+    /// one entry of a table of [`SPOT_SHADOW_SLOTS`](Self::SPOT_SHADOW_SLOTS) per parity. `index`
+    /// is not checked; `CLightManager::SetupLightingData` passes a running count of the spot lights
+    /// flagged as shadow casters and uses the result to index the lighting constants' per-slice
+    /// rows.
+    #[address(0x140_177_3B0)]
+    pub fn GetSpotlightTextureIndex(&self, ctx: *const RenderContext, index: i32) -> u32;
 
     /// Settles the update pattern for `cascade_count` cascades and `spot_count` spot shadows.
     /// `levels` arrives holding each cascade's default update level (`{0, 1, 2, 3, 3, 3}`, baked
