@@ -87,6 +87,15 @@ pub type ShadowManager {
     #[address(0x2_468)]
     pub m_CascadeUpdateLevels: [i32; 6],
 
+    /// A hash of the cascade count, the spot count, and the cascades' default update levels that the
+    /// current update pattern was computed for. `EnsureUpdatePatternUpToDate`, called from
+    /// [`SetActiveShadowPassCount`](Self::SetActiveShadowPassCount), recomputes the hash each frame
+    /// and, when it differs, stores it, rebuilds the pattern through
+    /// [`PickUpdatePattern`](Self::PickUpdatePattern), and marks every cascade and spot for a full
+    /// refresh. A computed hash is always odd.
+    #[address(0x2_5FC)]
+    pub m_CascadeUpdatePatternHash: i32,
+
     /// The global sun-shadow transparency (0 = opaque shadows, 1 = no shadows), registered as the
     /// console variable `"Dev|Graphics|Shadows|Transparency"` and defaulting to 0.
     /// [`GetShadowFade`](Self::GetShadowFade) returns it while the shadow system is enabled.
@@ -190,4 +199,15 @@ impl ShadowManager {
     /// [`UpdateRender`](Self::UpdateRender).
     #[address(0x140_18A_7D0)]
     pub fn SetActiveShadowPassCount(&mut self, count: i32);
+
+    /// Settles the update pattern for `cascade_count` cascades and `spot_count` spot shadows.
+    /// `levels` arrives holding each cascade's default update level (`{0, 1, 2, 3, 3, 3}`, baked
+    /// into the caller) and leaves clamped so that no cascade refreshes more often than the one
+    /// before it and none exceeds level 5. `delays` receives each cascade's phase within its
+    /// interval, chosen so the refreshes of the outer cascades do not land on one frame; the
+    /// function tries two staggerings and falls back to no delays. The caller copies both arrays
+    /// into the slice allocator ([`m_CascadeUpdateLevels`](Self::m_CascadeUpdateLevels) and the
+    /// delays after it). Returns whether a staggering fit the atlas's slices.
+    #[address(0x140_18A_3E0)]
+    pub fn PickUpdatePattern(&self, cascade_count: i32, spot_count: i32, levels: *mut i32, delays: *mut i32) -> bool;
 }
