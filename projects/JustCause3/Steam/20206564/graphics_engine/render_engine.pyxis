@@ -587,6 +587,22 @@ pub fn TextureCacheGetTexture(cache: *mut TextureCache, holder: *mut void, path:
 /// family resolves shader holders from.
 pub type ShaderCache;
 
+/// Looks a vertex program up in `cache` by its name's hash and binds it to `holder` (a
+/// `CVertexProgramHolder`), releasing whatever the holder held before. Returns the
+/// `EShaderCacheResult`.
+#[address(0x141_96B_6F0)]
+pub fn ShaderCacheGetVertexProgram(cache: *mut ShaderCache, holder: *mut void, name: *const u8) -> i32;
+
+/// The fragment-program counterpart of [`ShaderCacheGetVertexProgram`], binding a
+/// `CFragmentProgramHolder`.
+#[address(0x141_96B_780)]
+pub fn ShaderCacheGetFragmentProgram(cache: *mut ShaderCache, holder: *mut void, name: *const u8) -> i32;
+
+/// The geometry-program counterpart of [`ShaderCacheGetVertexProgram`], binding a
+/// `CGeometryProgramHolder`.
+#[address(0x141_96B_8A0)]
+pub fn ShaderCacheGetGeometryProgram(cache: *mut ShaderCache, holder: *mut void, name: *const u8) -> i32;
+
 /// The resource-creation context (`NGraphicsEngine::SResourceContext`) handed to render-block
 /// types' `Create`/`Destroy`/`Recreate`: the graphics device plus the texture and shader caches.
 /// The render engine embeds one ([`RenderEngine::m_ResourceContext`]) that every type registration

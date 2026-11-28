@@ -643,11 +643,30 @@ impl RenderBlockBark {
 }
 
 /// The bark render block *type* (`NGraphicsEngine::CRenderBlockBark::CRenderBlockBarkType`).
-pub type RenderBlockBarkType;
+/// `CRenderBlockFactory::PostInitializeFixup3D` allocates it, stores it in the singleton, calls its
+/// [`Create`](Self::Create), and registers it with the factory.
+#[singleton(0x142_ED7_3D8), size(0x1E0)]
+pub type RenderBlockBarkType {
+    /// The type's vertex declarations, in the order [`Create`](Self::Create) fills them: the
+    /// per-vertex colour declaration, its hardware-instanced counterpart, the per-vertex shadow
+    /// declaration, and its hardware-instanced counterpart.
+    #[address(0x180)]
+    pub m_VertexDeclarations: [*mut HVertexDeclaration_t; 4],
+}
 impl RenderBlockBarkType {
-    /// Creates the type's GPU resources ([`RenderBlockTypeBase::Create`](graphics_engine::render_engine::RenderBlockTypeBase::Create)).
+    /// Creates the type's GPU resources ([`RenderBlockTypeBase::Create`](graphics_engine::render_engine::RenderBlockTypeBase::Create)):
+    /// registers an environment-parameter callback that captures the type
+    /// ([`EnvironmentGfxManager::RegisterCallbackForParameter`](environment::EnvironmentGfxManager::RegisterCallbackForParameter)),
+    /// binds every shader holder through the `ShaderCacheGet*Program` family, creates the four
+    /// [`m_VertexDeclarations`](Self::m_VertexDeclarations) from element arrays it assembles on its
+    /// stack (the two hardware-instanced ones share one per-instance array), and creates the
+    /// sampler states through [`SetupSamplerState`](Self::SetupSamplerState).
     #[address(0x140_152_DF0)]
     pub fn Create(&mut self, resource_context: *const ResourceContext);
+
+    /// Creates the type's sampler states.
+    #[address(0x140_102_E20)]
+    pub fn SetupSamplerState(&mut self, resource_context: *const ResourceContext);
 
     /// Binds the per-pass constant buffers (the `IRenderBlockType::SetupConstantBuffers` override): the global
     /// `m_VPGlobals`/`m_FPGlobals` at `cb0`, with the fragment `cb2` sized for the bark material
@@ -659,8 +678,34 @@ impl RenderBlockBarkType {
 /// The foliage render block *type* (`NGraphicsEngine::CRenderBlockFoliage::CRenderBlockFoliageType`).
 /// IDA labels its `Setup` as `CRenderBlockTypeWindow::Setup`; the vtable
 /// and body (the wind and interaction parameter upload) identify it.
-pub type RenderBlockFoliageType;
+///
+/// `CRenderBlockFactory::PostInitializeFixup3D` allocates it, stores it in the singleton, calls its
+/// [`Create`](Self::Create), and registers it with the factory.
+#[singleton(0x142_ED7_488), size(0x2E0)]
+pub type RenderBlockFoliageType {
+    /// The type's vertex declarations: the per-vertex colour, shadow, and reflective-shadow
+    /// declarations, then the hardware-instanced counterpart of each in the same order.
+    #[address(0x220)]
+    pub m_VertexDeclarations: [*mut HVertexDeclaration_t; 6],
+}
 impl RenderBlockFoliageType {
+    /// Creates the type's GPU resources ([`RenderBlockTypeBase::Create`](graphics_engine::render_engine::RenderBlockTypeBase::Create)):
+    /// registers an environment-parameter callback that captures the type
+    /// ([`EnvironmentGfxManager::RegisterCallbackForParameter`](environment::EnvironmentGfxManager::RegisterCallbackForParameter)),
+    /// binds the wind noise texture
+    /// ([`TextureCacheGetTexture`](graphics_engine::render_engine::TextureCacheGetTexture)) and
+    /// every shader holder through the `ShaderCacheGet*Program` family, creates the six
+    /// [`m_VertexDeclarations`](Self::m_VertexDeclarations) from element arrays it assembles on its
+    /// stack (the three hardware-instanced ones share one per-instance array), creates the sampler
+    /// states through [`SetupSamplerState`](Self::SetupSamplerState), and latches whether the video
+    /// card is one vendor's.
+    #[address(0x140_154_630)]
+    pub fn Create(&mut self, resource_context: *const ResourceContext);
+
+    /// Creates the type's sampler states.
+    #[address(0x140_10C_E90)]
+    pub fn SetupSamplerState(&mut self, resource_context: *const ResourceContext);
+
     /// Binds the per-pass constant buffers (the `IRenderBlockType::SetupConstantBuffers` override): `m_VPGlobals` at vertex
     /// `cb0`, a vertex `cb2`, and `m_FPGlobals` at fragment `cb0`.
     #[address(0x140_10C_B00)]
