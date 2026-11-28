@@ -478,10 +478,26 @@ pub type D3D11Viewport {
 }
 
 /// A render-target configuration a pass draws into: the output views bound via `OMSetRenderTargets`,
-/// and optionally a fixed viewport. Applied by [`SetRenderSetup`]. Partial: only the viewport fields
-/// are mapped; the type extends past them (`min_size` is the 8-aligned bound just past the last field).
+/// and optionally a fixed viewport. Applied by [`SetRenderSetup`]. Partial: the unordered-access
+/// outputs between the colour targets and their count are not mapped, and the type extends past the
+/// viewport (`min_size` is the 8-aligned bound just past the last field).
 #[min_size(0xF8)]
 pub type HRenderSetup_t {
+    /// The depth-stencil target, whose [`m_DSV`](Texture::m_DSV) [`SetRenderSetup`] binds; null for a
+    /// setup without depth.
+    #[address(0x0)]
+    pub m_DepthTexture: *mut Texture,
+
+    /// The colour targets, whose [`m_RTV`](Texture::m_RTV)s [`SetRenderSetup`] binds in order; the
+    /// first [`m_ColorTextureCount`](Self::m_ColorTextureCount) entries are live. The first colour
+    /// target sizes the synthesized viewport, and the depth target does when there is none.
+    #[address(0x8)]
+    pub m_ColorTextures: [*mut Texture; 8],
+
+    /// How many entries of [`m_ColorTextures`](Self::m_ColorTextures) the setup binds.
+    #[address(0xC8)]
+    pub m_ColorTextureCount: u32,
+
     /// When set, [`SetRenderSetup`] applies [`m_Viewport`](Self::m_Viewport) as the
     /// rasterizer viewport; when clear, it synthesizes a viewport covering the full render target.
     #[address(0xD8)]
