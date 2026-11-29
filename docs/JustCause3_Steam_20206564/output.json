@@ -41682,6 +41682,81 @@
         "line": 97
       }
     },
+    "environment::EnvironmentGfxManager": {
+      "path": "environment::EnvironmentGfxManager",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The environment graphics manager (`CEnvironmentGfxManager`), which blends the environment's\n graphics parameters and hands each to the callbacks registered for it. Opaque.",
+        "fields": [],
+        "associated_functions": [
+          {
+            "visibility": "public",
+            "name": "RegisterCallbackForParameter",
+            "doc": " Registers `callback` (a `std::tr1::function<void(const float*)>`, copied) to receive the\n parameter whose name hashes to `parameter` whenever the manager publishes it, under the\n `EEGMBlendMode` `blend_mode`. The render block types whose shaders take an environment\n parameter register one from their `Create`, capturing the type object.",
+            "body": {
+              "type": "address",
+              "address": 5369554320
+            },
+            "arguments": [
+              {
+                "type": "mut_self"
+              },
+              {
+                "type": "field",
+                "name": "parameter",
+                "type_ref": {
+                  "type": "raw",
+                  "path": "u32"
+                }
+              },
+              {
+                "type": "field",
+                "name": "callback",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "void"
+                  }
+                }
+              },
+              {
+                "type": "field",
+                "name": "blend_mode",
+                "type_ref": {
+                  "type": "raw",
+                  "path": "i32"
+                }
+              }
+            ],
+            "return_type": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "calling_convention": "system",
+            "source": {
+              "file_index": 34,
+              "line": 113
+            }
+          }
+        ],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 34,
+        "line": 106
+      }
+    },
     "environment::LandscapeManager": {
       "path": "environment::LandscapeManager",
       "visibility": "public",
@@ -97868,7 +97943,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1236
+              "line": 1252
             }
           },
           {
@@ -97885,7 +97960,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1236
+              "line": 1252
             }
           },
           {
@@ -97914,7 +97989,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1228
+              "line": 1244
             }
           }
         ],
@@ -97929,7 +98004,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1232
+        "line": 1248
       }
     },
     "graphics_engine::graphics_engine::D3D11Viewport": {
@@ -98088,7 +98163,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1017
+        "line": 1033
       }
     },
     "graphics_engine::graphics_engine::EffectInfo": {
@@ -98387,7 +98462,7 @@
             "doc": " The result is available and the interval was continuous.",
             "source": {
               "file_index": 53,
-              "line": 521
+              "line": 537
             }
           },
           {
@@ -98396,7 +98471,7 @@
             "doc": " The result is available but the interval was disjoint; timestamps taken inside it are\n unreliable.",
             "source": {
               "file_index": 53,
-              "line": 524
+              "line": 540
             }
           },
           {
@@ -98405,7 +98480,7 @@
             "doc": " The result is not yet available.",
             "source": {
               "file_index": 53,
-              "line": 526
+              "line": 542
             }
           }
         ],
@@ -98418,7 +98493,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 519
+        "line": 535
       }
     },
     "graphics_engine::graphics_engine::GraphicsEngine": {
@@ -100504,7 +100579,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1027
+              "line": 1043
             }
           },
           {
@@ -100532,7 +100607,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1032
+              "line": 1048
             }
           },
           {
@@ -100552,7 +100627,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1036
+              "line": 1052
             }
           },
           {
@@ -100572,7 +100647,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1040
+              "line": 1056
             }
           },
           {
@@ -100606,7 +100681,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1044
+              "line": 1060
             }
           },
           {
@@ -100653,7 +100728,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1050
+              "line": 1066
             }
           },
           {
@@ -100719,7 +100794,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1070
+              "line": 1086
             }
           },
           {
@@ -100747,7 +100822,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1078
+              "line": 1094
             }
           },
           {
@@ -100809,7 +100884,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1088
+              "line": 1104
             }
           },
           {
@@ -100883,7 +100958,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1098
+              "line": 1114
             }
           },
           {
@@ -100938,7 +101013,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1108
+              "line": 1124
             }
           },
           {
@@ -100980,7 +101055,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1116
+              "line": 1132
             }
           },
           {
@@ -101014,7 +101089,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1124
+              "line": 1140
             }
           },
           {
@@ -101064,7 +101139,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1134
+              "line": 1150
             }
           },
           {
@@ -101106,7 +101181,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1143
+              "line": 1159
             }
           },
           {
@@ -101154,7 +101229,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1150
+              "line": 1166
             }
           },
           {
@@ -101188,7 +101263,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1158
+              "line": 1174
             }
           }
         ],
@@ -101232,7 +101307,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1167
+              "line": 1183
             }
           },
           {
@@ -101253,7 +101328,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1168
+              "line": 1184
             }
           },
           {
@@ -101270,7 +101345,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1169
+              "line": 1185
             }
           },
           {
@@ -101287,7 +101362,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1170
+              "line": 1186
             }
           },
           {
@@ -101304,7 +101379,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1171
+              "line": 1187
             }
           },
           {
@@ -101321,7 +101396,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1172
+              "line": 1188
             }
           },
           {
@@ -101338,7 +101413,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1173
+              "line": 1189
             }
           },
           {
@@ -101355,7 +101430,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1174
+              "line": 1190
             }
           },
           {
@@ -101372,7 +101447,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1175
+              "line": 1191
             }
           },
           {
@@ -101393,7 +101468,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1178
+              "line": 1194
             }
           },
           {
@@ -101410,7 +101485,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1178
+              "line": 1194
             }
           },
           {
@@ -101427,7 +101502,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1179
+              "line": 1195
             }
           },
           {
@@ -101444,7 +101519,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1180
+              "line": 1196
             }
           },
           {
@@ -101465,7 +101540,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1183
+              "line": 1199
             }
           },
           {
@@ -101482,7 +101557,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1183
+              "line": 1199
             }
           },
           {
@@ -101499,7 +101574,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1184
+              "line": 1200
             }
           },
           {
@@ -101516,7 +101591,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1185
+              "line": 1201
             }
           },
           {
@@ -101537,7 +101612,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1165
+              "line": 1181
             }
           }
         ],
@@ -101552,7 +101627,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1166
+        "line": 1182
       }
     },
     "graphics_engine::graphics_engine::HContext_t": {
@@ -101739,7 +101814,7 @@
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " A render-target configuration a pass draws into: the output views bound via `OMSetRenderTargets`,\n and optionally a fixed viewport. Applied by [`SetRenderSetup`]. Partial: only the viewport fields\n are mapped; the type extends past them (`min_size` is the 8-aligned bound just past the last field).",
+        "doc": " A render-target configuration a pass draws into: the output views bound via `OMSetRenderTargets`,\n and optionally a fixed viewport. Applied by [`SetRenderSetup`]. Partial: the unordered-access\n outputs between the colour targets and their count are not mapped, and the type extends past the\n viewport (`min_size` is the 8-aligned bound just past the last field).",
         "doc_links": [
           {
             "text": "SetRenderSetup",
@@ -101750,8 +101825,140 @@
         ],
         "fields": [
           {
+            "visibility": "public",
+            "name": "m_DepthTexture",
+            "doc": " The depth-stencil target, whose [`m_DSV`](Texture::m_DSV) [`SetRenderSetup`] binds; null for a\n setup without depth.",
+            "doc_links": [
+              {
+                "text": "Texture::m_DSV",
+                "target_kind": "item",
+                "path": "graphics_engine::texture::Texture",
+                "anchor": "field-m_DSV"
+              },
+              {
+                "text": "SetRenderSetup",
+                "target_kind": "module",
+                "path": "graphics_engine::graphics_engine",
+                "anchor": "func-SetRenderSetup"
+              }
+            ],
+            "type_ref": {
+              "type": "mut_pointer",
+              "inner": {
+                "type": "raw",
+                "path": "graphics_engine::texture::Texture"
+              }
+            },
+            "offset": 0,
+            "size": 8,
+            "alignment": 8,
+            "is_base": false,
+            "source": {
+              "file_index": 53,
+              "line": 489
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_ColorTextures",
+            "doc": " The colour targets, whose [`m_RTV`](Texture::m_RTV)s [`SetRenderSetup`] binds in order; the\n first [`m_ColorTextureCount`](Self::m_ColorTextureCount) entries are live. The first colour\n target sizes the synthesized viewport, and the depth target does when there is none.",
+            "doc_links": [
+              {
+                "text": "Texture::m_RTV",
+                "target_kind": "item",
+                "path": "graphics_engine::texture::Texture",
+                "anchor": "field-m_RTV"
+              },
+              {
+                "text": "SetRenderSetup",
+                "target_kind": "module",
+                "path": "graphics_engine::graphics_engine",
+                "anchor": "func-SetRenderSetup"
+              },
+              {
+                "text": "Self::m_ColorTextureCount",
+                "target_kind": "item",
+                "path": "graphics_engine::graphics_engine::HRenderSetup_t",
+                "anchor": "field-m_ColorTextureCount"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "mut_pointer",
+                "inner": {
+                  "type": "raw",
+                  "path": "graphics_engine::texture::Texture"
+                }
+              },
+              "size": 8
+            },
+            "offset": 8,
+            "size": 64,
+            "alignment": 8,
+            "is_base": false,
+            "source": {
+              "file_index": 53,
+              "line": 495
+            }
+          },
+          {
             "visibility": "private",
-            "name": "_field_0",
+            "name": "_field_48",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "Self::m_ColorTextures",
+                "target_kind": "item",
+                "path": "graphics_engine::graphics_engine::HRenderSetup_t",
+                "anchor": "field-m_ColorTextures"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 128
+            },
+            "offset": 72,
+            "size": 128,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 53,
+              "line": 499
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_ColorTextureCount",
+            "doc": " How many entries of [`m_ColorTextures`](Self::m_ColorTextures) the setup binds.",
+            "doc_links": [
+              {
+                "text": "Self::m_ColorTextures",
+                "target_kind": "item",
+                "path": "graphics_engine::graphics_engine::HRenderSetup_t",
+                "anchor": "field-m_ColorTextures"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "u32"
+            },
+            "offset": 200,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 53,
+              "line": 499
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_cc",
             "doc": null,
             "doc_links": [
               {
@@ -101773,15 +101980,15 @@
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 216
+              "size": 12
             },
-            "offset": 0,
-            "size": 216,
+            "offset": 204,
+            "size": 12,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 488
+              "line": 504
             }
           },
           {
@@ -101812,7 +102019,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 488
+              "line": 504
             }
           },
           {
@@ -101841,7 +102048,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 493
+              "line": 509
             }
           },
           {
@@ -101866,7 +102073,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 493
+              "line": 509
             }
           },
           {
@@ -101910,7 +102117,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 484
+        "line": 485
       }
     },
     "graphics_engine::graphics_engine::HTexture_t": {
@@ -101934,7 +102141,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 497
+        "line": 513
       }
     },
     "graphics_engine::graphics_engine::HTimeStampDisjointQuery_t": {
@@ -101958,7 +102165,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 515
+        "line": 531
       }
     },
     "graphics_engine::graphics_engine::HTimeStampQuery_t": {
@@ -101982,7 +102189,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 510
+        "line": 526
       }
     },
     "graphics_engine::graphics_engine::HVertexDeclaration_t": {
@@ -102220,7 +102427,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1239
+              "line": 1255
             }
           }
         ],
@@ -102293,7 +102500,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 53,
-              "line": 1262
+              "line": 1278
             }
           }
         ],
@@ -102310,7 +102517,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1249
+        "line": 1265
       }
     },
     "graphics_engine::graphics_engine::OccluderCollectionManager::CULLING_CAMERA_OFFSET": {
@@ -102346,7 +102553,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1254
+        "line": 1270
       }
     },
     "graphics_engine::graphics_engine::RenderContext": {
@@ -102423,7 +102630,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 650
+              "line": 666
             }
           },
           {
@@ -102478,7 +102685,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 650
+              "line": 666
             }
           },
           {
@@ -102509,7 +102716,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 657
+              "line": 673
             }
           },
           {
@@ -102546,7 +102753,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 667
+              "line": 683
             }
           },
           {
@@ -102570,7 +102777,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 674
+              "line": 690
             }
           },
           {
@@ -102611,7 +102818,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 681
+              "line": 697
             }
           },
           {
@@ -102648,7 +102855,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 681
+              "line": 697
             }
           },
           {
@@ -102689,7 +102896,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 690
+              "line": 706
             }
           },
           {
@@ -102726,7 +102933,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 690
+              "line": 706
             }
           },
           {
@@ -102755,7 +102962,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 701
+              "line": 717
             }
           },
           {
@@ -102780,7 +102987,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 701
+              "line": 717
             }
           },
           {
@@ -102815,7 +103022,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 708
+              "line": 724
             }
           },
           {
@@ -102850,7 +103057,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 713
+              "line": 729
             }
           },
           {
@@ -102881,7 +103088,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 713
+              "line": 729
             }
           },
           {
@@ -102916,7 +103123,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 718
+              "line": 734
             }
           },
           {
@@ -102947,7 +103154,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 718
+              "line": 734
             }
           },
           {
@@ -102978,7 +103185,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 723
+              "line": 739
             }
           },
           {
@@ -102995,7 +103202,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 728
+              "line": 744
             }
           },
           {
@@ -103012,7 +103219,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 733
+              "line": 749
             }
           },
           {
@@ -103029,7 +103236,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 737
+              "line": 753
             }
           },
           {
@@ -103063,7 +103270,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 742
+              "line": 758
             }
           },
           {
@@ -103083,7 +103290,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 748
+              "line": 764
             }
           },
           {
@@ -103103,7 +103310,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 754
+              "line": 770
             }
           },
           {
@@ -103131,7 +103338,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 761
+              "line": 777
             }
           },
           {
@@ -103151,7 +103358,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 766
+              "line": 782
             }
           },
           {
@@ -103179,7 +103386,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 773
+              "line": 789
             }
           },
           {
@@ -103207,7 +103414,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 781
+              "line": 797
             }
           },
           {
@@ -103227,7 +103434,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 784
+              "line": 800
             }
           },
           {
@@ -103247,7 +103454,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 788
+              "line": 804
             }
           },
           {
@@ -103275,7 +103482,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 793
+              "line": 809
             }
           },
           {
@@ -103304,7 +103511,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 799
+              "line": 815
             }
           },
           {
@@ -103332,7 +103539,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 799
+              "line": 815
             }
           },
           {
@@ -103352,7 +103559,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 803
+              "line": 819
             }
           },
           {
@@ -103373,7 +103580,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 806
+              "line": 822
             }
           },
           {
@@ -103390,7 +103597,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 806
+              "line": 822
             }
           },
           {
@@ -103411,7 +103618,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 812
+              "line": 828
             }
           },
           {
@@ -103428,7 +103635,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 812
+              "line": 828
             }
           },
           {
@@ -103449,7 +103656,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 816
+              "line": 832
             }
           },
           {
@@ -103466,7 +103673,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 816
+              "line": 832
             }
           },
           {
@@ -103483,7 +103690,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 820
+              "line": 836
             }
           },
           {
@@ -103508,7 +103715,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 827
+              "line": 843
             }
           },
           {
@@ -103543,7 +103750,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 836
+              "line": 852
             }
           },
           {
@@ -103572,7 +103779,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 843
+              "line": 859
             }
           },
           {
@@ -103600,7 +103807,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 843
+              "line": 859
             }
           },
           {
@@ -103639,7 +103846,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 853
+              "line": 869
             }
           },
           {
@@ -103667,7 +103874,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 860
+              "line": 876
             }
           },
           {
@@ -103687,7 +103894,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 866
+              "line": 882
             }
           },
           {
@@ -103707,7 +103914,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 873
+              "line": 889
             }
           },
           {
@@ -103753,7 +103960,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 884
+              "line": 900
             }
           },
           {
@@ -103781,7 +103988,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 889
+              "line": 905
             }
           },
           {
@@ -103801,7 +104008,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 894
+              "line": 910
             }
           },
           {
@@ -103826,7 +104033,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 903
+              "line": 919
             }
           },
           {
@@ -103847,7 +104054,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 908
+              "line": 924
             }
           },
           {
@@ -103867,7 +104074,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 908
+              "line": 924
             }
           },
           {
@@ -103884,7 +104091,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 915
+              "line": 931
             }
           },
           {
@@ -103901,7 +104108,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 921
+              "line": 937
             }
           },
           {
@@ -103918,7 +104125,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 926
+              "line": 942
             }
           },
           {
@@ -103943,7 +104150,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 931
+              "line": 947
             }
           },
           {
@@ -103968,7 +104175,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 937
+              "line": 953
             }
           },
           {
@@ -103985,7 +104192,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 941
+              "line": 957
             }
           },
           {
@@ -104002,7 +104209,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 945
+              "line": 961
             }
           },
           {
@@ -104019,7 +104226,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 949
+              "line": 965
             }
           },
           {
@@ -104049,7 +104256,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 956
+              "line": 972
             }
           },
           {
@@ -104083,7 +104290,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 964
+              "line": 980
             }
           },
           {
@@ -104113,7 +104320,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 964
+              "line": 980
             }
           },
           {
@@ -104143,7 +104350,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 972
+              "line": 988
             }
           },
           {
@@ -104173,7 +104380,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 978
+              "line": 994
             }
           },
           {
@@ -104202,7 +104409,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 986
+              "line": 1002
             }
           },
           {
@@ -104219,7 +104426,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 990
+              "line": 1006
             }
           },
           {
@@ -104244,7 +104451,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 995
+              "line": 1011
             }
           },
           {
@@ -104273,7 +104480,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1001
+              "line": 1017
             }
           },
           {
@@ -104298,7 +104505,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1001
+              "line": 1017
             }
           },
           {
@@ -104333,7 +104540,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1008
+              "line": 1024
             }
           },
           {
@@ -104367,7 +104574,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1008
+              "line": 1024
             }
           },
           {
@@ -104387,7 +104594,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1012
+              "line": 1028
             }
           }
         ],
@@ -104402,7 +104609,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 640
+        "line": 656
       }
     },
     "graphics_engine::graphics_engine::RenderContextFlags": {
@@ -104432,7 +104639,7 @@
             "doc": " The camera is underwater. The depth-of-field composite selects its underwater shader family\n when set.",
             "source": {
               "file_index": 53,
-              "line": 617
+              "line": 633
             }
           },
           {
@@ -104441,7 +104648,7 @@
             "doc": " Soft particles are enabled, copied from the graphics engine.",
             "source": {
               "file_index": 53,
-              "line": 619
+              "line": 635
             }
           },
           {
@@ -104450,7 +104657,7 @@
             "doc": " Point-light specular is enabled, copied from the graphics engine.",
             "source": {
               "file_index": 53,
-              "line": 621
+              "line": 637
             }
           },
           {
@@ -104459,7 +104666,7 @@
             "doc": " The render engine's indoor flag.",
             "source": {
               "file_index": 53,
-              "line": 623
+              "line": 639
             }
           },
           {
@@ -104468,7 +104675,7 @@
             "doc": " The render engine's wireframe flag.",
             "source": {
               "file_index": 53,
-              "line": 625
+              "line": 641
             }
           },
           {
@@ -104477,7 +104684,7 @@
             "doc": " Set when all four sun backlight and shadow diffuse/specular multipliers exceed `0.001`.",
             "source": {
               "file_index": 53,
-              "line": 627
+              "line": 643
             }
           },
           {
@@ -104494,7 +104701,7 @@
             ],
             "source": {
               "file_index": 53,
-              "line": 633
+              "line": 649
             }
           }
         ],
@@ -104506,7 +104713,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 614
+        "line": 630
       }
     },
     "graphics_engine::graphics_engine::RenderFrameCounters": {
@@ -104546,7 +104753,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1201
+              "line": 1217
             }
           },
           {
@@ -104563,7 +104770,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1202
+              "line": 1218
             }
           },
           {
@@ -104580,7 +104787,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 1203
+              "line": 1219
             }
           }
         ],
@@ -104598,7 +104805,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1196
+        "line": 1212
       }
     },
     "graphics_engine::graphics_engine::RenderFrameCounters::RING_SIZE": {
@@ -104621,7 +104828,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1199
+        "line": 1215
       }
     },
     "graphics_engine::graphics_engine::SInstancedVertexElement": {
@@ -104959,7 +105166,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 602
+              "line": 618
             }
           },
           {
@@ -104976,7 +105183,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 603
+              "line": 619
             }
           },
           {
@@ -104993,7 +105200,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 604
+              "line": 620
             }
           },
           {
@@ -105014,7 +105221,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 606
+              "line": 622
             }
           },
           {
@@ -105035,7 +105242,7 @@
             "is_base": false,
             "source": {
               "file_index": 53,
-              "line": 608
+              "line": 624
             }
           }
         ],
@@ -105050,7 +105257,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 596
+        "line": 612
       }
     },
     "graphics_engine::graphics_engine::draw_start_time": {
@@ -105084,7 +105291,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1220
+        "line": 1236
       }
     },
     "graphics_engine::graphics_engine::graphics_params": {
@@ -105104,7 +105311,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1189
+        "line": 1205
       }
     },
     "graphics_engine::graphics_engine::previous_render_context_frame_index": {
@@ -105138,7 +105345,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1216
+        "line": 1232
       }
     },
     "graphics_engine::graphics_engine::render_frame_counters": {
@@ -105158,7 +105365,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1207
+        "line": 1223
       }
     },
     "graphics_engine::graphics_engine::render_frame_index": {
@@ -105191,7 +105398,7 @@
       },
       "source": {
         "file_index": 53,
-        "line": 1212
+        "line": 1228
       }
     },
     "graphics_engine::light_manager::LightManager": {
@@ -113635,7 +113842,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1195
+              "line": 1240
             }
           }
         ],
@@ -113649,7 +113856,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1191
+        "line": 1236
       }
     },
     "graphics_engine::render_block::Matrix3x4": {
@@ -113754,7 +113961,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1376
+              "line": 1421
             }
           },
           {
@@ -113791,7 +113998,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1376
+              "line": 1421
             }
           },
           {
@@ -113826,7 +114033,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1383
+              "line": 1428
             }
           },
           {
@@ -113857,7 +114064,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1383
+              "line": 1428
             }
           },
           {
@@ -113898,7 +114105,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1391
+              "line": 1436
             }
           },
           {
@@ -113935,7 +114142,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1391
+              "line": 1436
             }
           }
         ],
@@ -114033,7 +114240,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1422
+              "line": 1467
             }
           },
           {
@@ -114107,7 +114314,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1444
+              "line": 1489
             }
           }
         ],
@@ -114121,7 +114328,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1370
+        "line": 1415
       }
     },
     "graphics_engine::render_block::NvWaterHighEndRenderBlockType": {
@@ -114171,7 +114378,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1469
+              "line": 1514
             }
           },
           {
@@ -114188,7 +114395,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1469
+              "line": 1514
             }
           },
           {
@@ -114217,7 +114424,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1474
+              "line": 1519
             }
           },
           {
@@ -114245,7 +114452,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1474
+              "line": 1519
             }
           },
           {
@@ -114273,7 +114480,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1479
+              "line": 1524
             }
           },
           {
@@ -114301,7 +114508,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1484
+              "line": 1529
             }
           },
           {
@@ -114335,7 +114542,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1491
+              "line": 1536
             }
           },
           {
@@ -114363,7 +114570,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1496
+              "line": 1541
             }
           }
         ],
@@ -114378,7 +114585,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1465
+        "line": 1510
       }
     },
     "graphics_engine::render_block::RBIInfo": {
@@ -114529,7 +114736,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1597
+              "line": 1642
             }
           }
         ],
@@ -114543,7 +114750,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1579
+        "line": 1624
       }
     },
     "graphics_engine::render_block::RenderBlockAtmosphericScattering": {
@@ -115052,24 +115259,141 @@
     "graphics_engine::render_block::RenderBlockBarkType": {
       "path": "graphics_engine::render_block::RenderBlockBarkType",
       "visibility": "public",
-      "size": 0,
+      "size": 480,
       "alignment": 8,
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " The bark render block *type* (`NGraphicsEngine::CRenderBlockBark::CRenderBlockBarkType`).",
-        "fields": [],
+        "doc": " The bark render block *type* (`NGraphicsEngine::CRenderBlockBark::CRenderBlockBarkType`).\n `CRenderBlockFactory::PostInitializeFixup3D` allocates it, stores it in the singleton, calls its\n [`Create`](Self::Create), and registers it with the factory.",
+        "doc_links": [
+          {
+            "text": "Self::Create",
+            "target_kind": "item",
+            "path": "graphics_engine::render_block::RenderBlockBarkType",
+            "anchor": "func-Create"
+          }
+        ],
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "Self::Create",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockBarkType",
+                "anchor": "func-Create"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 384
+            },
+            "offset": 0,
+            "size": 384,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 57,
+              "line": 654
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_VertexDeclarations",
+            "doc": " The type's vertex declarations, in the order [`Create`](Self::Create) fills them: the\n per-vertex colour declaration, its hardware-instanced counterpart, the per-vertex shadow\n declaration, and its hardware-instanced counterpart.",
+            "doc_links": [
+              {
+                "text": "Self::Create",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockBarkType",
+                "anchor": "func-Create"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "mut_pointer",
+                "inner": {
+                  "type": "raw",
+                  "path": "graphics_engine::graphics_engine::HVertexDeclaration_t"
+                }
+              },
+              "size": 4
+            },
+            "offset": 384,
+            "size": 32,
+            "alignment": 8,
+            "is_base": false,
+            "source": {
+              "file_index": 57,
+              "line": 654
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_1a0",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "Self::Create",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockBarkType",
+                "anchor": "func-Create"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 64
+            },
+            "offset": 416,
+            "size": 64,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 57,
+              "line": 645
+            }
+          }
+        ],
         "associated_functions": [
           {
             "visibility": "public",
             "name": "Create",
-            "doc": " Creates the type's GPU resources ([`RenderBlockTypeBase::Create`](graphics_engine::render_engine::RenderBlockTypeBase::Create)).",
+            "doc": " Creates the type's GPU resources ([`RenderBlockTypeBase::Create`](graphics_engine::render_engine::RenderBlockTypeBase::Create)):\n registers an environment-parameter callback that captures the type\n ([`EnvironmentGfxManager::RegisterCallbackForParameter`](environment::EnvironmentGfxManager::RegisterCallbackForParameter)),\n binds every shader holder through the `ShaderCacheGet*Program` family, creates the four\n [`m_VertexDeclarations`](Self::m_VertexDeclarations) from element arrays it assembles on its\n stack (the two hardware-instanced ones share one per-instance array), and creates the\n sampler states through [`SetupSamplerState`](Self::SetupSamplerState).",
             "doc_links": [
               {
                 "text": "graphics_engine::render_engine::RenderBlockTypeBase::Create",
                 "target_kind": "item",
                 "path": "graphics_engine::render_engine::RenderBlockTypeBase",
                 "anchor": "vfunc-Create"
+              },
+              {
+                "text": "environment::EnvironmentGfxManager::RegisterCallbackForParameter",
+                "target_kind": "item",
+                "path": "environment::EnvironmentGfxManager",
+                "anchor": "func-RegisterCallbackForParameter"
+              },
+              {
+                "text": "Self::m_VertexDeclarations",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockBarkType",
+                "anchor": "field-m_VertexDeclarations"
+              },
+              {
+                "text": "Self::SetupSamplerState",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockBarkType",
+                "anchor": "func-SetupSamplerState"
               }
             ],
             "body": {
@@ -115096,7 +115420,38 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 650
+              "line": 665
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "SetupSamplerState",
+            "doc": " Creates the type's sampler states.",
+            "body": {
+              "type": "address",
+              "address": 5369769504
+            },
+            "arguments": [
+              {
+                "type": "mut_self"
+              },
+              {
+                "type": "field",
+                "name": "resource_context",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::render_engine::ResourceContext"
+                  }
+                }
+              }
+            ],
+            "return_type": null,
+            "calling_convention": "system",
+            "source": {
+              "file_index": 57,
+              "line": 669
             }
           },
           {
@@ -115127,12 +115482,12 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 656
+              "line": 675
             }
           }
         ],
         "vftable": null,
-        "singleton": null,
+        "singleton": 5417825240,
         "copyable": false,
         "cloneable": false,
         "defaultable": false,
@@ -115141,7 +115496,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 646
+        "line": 649
       }
     },
     "graphics_engine::render_block::RenderBlockCharacter": {
@@ -115493,7 +115848,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1001
+              "line": 1046
             }
           },
           {
@@ -115513,7 +115868,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1001
+              "line": 1046
             }
           },
           {
@@ -115533,7 +115888,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1003
+              "line": 1048
             }
           }
         ],
@@ -115590,7 +115945,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1009
+              "line": 1054
             }
           },
           {
@@ -115640,7 +115995,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1013
+              "line": 1058
             }
           },
           {
@@ -115682,7 +116037,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1017
+              "line": 1062
             }
           },
           {
@@ -115751,7 +116106,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1021
+              "line": 1066
             }
           }
         ],
@@ -115765,7 +116120,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 998
+        "line": 1043
       }
     },
     "graphics_engine::render_block::RenderBlockDeferredLighting": {
@@ -115837,7 +116192,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1034
+              "line": 1079
             }
           },
           {
@@ -115890,7 +116245,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1040
+              "line": 1085
             }
           },
           {
@@ -115939,7 +116294,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1047
+              "line": 1092
             }
           }
         ],
@@ -115953,7 +116308,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1026
+        "line": 1071
       }
     },
     "graphics_engine::render_block::RenderBlockFogVolume": {
@@ -116076,7 +116431,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 934
+              "line": 979
             }
           }
         ],
@@ -116090,7 +116445,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 892
+        "line": 937
       }
     },
     "graphics_engine::render_block::RenderBlockFoliage": {
@@ -116168,7 +116523,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 733
+              "line": 778
             }
           },
           {
@@ -116248,7 +116603,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 749
+              "line": 794
             }
           },
           {
@@ -116303,7 +116658,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 755
+              "line": 800
             }
           }
         ],
@@ -116317,20 +116672,197 @@
       },
       "source": {
         "file_index": 57,
-        "line": 718
+        "line": 763
       }
     },
     "graphics_engine::render_block::RenderBlockFoliageType": {
       "path": "graphics_engine::render_block::RenderBlockFoliageType",
       "visibility": "public",
-      "size": 0,
+      "size": 736,
       "alignment": 8,
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " The foliage render block *type* (`NGraphicsEngine::CRenderBlockFoliage::CRenderBlockFoliageType`).\n IDA labels its `Setup` as `CRenderBlockTypeWindow::Setup`; the vtable\n and body (the wind and interaction parameter upload) identify it.",
-        "fields": [],
+        "doc": " The foliage render block *type* (`NGraphicsEngine::CRenderBlockFoliage::CRenderBlockFoliageType`).\n IDA labels its `Setup` as `CRenderBlockTypeWindow::Setup`; the vtable\n and body (the wind and interaction parameter upload) identify it.\n\n `CRenderBlockFactory::PostInitializeFixup3D` allocates it, stores it in the singleton, calls its\n [`Create`](Self::Create), and registers it with the factory.",
+        "doc_links": [
+          {
+            "text": "Self::Create",
+            "target_kind": "item",
+            "path": "graphics_engine::render_block::RenderBlockFoliageType",
+            "anchor": "func-Create"
+          }
+        ],
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 544
+            },
+            "offset": 0,
+            "size": 544,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 57,
+              "line": 689
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_VertexDeclarations",
+            "doc": " The type's vertex declarations: the per-vertex colour, shadow, and reflective-shadow\n declarations, then the hardware-instanced counterpart of each in the same order.",
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "mut_pointer",
+                "inner": {
+                  "type": "raw",
+                  "path": "graphics_engine::graphics_engine::HVertexDeclaration_t"
+                }
+              },
+              "size": 6
+            },
+            "offset": 544,
+            "size": 48,
+            "alignment": 8,
+            "is_base": false,
+            "source": {
+              "file_index": 57,
+              "line": 689
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_250",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "Self::Create",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockFoliageType",
+                "anchor": "func-Create"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 144
+            },
+            "offset": 592,
+            "size": 144,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 57,
+              "line": 678
+            }
+          }
+        ],
         "associated_functions": [
+          {
+            "visibility": "public",
+            "name": "Create",
+            "doc": " Creates the type's GPU resources ([`RenderBlockTypeBase::Create`](graphics_engine::render_engine::RenderBlockTypeBase::Create)):\n registers an environment-parameter callback that captures the type\n ([`EnvironmentGfxManager::RegisterCallbackForParameter`](environment::EnvironmentGfxManager::RegisterCallbackForParameter)),\n binds the wind noise texture\n ([`TextureCacheGetTexture`](graphics_engine::render_engine::TextureCacheGetTexture)) and\n every shader holder through the `ShaderCacheGet*Program` family, creates the six\n [`m_VertexDeclarations`](Self::m_VertexDeclarations) from element arrays it assembles on its\n stack (the three hardware-instanced ones share one per-instance array), creates the sampler\n states through [`SetupSamplerState`](Self::SetupSamplerState), and latches whether the video\n card is one vendor's.",
+            "doc_links": [
+              {
+                "text": "graphics_engine::render_engine::RenderBlockTypeBase::Create",
+                "target_kind": "item",
+                "path": "graphics_engine::render_engine::RenderBlockTypeBase",
+                "anchor": "vfunc-Create"
+              },
+              {
+                "text": "environment::EnvironmentGfxManager::RegisterCallbackForParameter",
+                "target_kind": "item",
+                "path": "environment::EnvironmentGfxManager",
+                "anchor": "func-RegisterCallbackForParameter"
+              },
+              {
+                "text": "graphics_engine::render_engine::TextureCacheGetTexture",
+                "target_kind": "module",
+                "path": "graphics_engine::render_engine",
+                "anchor": "func-TextureCacheGetTexture"
+              },
+              {
+                "text": "Self::m_VertexDeclarations",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockFoliageType",
+                "anchor": "field-m_VertexDeclarations"
+              },
+              {
+                "text": "Self::SetupSamplerState",
+                "target_kind": "item",
+                "path": "graphics_engine::render_block::RenderBlockFoliageType",
+                "anchor": "func-SetupSamplerState"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5370103344
+            },
+            "arguments": [
+              {
+                "type": "mut_self"
+              },
+              {
+                "type": "field",
+                "name": "resource_context",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::render_engine::ResourceContext"
+                  }
+                }
+              }
+            ],
+            "return_type": null,
+            "calling_convention": "system",
+            "source": {
+              "file_index": 57,
+              "line": 703
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "SetupSamplerState",
+            "doc": " Creates the type's sampler states.",
+            "body": {
+              "type": "address",
+              "address": 5369810576
+            },
+            "arguments": [
+              {
+                "type": "mut_self"
+              },
+              {
+                "type": "field",
+                "name": "resource_context",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::render_engine::ResourceContext"
+                  }
+                }
+              }
+            ],
+            "return_type": null,
+            "calling_convention": "system",
+            "source": {
+              "file_index": 57,
+              "line": 707
+            }
+          },
           {
             "visibility": "public",
             "name": "SetupConstantBuffers",
@@ -116359,7 +116891,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 667
+              "line": 712
             }
           },
           {
@@ -116398,12 +116930,12 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 674
+              "line": 719
             }
           }
         ],
         "vftable": null,
-        "singleton": null,
+        "singleton": 5417825416,
         "copyable": false,
         "cloneable": false,
         "defaultable": false,
@@ -116412,7 +116944,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 662
+        "line": 685
       }
     },
     "graphics_engine::render_block::RenderBlockLRParticleCompose": {
@@ -116635,7 +117167,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 834
+              "line": 879
             }
           }
         ],
@@ -116649,7 +117181,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 828
+        "line": 873
       }
     },
     "graphics_engine::render_block::RenderBlockOccluder": {
@@ -116730,7 +117262,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 817
+              "line": 862
             }
           }
         ],
@@ -116744,7 +117276,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 806
+        "line": 851
       }
     },
     "graphics_engine::render_block::RenderBlockRoadJunction": {
@@ -116810,7 +117342,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1801
+              "line": 1846
             }
           }
         ],
@@ -116824,7 +117356,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1796
+        "line": 1841
       }
     },
     "graphics_engine::render_block::RenderBlockSSAO": {
@@ -116896,7 +117428,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1083
+              "line": 1128
             }
           }
         ],
@@ -116910,7 +117442,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1053
+        "line": 1098
       }
     },
     "graphics_engine::render_block::RenderBlockSSDecal": {
@@ -116984,7 +117516,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1574
+              "line": 1619
             }
           }
         ],
@@ -116998,7 +117530,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1558
+        "line": 1603
       }
     },
     "graphics_engine::render_block::RenderBlockScreenSpaceReflection": {
@@ -117036,7 +117568,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1094
+              "line": 1139
             }
           },
           {
@@ -117053,7 +117585,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1094
+              "line": 1139
             }
           },
           {
@@ -117070,7 +117602,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1097
+              "line": 1142
             }
           },
           {
@@ -117091,7 +117623,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1101
+              "line": 1146
             }
           },
           {
@@ -117108,7 +117640,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1101
+              "line": 1146
             }
           },
           {
@@ -117136,7 +117668,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1086
+              "line": 1131
             }
           }
         ],
@@ -117211,7 +117743,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1136
+              "line": 1181
             }
           }
         ],
@@ -117225,7 +117757,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1090
+        "line": 1135
       }
     },
     "graphics_engine::render_block::RenderBlockScreenSpaceSubSurfaceSkin": {
@@ -117263,7 +117795,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1146
+              "line": 1191
             }
           },
           {
@@ -117280,7 +117812,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1146
+              "line": 1191
             }
           },
           {
@@ -117308,7 +117840,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1139
+              "line": 1184
             }
           }
         ],
@@ -117365,7 +117897,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1156
+              "line": 1201
             }
           }
         ],
@@ -117379,7 +117911,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1143
+        "line": 1188
       }
     },
     "graphics_engine::render_block::RenderBlockTerrain": {
@@ -117840,7 +118372,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1175
+              "line": 1220
             }
           },
           {
@@ -117857,7 +118389,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1175
+              "line": 1220
             }
           },
           {
@@ -117874,7 +118406,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1179
+              "line": 1224
             }
           },
           {
@@ -117895,7 +118427,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1183
+              "line": 1228
             }
           },
           {
@@ -117912,7 +118444,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1183
+              "line": 1228
             }
           },
           {
@@ -117929,7 +118461,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1187
+              "line": 1232
             }
           }
         ],
@@ -117987,7 +118519,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1215
+              "line": 1260
             }
           }
         ],
@@ -118001,7 +118533,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1171
+        "line": 1216
       }
     },
     "graphics_engine::render_block::RenderBlockTerrainPatch": {
@@ -118442,7 +118974,7 @@
             "is_base": true,
             "source": {
               "file_index": 57,
-              "line": 953
+              "line": 998
             }
           },
           {
@@ -118475,7 +119007,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 937
+              "line": 982
             }
           }
         ],
@@ -118499,7 +119031,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118530,7 +119062,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 618
+                "line": 634
               }
             },
             {
@@ -118561,7 +119093,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 622
+                "line": 638
               }
             },
             {
@@ -118606,7 +119138,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 630
+                "line": 646
               }
             },
             {
@@ -118632,7 +119164,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 634
+                "line": 650
               }
             },
             {
@@ -118655,7 +119187,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 638
+                "line": 654
               }
             },
             {
@@ -118675,7 +119207,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118695,7 +119227,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118715,7 +119247,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118735,7 +119267,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118755,7 +119287,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118775,7 +119307,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118795,7 +119327,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118815,7 +119347,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118835,7 +119367,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118855,7 +119387,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118875,7 +119407,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118895,7 +119427,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -118926,7 +119458,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 645
+                "line": 661
               }
             },
             {
@@ -118946,7 +119478,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 650
+                "line": 666
               }
             },
             {
@@ -118974,7 +119506,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 656
+                "line": 672
               }
             }
           ]
@@ -118988,7 +119520,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 951
+        "line": 996
       }
     },
     "graphics_engine::render_block::RenderBlockTypeAtmosphericScattering": {
@@ -119267,7 +119799,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1607
+              "line": 1652
             }
           }
         ],
@@ -119281,7 +119813,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1601
+        "line": 1646
       }
     },
     "graphics_engine::render_block::RenderBlockTypeBuildingJC3": {
@@ -119331,7 +119863,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1617
+              "line": 1662
             }
           }
         ],
@@ -119345,7 +119877,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1611
+        "line": 1656
       }
     },
     "graphics_engine::render_block::RenderBlockTypeCarLight": {
@@ -119395,7 +119927,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1627
+              "line": 1672
             }
           }
         ],
@@ -119409,7 +119941,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1621
+        "line": 1666
       }
     },
     "graphics_engine::render_block::RenderBlockTypeCarPaintMM": {
@@ -119459,7 +119991,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1637
+              "line": 1682
             }
           }
         ],
@@ -119473,7 +120005,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1631
+        "line": 1676
       }
     },
     "graphics_engine::render_block::RenderBlockTypeFogVolume": {
@@ -119520,7 +120052,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 872
+              "line": 917
             }
           },
           {
@@ -119545,7 +120077,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 872
+              "line": 917
             }
           },
           {
@@ -119570,7 +120102,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 877
+              "line": 922
             }
           }
         ],
@@ -119611,7 +120143,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 886
+              "line": 931
             }
           }
         ],
@@ -119625,7 +120157,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 868
+        "line": 913
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneral": {
@@ -119675,7 +120207,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1647
+              "line": 1692
             }
           }
         ],
@@ -119689,7 +120221,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1641
+        "line": 1686
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneralJC3": {
@@ -119739,7 +120271,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1657
+              "line": 1702
             }
           }
         ],
@@ -119753,7 +120285,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1651
+        "line": 1696
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneralMaskedJC3": {
@@ -119803,7 +120335,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1667
+              "line": 1712
             }
           }
         ],
@@ -119817,7 +120349,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1661
+        "line": 1706
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneralMkIII": {
@@ -119867,7 +120399,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1695
+              "line": 1740
             }
           },
           {
@@ -119891,7 +120423,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1695
+              "line": 1740
             }
           },
           {
@@ -119919,7 +120451,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1697
+              "line": 1742
             }
           },
           {
@@ -119943,7 +120475,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1699
+              "line": 1744
             }
           },
           {
@@ -119967,7 +120499,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1701
+              "line": 1746
             }
           },
           {
@@ -120007,7 +120539,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1680
+              "line": 1725
             }
           }
         ],
@@ -120084,7 +120616,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1717
+              "line": 1762
             }
           },
           {
@@ -120115,7 +120647,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1722
+              "line": 1767
             }
           },
           {
@@ -120146,7 +120678,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1728
+              "line": 1773
             }
           },
           {
@@ -120185,7 +120717,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1734
+              "line": 1779
             }
           }
         ],
@@ -120199,7 +120731,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1692
+        "line": 1737
       }
     },
     "graphics_engine::render_block::RenderBlockTypeLayered": {
@@ -120249,7 +120781,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1677
+              "line": 1722
             }
           }
         ],
@@ -120263,7 +120795,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1671
+        "line": 1716
       }
     },
     "graphics_engine::render_block::RenderBlockTypeLights": {
@@ -120327,7 +120859,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 859
+              "line": 904
             }
           }
         ],
@@ -120341,7 +120873,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 847
+        "line": 892
       }
     },
     "graphics_engine::render_block::RenderBlockTypeMaterialTune": {
@@ -120391,7 +120923,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1744
+              "line": 1789
             }
           }
         ],
@@ -120405,7 +120937,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1738
+        "line": 1783
       }
     },
     "graphics_engine::render_block::RenderBlockTypeMeshParticle": {
@@ -120455,7 +120987,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1754
+              "line": 1799
             }
           }
         ],
@@ -120469,7 +121001,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1748
+        "line": 1793
       }
     },
     "graphics_engine::render_block::RenderBlockTypeParticle": {
@@ -120513,7 +121045,7 @@
             "is_base": true,
             "source": {
               "file_index": 57,
-              "line": 977
+              "line": 1022
             }
           },
           {
@@ -120542,7 +121074,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 986
+              "line": 1031
             }
           },
           {
@@ -120567,7 +121099,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 986
+              "line": 1031
             }
           },
           {
@@ -120592,7 +121124,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 992
+              "line": 1037
             }
           },
           {
@@ -120630,7 +121162,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 956
+              "line": 1001
             }
           }
         ],
@@ -120671,7 +121203,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1792
+              "line": 1837
             }
           }
         ],
@@ -120694,7 +121226,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -120725,7 +121257,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 618
+                "line": 634
               }
             },
             {
@@ -120756,7 +121288,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 622
+                "line": 638
               }
             },
             {
@@ -120801,7 +121333,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 630
+                "line": 646
               }
             },
             {
@@ -120827,7 +121359,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 634
+                "line": 650
               }
             },
             {
@@ -120850,7 +121382,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 638
+                "line": 654
               }
             },
             {
@@ -120870,7 +121402,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -120890,7 +121422,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -120910,7 +121442,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -120930,7 +121462,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -120950,7 +121482,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -120970,7 +121502,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -120990,7 +121522,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -121010,7 +121542,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -121030,7 +121562,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -121050,7 +121582,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -121070,7 +121602,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -121090,7 +121622,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -121121,7 +121653,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 645
+                "line": 661
               }
             },
             {
@@ -121141,7 +121673,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 650
+                "line": 666
               }
             },
             {
@@ -121169,7 +121701,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 656
+                "line": 672
               }
             }
           ]
@@ -121183,7 +121715,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 975
+        "line": 1020
       }
     },
     "graphics_engine::render_block::RenderBlockTypeProp": {
@@ -121233,7 +121765,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1764
+              "line": 1809
             }
           }
         ],
@@ -121247,7 +121779,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1758
+        "line": 1803
       }
     },
     "graphics_engine::render_block::RenderBlockTypeSSDecal": {
@@ -121309,7 +121841,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1540
+              "line": 1585
             }
           },
           {
@@ -121354,7 +121886,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1553
+              "line": 1598
             }
           }
         ],
@@ -121368,7 +121900,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1519
+        "line": 1564
       }
     },
     "graphics_engine::render_block::RenderBlockTypeSkidmarks": {
@@ -121418,7 +121950,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1774
+              "line": 1819
             }
           }
         ],
@@ -121432,7 +121964,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1768
+        "line": 1813
       }
     },
     "graphics_engine::render_block::RenderBlockTypeTerrain": {
@@ -122672,7 +123204,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1206
+              "line": 1251
             }
           },
           {
@@ -122700,7 +123232,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1206
+              "line": 1251
             }
           }
         ],
@@ -122715,7 +123247,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1202
+        "line": 1247
       }
     },
     "graphics_engine::render_block::RenderBlockTypeWeather": {
@@ -122765,7 +123297,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1784
+              "line": 1829
             }
           }
         ],
@@ -122779,7 +123311,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1778
+        "line": 1823
       }
     },
     "graphics_engine::render_block::RenderBlockTypeWindow": {
@@ -122821,7 +123353,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 684
+              "line": 729
             }
           },
           {
@@ -122860,7 +123392,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 691
+              "line": 736
             }
           }
         ],
@@ -122874,7 +123406,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 680
+        "line": 725
       }
     },
     "graphics_engine::render_block::RenderBlockWaterReflectionPlane": {
@@ -122905,7 +123437,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1268
+              "line": 1313
             }
           },
           {
@@ -122922,7 +123454,7 @@
             "is_base": false,
             "source": {
               "file_index": 57,
-              "line": 1268
+              "line": 1313
             }
           }
         ],
@@ -122966,7 +123498,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1273
+              "line": 1318
             }
           }
         ],
@@ -122980,7 +123512,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1265
+        "line": 1310
       }
     },
     "graphics_engine::render_block::RenderBlockWindow": {
@@ -123048,7 +123580,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 712
+              "line": 757
             }
           }
         ],
@@ -123065,7 +123597,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 698
+        "line": 743
       }
     },
     "graphics_engine::render_block::RenderBlockWindow::VFTABLE": {
@@ -123088,7 +123620,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 701
+        "line": 746
       }
     },
     "graphics_engine::render_block::SkinBatch": {
@@ -123321,7 +123853,7 @@
             "doc": " The untessellated permutations.",
             "source": {
               "file_index": 57,
-              "line": 1453
+              "line": 1498
             }
           },
           {
@@ -123330,7 +123862,7 @@
             "doc": " The tessellated (`_tess`) permutations.",
             "source": {
               "file_index": 57,
-              "line": 1455
+              "line": 1500
             }
           },
           {
@@ -123339,7 +123871,7 @@
             "doc": null,
             "source": {
               "file_index": 57,
-              "line": 1456
+              "line": 1501
             }
           }
         ],
@@ -123352,7 +123884,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1451
+        "line": 1496
       }
     },
     "graphics_engine::render_block::TreeImpostorRB": {
@@ -123425,7 +123957,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 774
+              "line": 819
             }
           }
         ],
@@ -123439,7 +123971,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 760
+        "line": 805
       }
     },
     "graphics_engine::render_block::TreeImpostorRBType": {
@@ -123489,7 +124021,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 783
+              "line": 828
             }
           },
           {
@@ -123546,7 +124078,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 797
+              "line": 842
             }
           }
         ],
@@ -123560,7 +124092,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 778
+        "line": 823
       }
     },
     "graphics_engine::render_block::WaterBoxRenderBlock": {
@@ -123627,7 +124159,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1316
+              "line": 1361
             }
           },
           {
@@ -123684,7 +124216,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1336
+              "line": 1381
             }
           }
         ],
@@ -123698,7 +124230,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1308
+        "line": 1353
       }
     },
     "graphics_engine::render_block::WaterBoxRenderBlockType": {
@@ -123771,7 +124303,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1297
+              "line": 1342
             }
           },
           {
@@ -123813,7 +124345,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1304
+              "line": 1349
             }
           }
         ],
@@ -123827,7 +124359,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1280
+        "line": 1325
       }
     },
     "graphics_engine::render_block::WaterHighEndRenderBlock": {
@@ -123901,7 +124433,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1260
+              "line": 1305
             }
           }
         ],
@@ -123915,7 +124447,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1250
+        "line": 1295
       }
     },
     "graphics_engine::render_block::WaterHighEndRenderBlockType": {
@@ -123976,7 +124508,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 57,
-              "line": 1244
+              "line": 1289
             }
           }
         ],
@@ -123990,7 +124522,7 @@
       },
       "source": {
         "file_index": 57,
-        "line": 1222
+        "line": 1267
       }
     },
     "graphics_engine::render_block::g_RenderBlockTypeAtmosphericScattering": {
@@ -124043,7 +124575,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           }
         ],
@@ -124099,7 +124631,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 669
+              "line": 685
             }
           },
           {
@@ -124147,7 +124679,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 676
+              "line": 692
             }
           }
         ],
@@ -124170,7 +124702,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124201,7 +124733,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 618
+                "line": 634
               }
             },
             {
@@ -124232,7 +124764,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 622
+                "line": 638
               }
             },
             {
@@ -124277,7 +124809,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 630
+                "line": 646
               }
             },
             {
@@ -124303,7 +124835,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 634
+                "line": 650
               }
             },
             {
@@ -124326,7 +124858,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 638
+                "line": 654
               }
             },
             {
@@ -124346,7 +124878,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124366,7 +124898,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124386,7 +124918,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124406,7 +124938,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124426,7 +124958,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124446,7 +124978,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124466,7 +124998,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124486,7 +125018,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124506,7 +125038,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124526,7 +125058,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124546,7 +125078,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124566,7 +125098,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 613
+                "line": 629
               }
             },
             {
@@ -124597,7 +125129,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 645
+                "line": 661
               }
             },
             {
@@ -124617,7 +125149,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 650
+                "line": 666
               }
             },
             {
@@ -124645,7 +125177,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 656
+                "line": 672
               }
             }
           ]
@@ -124659,7 +125191,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 612
+        "line": 628
       }
     },
     "graphics_engine::render_engine::RenderBlockTypeBaseVftable": {
@@ -124699,7 +125231,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -124739,7 +125271,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 618
+              "line": 634
             }
           },
           {
@@ -124779,7 +125311,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 622
+              "line": 638
             }
           },
           {
@@ -124833,7 +125365,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 630
+              "line": 646
             }
           },
           {
@@ -124869,7 +125401,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 634
+              "line": 650
             }
           },
           {
@@ -124902,7 +125434,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 638
+              "line": 654
             }
           },
           {
@@ -124932,7 +125464,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -124962,7 +125494,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -124992,7 +125524,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125022,7 +125554,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125052,7 +125584,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125082,7 +125614,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125112,7 +125644,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125142,7 +125674,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125172,7 +125704,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125202,7 +125734,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125232,7 +125764,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125262,7 +125794,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 613
+              "line": 629
             }
           },
           {
@@ -125303,7 +125835,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 645
+              "line": 661
             }
           },
           {
@@ -125333,7 +125865,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 650
+              "line": 666
             }
           },
           {
@@ -125371,7 +125903,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 656
+              "line": 672
             }
           }
         ],
@@ -125386,7 +125918,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 613
+        "line": 629
       }
     },
     "graphics_engine::render_engine::RenderBlockTypeEntry": {
@@ -125413,7 +125945,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 683
+              "line": 699
             }
           },
           {
@@ -125434,7 +125966,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 686
+              "line": 702
             }
           },
           {
@@ -125454,7 +125986,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 686
+              "line": 702
             }
           }
         ],
@@ -125469,7 +126001,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 682
+        "line": 698
       }
     },
     "graphics_engine::render_engine::RenderBlockTypeInstances": {
@@ -125520,7 +126052,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 748
+        "line": 764
       }
     },
     "graphics_engine::render_engine::RenderBlockTypeInstances::ADDRESS": {
@@ -125543,7 +126075,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 750
+        "line": 766
       }
     },
     "graphics_engine::render_engine::RenderBlockTypeInstances::CAPACITY": {
@@ -125578,7 +126110,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 753
+        "line": 769
       }
     },
     "graphics_engine::render_engine::RenderBlockTypeRegistry": {
@@ -125618,7 +126150,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 762
+              "line": 778
             }
           }
         ],
@@ -125633,7 +126165,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 761
+        "line": 777
       }
     },
     "graphics_engine::render_engine::RenderEngine": {
@@ -129167,7 +129699,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 596
+              "line": 612
             }
           },
           {
@@ -129187,7 +129719,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 597
+              "line": 613
             }
           },
           {
@@ -129207,7 +129739,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 598
+              "line": 614
             }
           },
           {
@@ -129224,7 +129756,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 600
+              "line": 616
             }
           },
           {
@@ -129253,7 +129785,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 590
+              "line": 606
             }
           }
         ],
@@ -129268,7 +129800,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 595
+        "line": 611
       }
     },
     "graphics_engine::render_engine::STerrainPatchSystem": {
@@ -129504,7 +130036,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 695
+        "line": 711
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetPatchSites::DEBUG_VERTEX_COUNT_ADDRESS": {
@@ -129534,7 +130066,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 701
+        "line": 717
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetPatchSites::INDEX_BYTES_ADDRESS": {
@@ -129564,7 +130096,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 704
+        "line": 720
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetPatchSites::INDEX_VIEW_COUNT_ADDRESS": {
@@ -129594,7 +130126,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 711
+        "line": 727
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetPatchSites::TEXEL_COUNT_ADDRESS": {
@@ -129624,7 +130156,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 707
+        "line": 723
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetPatchSites::VERTEX_COUNT_ADDRESS": {
@@ -129654,7 +130186,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 698
+        "line": 714
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetValues": {
@@ -129692,7 +130224,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 716
+        "line": 732
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetValues::DEBUG_VERTEX_COUNT": {
@@ -129715,7 +130247,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 720
+        "line": 736
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetValues::INDEX_BYTES": {
@@ -129738,7 +130270,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 722
+        "line": 738
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetValues::INDEX_VIEW_COUNT": {
@@ -129761,7 +130293,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 727
+        "line": 743
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetValues::TEXEL_COUNT": {
@@ -129784,7 +130316,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 724
+        "line": 740
       }
     },
     "graphics_engine::render_engine::TerrainDetailBudgetValues::VERTEX_COUNT": {
@@ -129807,7 +130339,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 718
+        "line": 734
       }
     },
     "graphics_engine::render_engine::TextureCache": {
@@ -134606,7 +135138,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 50
+              "line": 54
             }
           },
           {
@@ -134637,7 +135169,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 50
+              "line": 54
             }
           },
           {
@@ -134672,7 +135204,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 56
+              "line": 60
             }
           },
           {
@@ -134707,7 +135239,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 56
+              "line": 60
             }
           },
           {
@@ -134728,7 +135260,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 60
+              "line": 64
             }
           },
           {
@@ -134763,7 +135295,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 68
+              "line": 72
             }
           },
           {
@@ -134797,7 +135329,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 68
+              "line": 72
             }
           },
           {
@@ -134831,7 +135363,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 74
+              "line": 78
             }
           },
           {
@@ -134868,7 +135400,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 74
+              "line": 78
             }
           },
           {
@@ -134889,7 +135421,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 78
+              "line": 82
             }
           },
           {
@@ -134910,7 +135442,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 78
+              "line": 82
             }
           },
           {
@@ -134939,7 +135471,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 88
+              "line": 92
             }
           },
           {
@@ -134968,12 +135500,78 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 88
+              "line": 92
             }
           },
           {
             "visibility": "private",
             "name": "_field_2480",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "Self::SetActiveShadowPassCount",
+                "target_kind": "item",
+                "path": "graphics_engine::shadow_manager::ShadowManager",
+                "anchor": "func-SetActiveShadowPassCount"
+              },
+              {
+                "text": "Self::PickUpdatePattern",
+                "target_kind": "item",
+                "path": "graphics_engine::shadow_manager::ShadowManager",
+                "anchor": "func-PickUpdatePattern"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 380
+            },
+            "offset": 9344,
+            "size": 380,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 60,
+              "line": 101
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_CascadeUpdatePatternHash",
+            "doc": " A hash of the cascade count, the spot count, and the cascades' default update levels that the\n current update pattern was computed for. `EnsureUpdatePatternUpToDate`, called from\n [`SetActiveShadowPassCount`](Self::SetActiveShadowPassCount), recomputes the hash each frame\n and, when it differs, stores it, rebuilds the pattern through\n [`PickUpdatePattern`](Self::PickUpdatePattern), and marks every cascade and spot for a full\n refresh. A computed hash is always odd.",
+            "doc_links": [
+              {
+                "text": "Self::SetActiveShadowPassCount",
+                "target_kind": "item",
+                "path": "graphics_engine::shadow_manager::ShadowManager",
+                "anchor": "func-SetActiveShadowPassCount"
+              },
+              {
+                "text": "Self::PickUpdatePattern",
+                "target_kind": "item",
+                "path": "graphics_engine::shadow_manager::ShadowManager",
+                "anchor": "func-PickUpdatePattern"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "i32"
+            },
+            "offset": 9724,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 60,
+              "line": 101
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_2600",
             "doc": null,
             "doc_links": [
               {
@@ -134989,15 +135587,15 @@
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 3548
+              "size": 3164
             },
-            "offset": 9344,
-            "size": 3548,
+            "offset": 9728,
+            "size": 3164,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 94
+              "line": 107
             }
           },
           {
@@ -135022,7 +135620,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 94
+              "line": 107
             }
           },
           {
@@ -135063,7 +135661,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 101
+              "line": 114
             }
           },
           {
@@ -135080,7 +135678,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 106
+              "line": 119
             }
           },
           {
@@ -135125,7 +135723,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 113
+              "line": 126
             }
           },
           {
@@ -135166,7 +135764,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 120
+              "line": 133
             }
           },
           {
@@ -135214,7 +135812,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 120
+              "line": 133
             }
           },
           {
@@ -135235,7 +135833,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 125
+              "line": 138
             }
           },
           {
@@ -135260,7 +135858,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 131
+              "line": 144
             }
           },
           {
@@ -135277,7 +135875,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 135
+              "line": 148
             }
           },
           {
@@ -135306,7 +135904,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 141
+              "line": 154
             }
           },
           {
@@ -135334,7 +135932,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 141
+              "line": 154
             }
           }
         ],
@@ -135389,7 +135987,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 155
+              "line": 168
             }
           },
           {
@@ -135425,7 +136023,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 161
+              "line": 174
             }
           },
           {
@@ -135464,7 +136062,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 168
+              "line": 181
             }
           },
           {
@@ -135500,7 +136098,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 173
+              "line": 186
             }
           },
           {
@@ -135556,7 +136154,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 182
+              "line": 195
             }
           },
           {
@@ -135598,7 +136196,125 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 192
+              "line": 205
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "GetSpotlightTextureIndex",
+            "doc": " The atlas slice of the `index`-th shadow-casting spot light, for the current frame parity:\n one entry of a table of [`SPOT_SHADOW_SLOTS`](Self::SPOT_SHADOW_SLOTS) per parity. `index`\n is not checked; `CLightManager::SetupLightingData` passes a running count of the spot lights\n flagged as shadow casters and uses the result to index the lighting constants' per-slice\n rows.",
+            "doc_links": [
+              {
+                "text": "Self::SPOT_SHADOW_SLOTS",
+                "target_kind": "item",
+                "path": "graphics_engine::shadow_manager::ShadowManager::SPOT_SHADOW_SLOTS"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5370246064
+            },
+            "arguments": [
+              {
+                "type": "const_self"
+              },
+              {
+                "type": "field",
+                "name": "ctx",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::graphics_engine::RenderContext"
+                  }
+                }
+              },
+              {
+                "type": "field",
+                "name": "index",
+                "type_ref": {
+                  "type": "raw",
+                  "path": "i32"
+                }
+              }
+            ],
+            "return_type": {
+              "type": "raw",
+              "path": "u32"
+            },
+            "calling_convention": "system",
+            "source": {
+              "file_index": 60,
+              "line": 213
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "PickUpdatePattern",
+            "doc": " Settles the update pattern for `cascade_count` cascades and `spot_count` spot shadows.\n `levels` arrives holding each cascade's default update level (`{0, 1, 2, 3, 3, 3}`, baked\n into the caller) and leaves clamped so that no cascade refreshes more often than the one\n before it and none exceeds level 5. `delays` receives each cascade's phase within its\n interval, chosen so the refreshes of the outer cascades do not land on one frame; the\n function tries two staggerings and falls back to no delays. The caller copies both arrays\n into the slice allocator ([`m_CascadeUpdateLevels`](Self::m_CascadeUpdateLevels) and the\n delays after it). Returns whether a staggering fit the atlas's slices.",
+            "doc_links": [
+              {
+                "text": "Self::m_CascadeUpdateLevels",
+                "target_kind": "item",
+                "path": "graphics_engine::shadow_manager::ShadowManager",
+                "anchor": "field-m_CascadeUpdateLevels"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5370323936
+            },
+            "arguments": [
+              {
+                "type": "const_self"
+              },
+              {
+                "type": "field",
+                "name": "cascade_count",
+                "type_ref": {
+                  "type": "raw",
+                  "path": "i32"
+                }
+              },
+              {
+                "type": "field",
+                "name": "spot_count",
+                "type_ref": {
+                  "type": "raw",
+                  "path": "i32"
+                }
+              },
+              {
+                "type": "field",
+                "name": "levels",
+                "type_ref": {
+                  "type": "mut_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "i32"
+                  }
+                }
+              },
+              {
+                "type": "field",
+                "name": "delays",
+                "type_ref": {
+                  "type": "mut_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "i32"
+                  }
+                }
+              }
+            ],
+            "return_type": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "calling_convention": "system",
+            "source": {
+              "file_index": 60,
+              "line": 224
             }
           }
         ],
@@ -135608,11 +136324,45 @@
         "cloneable": false,
         "defaultable": false,
         "packed": false,
-        "pinned": false
+        "pinned": false,
+        "nested_items": [
+          "graphics_engine::shadow_manager::ShadowManager::SPOT_SHADOW_SLOTS"
+        ]
       },
       "source": {
         "file_index": 60,
         "line": 45
+      }
+    },
+    "graphics_engine::shadow_manager::ShadowManager::SPOT_SHADOW_SLOTS": {
+      "path": "graphics_engine::shadow_manager::ShadowManager::SPOT_SHADOW_SLOTS",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 1,
+      "category": "defined",
+      "kind": {
+        "type": "constant",
+        "doc": " How many spot-light shadow slices each frame parity's table holds; see\n [`GetSpotlightTextureIndex`](Self::GetSpotlightTextureIndex).",
+        "doc_links": [
+          {
+            "text": "Self::GetSpotlightTextureIndex",
+            "target_kind": "item",
+            "path": "graphics_engine::shadow_manager::ShadowManager",
+            "anchor": "func-GetSpotlightTextureIndex"
+          }
+        ],
+        "value_type": {
+          "type": "raw",
+          "path": "i32"
+        },
+        "value": {
+          "kind": "int",
+          "value": 8
+        }
+      },
+      "source": {
+        "file_index": 60,
+        "line": 48
       }
     },
     "graphics_engine::shadow_manager::ShadowRenderPassSettings": {
@@ -135770,7 +136520,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 148
+        "line": 161
       }
     },
     "graphics_engine::skinning_palette::SkinningPaletteData": {
@@ -135850,7 +136600,7 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 18
+              "line": 20
             }
           },
           {
@@ -135867,7 +136617,7 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 18
+              "line": 20
             }
           },
           {
@@ -135892,7 +136642,7 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 23
+              "line": 25
             }
           },
           {
@@ -135921,7 +136671,7 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 30
+              "line": 32
             }
           },
           {
@@ -135946,7 +136696,7 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 30
+              "line": 32
             }
           },
           {
@@ -135963,7 +136713,7 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 31
+              "line": 33
             }
           },
           {
@@ -135980,7 +136730,7 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 32
+              "line": 34
             }
           },
           {
@@ -135997,12 +136747,66 @@
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 35
+              "line": 37
             }
           },
           {
             "visibility": "private",
             "name": "_field_9b4",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "Self::ResizeTextures",
+                "target_kind": "item",
+                "path": "graphics_engine::ssao::SSAOPass",
+                "anchor": "func-ResizeTextures"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 224
+            },
+            "offset": 2484,
+            "size": 224,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 62,
+              "line": 43
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_Resolution",
+            "doc": " The scale of the pass's working size against the display size, 1 by default.\n [`ResizeTextures`](Self::ResizeTextures) reads it, and nothing else does, so a change takes\n effect at the next resize.",
+            "doc_links": [
+              {
+                "text": "Self::ResizeTextures",
+                "target_kind": "item",
+                "path": "graphics_engine::ssao::SSAOPass",
+                "anchor": "func-ResizeTextures"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 2708,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 62,
+              "line": 43
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_a98",
             "doc": null,
             "type_ref": {
               "type": "array",
@@ -136010,15 +136814,15 @@
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 236
+              "size": 8
             },
-            "offset": 2484,
-            "size": 236,
+            "offset": 2712,
+            "size": 8,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 62,
-              "line": 1
+              "line": 3
             }
           }
         ],
@@ -136040,7 +136844,65 @@
             "calling_convention": "system",
             "source": {
               "file_index": 62,
-              "line": 40
+              "line": 48
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "ResizeTextures",
+            "doc": " Resizes the pass's targets for a display of `width` by `height` and re-creates their render\n setups: the linearised depth and its mip chain at the display size times\n [`m_Resolution`](Self::m_Resolution), and the occlusion, its blur, and the temporal history at\n half of that on each axis. Called from `CRenderEngine::ResizeTextures`. Returns whether every\n resize succeeded.",
+            "doc_links": [
+              {
+                "text": "Self::m_Resolution",
+                "target_kind": "item",
+                "path": "graphics_engine::ssao::SSAOPass",
+                "anchor": "field-m_Resolution"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5370238320
+            },
+            "arguments": [
+              {
+                "type": "mut_self"
+              },
+              {
+                "type": "field",
+                "name": "device",
+                "type_ref": {
+                  "type": "mut_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::device::Device"
+                  }
+                }
+              },
+              {
+                "type": "field",
+                "name": "width",
+                "type_ref": {
+                  "type": "raw",
+                  "path": "i32"
+                }
+              },
+              {
+                "type": "field",
+                "name": "height",
+                "type_ref": {
+                  "type": "raw",
+                  "path": "i32"
+                }
+              }
+            ],
+            "return_type": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "calling_convention": "system",
+            "source": {
+              "file_index": 62,
+              "line": 56
             }
           }
         ],
@@ -136054,7 +136916,7 @@
       },
       "source": {
         "file_index": 62,
-        "line": 14
+        "line": 16
       }
     },
     "graphics_engine::surface::Create2DTextureParams": {
@@ -235580,6 +236442,7 @@
       "items": [
         "environment::Atmosphere",
         "environment::DayCycle",
+        "environment::EnvironmentGfxManager",
         "environment::LandscapeManager",
         "environment::Weather",
         "environment::WeatherController",
@@ -240361,7 +241224,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 507
+                "line": 523
               }
             },
             {
@@ -240395,7 +241258,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 532
+                "line": 548
               }
             },
             {
@@ -240434,7 +241297,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 536
+                "line": 552
               }
             },
             {
@@ -240473,7 +241336,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 541
+                "line": 557
               }
             },
             {
@@ -240515,7 +241378,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 546
+                "line": 562
               }
             },
             {
@@ -240549,7 +241412,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 551
+                "line": 567
               }
             },
             {
@@ -240588,7 +241451,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 555
+                "line": 571
               }
             },
             {
@@ -240627,7 +241490,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 560
+                "line": 576
               }
             },
             {
@@ -240674,7 +241537,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 567
+                "line": 583
               }
             },
             {
@@ -240727,7 +241590,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 572
+                "line": 588
               }
             },
             {
@@ -240786,7 +241649,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 586
+                "line": 602
               }
             },
             {
@@ -240822,7 +241685,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 591
+                "line": 607
               }
             },
             {
@@ -240853,7 +241716,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 1163
+                "line": 1179
               }
             },
             {
@@ -240892,7 +241755,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 53,
-                "line": 1226
+                "line": 1242
               }
             }
           ],
@@ -241149,7 +242012,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 57,
-                "line": 1350
+                "line": 1395
               }
             },
             {
@@ -241196,7 +242059,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 57,
-                "line": 1357
+                "line": 1402
               }
             },
             {
@@ -241273,7 +242136,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 57,
-                "line": 1513
+                "line": 1558
               }
             }
           ],
@@ -241521,6 +242384,181 @@
             },
             {
               "visibility": "public",
+              "name": "ShaderCacheGetVertexProgram",
+              "doc": " Looks a vertex program up in `cache` by its name's hash and binds it to `holder` (a\n `CVertexProgramHolder`), releasing whatever the holder held before. Returns the\n `EShaderCacheResult`.",
+              "body": {
+                "type": "address",
+                "address": 5395363568
+              },
+              "arguments": [
+                {
+                  "type": "field",
+                  "name": "cache",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "graphics_engine::render_engine::ShaderCache"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "holder",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "name",
+                  "type_ref": {
+                    "type": "const_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "u8"
+                    }
+                  }
+                }
+              ],
+              "return_type": {
+                "type": "raw",
+                "path": "i32"
+              },
+              "calling_convention": "system",
+              "source": {
+                "file_index": 58,
+                "line": 594
+              }
+            },
+            {
+              "visibility": "public",
+              "name": "ShaderCacheGetFragmentProgram",
+              "doc": " The fragment-program counterpart of [`ShaderCacheGetVertexProgram`], binding a\n `CFragmentProgramHolder`.",
+              "doc_links": [
+                {
+                  "text": "ShaderCacheGetVertexProgram",
+                  "target_kind": "module",
+                  "path": "graphics_engine::render_engine",
+                  "anchor": "func-ShaderCacheGetVertexProgram"
+                }
+              ],
+              "body": {
+                "type": "address",
+                "address": 5395363712
+              },
+              "arguments": [
+                {
+                  "type": "field",
+                  "name": "cache",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "graphics_engine::render_engine::ShaderCache"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "holder",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "name",
+                  "type_ref": {
+                    "type": "const_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "u8"
+                    }
+                  }
+                }
+              ],
+              "return_type": {
+                "type": "raw",
+                "path": "i32"
+              },
+              "calling_convention": "system",
+              "source": {
+                "file_index": 58,
+                "line": 599
+              }
+            },
+            {
+              "visibility": "public",
+              "name": "ShaderCacheGetGeometryProgram",
+              "doc": " The geometry-program counterpart of [`ShaderCacheGetVertexProgram`], binding a\n `CGeometryProgramHolder`.",
+              "doc_links": [
+                {
+                  "text": "ShaderCacheGetVertexProgram",
+                  "target_kind": "module",
+                  "path": "graphics_engine::render_engine",
+                  "anchor": "func-ShaderCacheGetVertexProgram"
+                }
+              ],
+              "body": {
+                "type": "address",
+                "address": 5395364000
+              },
+              "arguments": [
+                {
+                  "type": "field",
+                  "name": "cache",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "graphics_engine::render_engine::ShaderCache"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "holder",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "name",
+                  "type_ref": {
+                    "type": "const_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "u8"
+                    }
+                  }
+                }
+              ],
+              "return_type": {
+                "type": "raw",
+                "path": "i32"
+              },
+              "calling_convention": "system",
+              "source": {
+                "file_index": 58,
+                "line": 604
+              }
+            },
+            {
+              "visibility": "public",
               "name": "GetRenderPassInfo",
               "doc": " Returns the display name of render pass `pass` and writes its category (`ERenderPassCategory`) to\n `out_category` and the name to `out_name`; unknown ids give `\"NONE\"` and category 0.",
               "body": {
@@ -241572,7 +242610,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 606
+                "line": 622
               }
             }
           ],
