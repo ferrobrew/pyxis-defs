@@ -41049,7 +41049,7 @@
             ],
             "source": {
               "file_index": 33,
-              "line": 10
+              "line": 11
             }
           },
           {
@@ -41058,7 +41058,7 @@
             "doc": " Collision impact damage. Rigid objects suppress this damage when its damager resolves to a\n character, while impacts attributed to another physics object reach their damage controllers.",
             "source": {
               "file_index": 33,
-              "line": 13
+              "line": 14
             }
           },
           {
@@ -41075,7 +41075,7 @@
             ],
             "source": {
               "file_index": 33,
-              "line": 17
+              "line": 18
             }
           }
         ],
@@ -41087,7 +41087,7 @@
       },
       "source": {
         "file_index": 33,
-        "line": 8
+        "line": 9
       }
     },
     "damage::DamageMsg": {
@@ -41139,7 +41139,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 31
+              "line": 32
             }
           },
           {
@@ -41160,7 +41160,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 36
+              "line": 37
             }
           },
           {
@@ -41177,7 +41177,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 36
+              "line": 37
             }
           },
           {
@@ -41202,7 +41202,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 40
+              "line": 41
             }
           },
           {
@@ -41223,7 +41223,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 44
+              "line": 45
             }
           },
           {
@@ -41240,7 +41240,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 44
+              "line": 45
             }
           },
           {
@@ -41257,7 +41257,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 48
+              "line": 49
             }
           },
           {
@@ -41274,7 +41274,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 51
+              "line": 52
             }
           },
           {
@@ -41291,7 +41291,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 53
+              "line": 54
             }
           },
           {
@@ -41308,7 +41308,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 57
+              "line": 58
             }
           },
           {
@@ -41325,7 +41325,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 59
+              "line": 60
             }
           },
           {
@@ -41346,7 +41346,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 63
+              "line": 64
             }
           },
           {
@@ -41363,7 +41363,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 63
+              "line": 64
             }
           },
           {
@@ -41400,7 +41400,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 69
+              "line": 70
             }
           },
           {
@@ -41425,7 +41425,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 73
+              "line": 74
             }
           },
           {
@@ -41446,7 +41446,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 77
+              "line": 78
             }
           },
           {
@@ -41463,7 +41463,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 77
+              "line": 78
             }
           },
           {
@@ -41509,7 +41509,7 @@
             "is_base": false,
             "source": {
               "file_index": 33,
-              "line": 20
+              "line": 21
             }
           }
         ],
@@ -41539,7 +41539,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 33,
-              "line": 85
+              "line": 86
             }
           },
           {
@@ -41559,7 +41559,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 33,
-              "line": 90
+              "line": 91
             }
           }
         ],
@@ -41576,7 +41576,7 @@
       },
       "source": {
         "file_index": 33,
-        "line": 27
+        "line": 28
       }
     },
     "damage::DamageMsg::VFTABLE": {
@@ -41599,7 +41599,7 @@
       },
       "source": {
         "file_index": 33,
-        "line": 29
+        "line": 30
       }
     },
     "environment::Atmosphere": {
@@ -236542,7 +236542,58 @@
         "damage::DamageMsg"
       ],
       "submodules": {},
-      "functions": [],
+      "functions": [
+        {
+          "visibility": "public",
+          "name": "NInAirCollisionDamageHandler_OnEnter",
+          "doc": " The entry of the `NInAirCollisionDamageHandler` state task, which applies a fall's damage when\n its state is entered. It reads the character's velocity as the state starts and does nothing\n for a character at rest. Otherwise it takes the impact from the contacts of the character's\n proxy or, where the task's properties ask for it, from a ray cast along the velocity, builds a\n damage message from it, and sends it to the character through its damage handling. The damage\n is therefore dealt by entering the state, not by what the state plays afterwards. In Rico's\n base graph four states carry it: the fast-fall landing (`S_LAND_FAST_FALL`, entered from\n `S_FAST_FALLING` on reaching the landing height), the two crash-land ragdolls, and the covering\n ragdoll. The other landings, the hard landing (`S_LAND_HARD`) among them, do not.",
+          "body": {
+            "type": "address",
+            "address": 5377164576
+          },
+          "arguments": [
+            {
+              "type": "field",
+              "name": "instance",
+              "type_ref": {
+                "type": "mut_pointer",
+                "inner": {
+                  "type": "raw",
+                  "path": "void"
+                }
+              }
+            },
+            {
+              "type": "field",
+              "name": "properties",
+              "type_ref": {
+                "type": "mut_pointer",
+                "inner": {
+                  "type": "raw",
+                  "path": "void"
+                }
+              }
+            },
+            {
+              "type": "field",
+              "name": "context",
+              "type_ref": {
+                "type": "mut_pointer",
+                "inner": {
+                  "type": "raw",
+                  "path": "state::StateContext"
+                }
+              }
+            }
+          ],
+          "return_type": null,
+          "calling_convention": "system",
+          "source": {
+            "file_index": 33,
+            "line": 104
+          }
+        }
+      ],
       "splices": [],
       "source": {
         "file_index": 33,
