@@ -10910,7 +10910,7 @@
             "is_base": false,
             "source": {
               "file_index": 9,
-              "line": 14
+              "line": 15
             }
           },
           {
@@ -10930,7 +10930,7 @@
             "is_base": false,
             "source": {
               "file_index": 9,
-              "line": 14
+              "line": 15
             }
           },
           {
@@ -10950,7 +10950,7 @@
             "is_base": false,
             "source": {
               "file_index": 9,
-              "line": 18
+              "line": 19
             }
           },
           {
@@ -10971,7 +10971,7 @@
             "is_base": false,
             "source": {
               "file_index": 9,
-              "line": 25
+              "line": 26
             }
           },
           {
@@ -10988,7 +10988,7 @@
             "is_base": false,
             "source": {
               "file_index": 9,
-              "line": 25
+              "line": 26
             }
           }
         ],
@@ -11060,7 +11060,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 9,
-              "line": 44
+              "line": 45
             }
           }
         ],
@@ -11074,7 +11074,7 @@
       },
       "source": {
         "file_index": 9,
-        "line": 11
+        "line": 12
       }
     },
     "animation::rule_system::AnimationModifierType": {
@@ -235612,7 +235612,205 @@
             "animation::ragdoll::RagdollInstance"
           ],
           "submodules": {},
-          "functions": [],
+          "functions": [
+            {
+              "visibility": "public",
+              "name": "NGetUpFromRagdoll_OnEnter",
+              "doc": " Enters the `NGetUpFromRagdoll` state task. Rico's graph runs it in `S_GETUP_BLENDIN` and\n `S_GETUP`, distinguished by the task's blend-in property. It reads the ragdoll blend progress\n and support velocity from the character's blackboard and applies a\n [`STATE_BOUND`](animation::rule_system::AnimationModifierType::STATE_BOUND) modifier for the\n matched get-up clip. For a valid world matrix in the blend-in state, it saves the current\n transform and computes the destination transform from the hips and the supporting surface.",
+              "doc_links": [
+                {
+                  "text": "animation::rule_system::AnimationModifierType::STATE_BOUND",
+                  "target_kind": "item",
+                  "path": "animation::rule_system::AnimationModifierType",
+                  "anchor": "variant-STATE_BOUND"
+                }
+              ],
+              "body": {
+                "type": "address",
+                "address": 5377155952
+              },
+              "arguments": [
+                {
+                  "type": "field",
+                  "name": "context",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "state::StateContext"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "properties",
+                  "type_ref": {
+                    "type": "const_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "instance",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                }
+              ],
+              "return_type": null,
+              "calling_convention": "system",
+              "source": {
+                "file_index": 9,
+                "line": 55
+              }
+            },
+            {
+              "visibility": "public",
+              "name": "NGetUpFromRagdoll_OnExit",
+              "doc": " Exits the `NGetUpFromRagdoll` state task. It stores the blend progress and support velocity\n in the character's blackboard for the next state and clears the proxy input's\n [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity).",
+              "doc_links": [
+                {
+                  "text": "physics::CharacterInput::gameControledVelocity",
+                  "target_kind": "item",
+                  "path": "physics::CharacterInput",
+                  "anchor": "field-gameControledVelocity"
+                }
+              ],
+              "body": {
+                "type": "address",
+                "address": 5377156224
+              },
+              "arguments": [
+                {
+                  "type": "field",
+                  "name": "context",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "state::StateContext"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "properties",
+                  "type_ref": {
+                    "type": "const_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "instance",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                }
+              ],
+              "return_type": null,
+              "calling_convention": "system",
+              "source": {
+                "file_index": 9,
+                "line": 61
+              }
+            },
+            {
+              "visibility": "public",
+              "name": "NGetUpFromRagdoll_Update",
+              "doc": " Updates the `NGetUpFromRagdoll` state task in\n [`UpdatePassPrePhysics_Serial`](character::character::Character::UpdatePassPrePhysics_Serial).\n It decreases the ragdoll's [`m_BlendWeight`](RagdollInstance::m_BlendWeight) as the blend\n progresses. In the blend-in state, it refreshes the destination transform early in the blend,\n interpolates the character's world position and orientation, and enables\n [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity) while positioning\n the proxy. The saved support velocity also advances both endpoints of the position blend.\n In the get-up state, it sets\n [`MOTION_STATE_TASK_DEFINED`](character::character::Character::MOTION_STATE_TASK_DEFINED) and\n clears [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity). Both paths\n write the support velocity to [`wantedVelocity`](physics::CharacterInput::wantedVelocity) in\n the character's local space. An optional animation segment separately blends the character and\n proxy orientation toward upright.",
+              "doc_links": [
+                {
+                  "text": "character::character::Character::UpdatePassPrePhysics_Serial",
+                  "target_kind": "item",
+                  "path": "character::character::Character",
+                  "anchor": "func-UpdatePassPrePhysics_Serial"
+                },
+                {
+                  "text": "RagdollInstance::m_BlendWeight",
+                  "target_kind": "item",
+                  "path": "animation::ragdoll::RagdollInstance",
+                  "anchor": "field-m_BlendWeight"
+                },
+                {
+                  "text": "physics::CharacterInput::gameControledVelocity",
+                  "target_kind": "item",
+                  "path": "physics::CharacterInput",
+                  "anchor": "field-gameControledVelocity"
+                },
+                {
+                  "text": "character::character::Character::MOTION_STATE_TASK_DEFINED",
+                  "target_kind": "item",
+                  "path": "character::character::Character::MOTION_STATE_TASK_DEFINED"
+                },
+                {
+                  "text": "physics::CharacterInput::wantedVelocity",
+                  "target_kind": "item",
+                  "path": "physics::CharacterInput",
+                  "anchor": "field-wantedVelocity"
+                }
+              ],
+              "body": {
+                "type": "address",
+                "address": 5377156416
+              },
+              "arguments": [
+                {
+                  "type": "field",
+                  "name": "context",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "state::StateContext"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "properties",
+                  "type_ref": {
+                    "type": "const_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                },
+                {
+                  "type": "field",
+                  "name": "instance",
+                  "type_ref": {
+                    "type": "mut_pointer",
+                    "inner": {
+                      "type": "raw",
+                      "path": "void"
+                    }
+                  }
+                }
+              ],
+              "return_type": null,
+              "calling_convention": "system",
+              "source": {
+                "file_index": 9,
+                "line": 77
+              }
+            }
+          ],
           "splices": [],
           "source": {
             "file_index": 9,
