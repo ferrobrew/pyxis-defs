@@ -121,6 +121,12 @@ pub type Vehicle {
     #[address(0x4_B60)]
     pub m_InJesusMode: bool,
 
+    /// Whether the vehicle is out of action: its explosion, its destruction, its annihilation, and
+    /// an EMP's hit set it, and a repair clears it. Setting it from clear notifies the vehicle
+    /// through a virtual.
+    #[address(0x4_BCC)]
+    pub m_Incapacitated: bool,
+
     /// Whether the holstered weapons of the characters seated in the vehicle are hidden: the
     /// seat states' hide task
     /// ([`NWeaponHideInVehicleTask_OnEnter`](equipment::weapon_animation::NWeaponHideInVehicleTask_OnEnter))
