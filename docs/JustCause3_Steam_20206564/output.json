@@ -111675,7 +111675,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 273
+              "line": 313
             }
           },
           {
@@ -111692,7 +111692,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 273
+              "line": 313
             }
           },
           {
@@ -111721,7 +111721,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 268
+              "line": 308
             }
           }
         ],
@@ -111790,7 +111790,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 278
+              "line": 318
             }
           },
           {
@@ -111845,7 +111845,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 283
+              "line": 323
             }
           },
           {
@@ -111892,7 +111892,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 288
+              "line": 328
             }
           }
         ],
@@ -111906,7 +111906,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 271
+        "line": 311
       }
     },
     "graphics_engine::post_effects::BlurEffect": {
@@ -111973,7 +111973,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 190
+              "line": 212
             }
           }
         ],
@@ -111987,7 +111987,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 187
+        "line": 209
       }
     },
     "graphics_engine::post_effects::BlurEffectBokeh": {
@@ -112064,7 +112064,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 198
+              "line": 220
             }
           }
         ],
@@ -112078,7 +112078,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 195
+        "line": 217
       }
     },
     "graphics_engine::post_effects::DepthOfFieldEffect": {
@@ -112153,7 +112153,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 210
+              "line": 232
             }
           }
         ],
@@ -112167,7 +112167,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 207
+        "line": 229
       }
     },
     "graphics_engine::post_effects::DownScale2x2PackFocus": {
@@ -112198,7 +112198,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 151
+              "line": 173
             }
           },
           {
@@ -112215,7 +112215,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 151
+              "line": 173
             }
           },
           {
@@ -112232,7 +112232,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 154
+              "line": 176
             }
           }
         ],
@@ -112313,7 +112313,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 183
+              "line": 205
             }
           }
         ],
@@ -112327,7 +112327,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 148
+        "line": 170
       }
     },
     "graphics_engine::post_effects::FadeEffect": {
@@ -112383,7 +112383,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 217
+              "line": 239
             }
           }
         ],
@@ -112397,7 +112397,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 214
+        "line": 236
       }
     },
     "graphics_engine::post_effects::GlareEffect": {
@@ -112475,7 +112475,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 224
+              "line": 246
             }
           }
         ],
@@ -112489,7 +112489,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 221
+        "line": 243
       }
     },
     "graphics_engine::post_effects::MotionBlurEffect": {
@@ -112588,7 +112588,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 204
+              "line": 226
             }
           }
         ],
@@ -112602,7 +112602,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 201
+        "line": 223
       }
     },
     "graphics_engine::post_effects::PlayerDamageEffect": {
@@ -112613,13 +112613,32 @@
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " The red damage vignette. Returns the input slot index unchanged.",
+        "doc": " The red damage vignette.",
         "fields": [],
         "associated_functions": [
           {
             "visibility": "public",
             "name": "Apply",
-            "doc": null,
+            "doc": " Clamps [`PostEffectContext::m_DamageAmount`] to the unit range and stores it as the effect's\n strength. When the strength is zero, draws nothing and returns `input` unchanged. Otherwise\n uploads four fragment constants to the effect's full-screen draw -- the strength, the\n contrast enable, the contrast scale, and zero: the strength blends the scene towards\n greyscale, and when the contrast enable is set the contrast scale first stretches the luma\n about mid-grey, clamped to the unit range. The contrast enable is set, and the draw runs\n with no stencil test, when [`PostEffectContext::m_DamageContrast`] is set. Otherwise the\n contrast enable is clear, the draw tests stencil `NOT_EQUAL` against\n [`damage_effect_stencil_bit`] with both the reference and read mask taking that bit and\n all stencil operations `KEEP`, and a second draw through the `2DTexSimple` pass-through\n program tests `EQUAL` against the same bit: the first overlays every pixel but those the\n masked dynamic pass marked, and the second copies the marked pixels back from the input.\n The stencil test is disabled again afterwards. Returns the next of the effect's two\n alternating render setups, `(input + 1) % 2`.",
+            "doc_links": [
+              {
+                "text": "PostEffectContext::m_DamageAmount",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_DamageAmount"
+              },
+              {
+                "text": "PostEffectContext::m_DamageContrast",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_DamageContrast"
+              },
+              {
+                "text": "damage_effect_stencil_bit",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::damage_effect_stencil_bit"
+              }
+            ],
             "body": {
               "type": "address",
               "address": 5369722592
@@ -112652,12 +112671,12 @@
               },
               {
                 "type": "field",
-                "name": "a4",
+                "name": "mgr",
                 "type_ref": {
                   "type": "mut_pointer",
                   "inner": {
                     "type": "raw",
-                    "path": "void"
+                    "path": "graphics_engine::post_effects::PostEffectsManager"
                   }
                 }
               },
@@ -112677,7 +112696,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 231
+              "line": 267
             }
           }
         ],
@@ -112691,13 +112710,13 @@
       },
       "source": {
         "file_index": 56,
-        "line": 228
+        "line": 250
       }
     },
     "graphics_engine::post_effects::PostEffectContext": {
       "path": "graphics_engine::post_effects::PostEffectContext",
       "visibility": "public",
-      "size": 160,
+      "size": 328,
       "alignment": 8,
       "category": "defined",
       "kind": {
@@ -112721,7 +112740,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 25
+              "line": 26
             }
           },
           {
@@ -112750,7 +112769,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 30
+              "line": 31
             }
           },
           {
@@ -112775,7 +112794,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 30
+              "line": 31
             }
           },
           {
@@ -112800,7 +112819,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 36
+              "line": 37
             }
           },
           {
@@ -112821,7 +112840,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 41
+              "line": 42
             }
           },
           {
@@ -112838,7 +112857,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 41
+              "line": 42
             }
           },
           {
@@ -112859,7 +112878,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 45
+              "line": 46
             }
           },
           {
@@ -112876,7 +112895,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 45
+              "line": 46
             }
           },
           {
@@ -112905,7 +112924,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 50
+              "line": 51
             }
           },
           {
@@ -112930,7 +112949,136 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 50
+              "line": 51
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_a0",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "PlayerDamageEffect::Apply",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PlayerDamageEffect",
+                "anchor": "func-Apply"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 160
+            },
+            "offset": 160,
+            "size": 160,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 56
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_DamageAmount",
+            "doc": " The player's damage amount, which [`PlayerDamageEffect::Apply`] clamps to the unit range and\n uses as the blend from the scene towards its greyscale form.",
+            "doc_links": [
+              {
+                "text": "PlayerDamageEffect::Apply",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PlayerDamageEffect",
+                "anchor": "func-Apply"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 320,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 56
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_144",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "PlayerDamageEffect::Apply",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PlayerDamageEffect",
+                "anchor": "func-Apply"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 2
+            },
+            "offset": 324,
+            "size": 2,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 62
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_DamageContrast",
+            "doc": " When set, [`PlayerDamageEffect::Apply`] applies its contrast form over every pixel and skips\n the stencil test that leaves the marked dynamic models untouched; clear, it draws the plain\n blend and stencils around those models.",
+            "doc_links": [
+              {
+                "text": "PlayerDamageEffect::Apply",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PlayerDamageEffect",
+                "anchor": "func-Apply"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "offset": 326,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 62
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_147",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 1
+            },
+            "offset": 327,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 24
             }
           }
         ],
@@ -112945,7 +113093,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 24
+        "line": 25
       }
     },
     "graphics_engine::post_effects::PostEffectsManager": {
@@ -112984,7 +113132,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 74
+              "line": 86
             }
           },
           {
@@ -113012,12 +113160,89 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 74
+              "line": 86
             }
           },
           {
             "visibility": "private",
             "name": "_field_118",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "PostEffectContext::m_DamageContrast",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_DamageContrast"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 80
+            },
+            "offset": 280,
+            "size": 80,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 92
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_WorldContext",
+            "doc": " The post-effect context of the world pass chain, whose\n [`m_DamageContrast`](PostEffectContext::m_DamageContrast) selects the damage effect's\n contrast form.",
+            "doc_links": [
+              {
+                "text": "PostEffectContext::m_DamageContrast",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_DamageContrast"
+              }
+            ],
+            "type_ref": {
+              "type": "mut_pointer",
+              "inner": {
+                "type": "raw",
+                "path": "graphics_engine::post_effects::PostEffectContext"
+              }
+            },
+            "offset": 360,
+            "size": 8,
+            "alignment": 8,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 92
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_GlobalContext",
+            "doc": " The post-effect context of the global-filter pass.",
+            "type_ref": {
+              "type": "mut_pointer",
+              "inner": {
+                "type": "raw",
+                "path": "graphics_engine::post_effects::PostEffectContext"
+              }
+            },
+            "offset": 368,
+            "size": 8,
+            "alignment": 8,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 96
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_178",
             "doc": null,
             "doc_links": [
               {
@@ -113033,15 +113258,15 @@
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 246
+              "size": 150
             },
-            "offset": 280,
-            "size": 246,
+            "offset": 376,
+            "size": 150,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 80
+              "line": 102
             }
           },
           {
@@ -113066,7 +113291,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 80
+              "line": 102
             }
           },
           {
@@ -113087,7 +113312,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 84
+              "line": 106
             }
           },
           {
@@ -113111,7 +113336,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 84
+              "line": 106
             }
           },
           {
@@ -113135,7 +113360,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 89
+              "line": 111
             }
           },
           {
@@ -113156,7 +113381,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 93
+              "line": 115
             }
           },
           {
@@ -113176,7 +113401,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 93
+              "line": 115
             }
           },
           {
@@ -113197,7 +113422,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 97
+              "line": 119
             }
           },
           {
@@ -113217,7 +113442,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 97
+              "line": 119
             }
           }
         ],
@@ -113321,7 +113546,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 104
+              "line": 126
             }
           },
           {
@@ -113360,7 +113585,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 109
+              "line": 131
             }
           },
           {
@@ -113388,7 +113613,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 113
+              "line": 135
             }
           },
           {
@@ -113418,7 +113643,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 118
+              "line": 140
             }
           },
           {
@@ -113441,7 +113666,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 122
+              "line": 144
             }
           },
           {
@@ -113496,7 +113721,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 127
+              "line": 149
             }
           }
         ],
@@ -113515,7 +113740,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 54
+        "line": 66
       }
     },
     "graphics_engine::post_effects::PostEffectsManager::FULLSCREEN_TEMP_TEXTURE_COUNT": {
@@ -113538,7 +113763,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 69
+        "line": 81
       }
     },
     "graphics_engine::post_effects::PostEffectsManager::RESULT_TEXTURE_SLOT_BASE": {
@@ -113569,7 +113794,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 60
+        "line": 72
       }
     },
     "graphics_engine::post_effects::PostEffectsManager::SRGB_RESULT_TEXTURE_SLOT_BASE": {
@@ -113600,7 +113825,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 65
+        "line": 77
       }
     },
     "graphics_engine::post_effects::RenderBlockPostEffects": {
@@ -113689,7 +113914,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 143
+              "line": 165
             }
           }
         ],
@@ -113703,7 +113928,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 140
+        "line": 162
       }
     },
     "graphics_engine::post_effects::SunHaloEffect": {
@@ -113762,7 +113987,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 241
+              "line": 277
             }
           },
           {
@@ -113793,7 +114018,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 241
+              "line": 277
             }
           },
           {
@@ -113828,7 +114053,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 234
+              "line": 270
             }
           }
         ],
@@ -113886,7 +114111,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 245
+              "line": 281
             }
           },
           {
@@ -113920,7 +114145,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 248
+              "line": 284
             }
           }
         ],
@@ -113934,7 +114159,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 237
+        "line": 273
       }
     },
     "graphics_engine::post_effects::ToneMappingTechnique": {
@@ -113999,6 +114224,34 @@
         "line": 18
       }
     },
+    "graphics_engine::post_effects::damage_effect_stencil_bit": {
+      "path": "graphics_engine::post_effects::damage_effect_stencil_bit",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 1,
+      "category": "defined",
+      "kind": {
+        "type": "extern_value",
+        "doc": " The stencil bit [`PlayerDamageEffect::Apply`] compares against: its reference and read mask\n are this bit (`g_PlayerDamageStencilBit`, statically initialised in the module image).",
+        "doc_links": [
+          {
+            "text": "PlayerDamageEffect::Apply",
+            "target_kind": "item",
+            "path": "graphics_engine::post_effects::PlayerDamageEffect",
+            "anchor": "func-Apply"
+          }
+        ],
+        "value_type": {
+          "type": "raw",
+          "path": "u8"
+        },
+        "address": 5416139600
+      },
+      "source": {
+        "file_index": 56,
+        "line": 306
+      }
+    },
     "graphics_engine::post_effects::edge_stencil_bit_mask": {
       "path": "graphics_engine::post_effects::edge_stencil_bit_mask",
       "visibility": "public",
@@ -114016,7 +114269,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 266
+        "line": 302
       }
     },
     "graphics_engine::post_effects::edge_stencil_enabled": {
@@ -114036,7 +114289,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 262
+        "line": 298
       }
     },
     "graphics_engine::post_effects::jitter_scale_factor": {
@@ -114063,7 +114316,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 258
+        "line": 294
       }
     },
     "graphics_engine::post_effects::jittered_samples": {
@@ -114104,7 +114357,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 255
+        "line": 291
       }
     },
     "graphics_engine::render_block::DetailRBType": {
@@ -242419,6 +242672,7 @@
             "graphics_engine::post_effects::RenderBlockPostEffects",
             "graphics_engine::post_effects::SunHaloEffect",
             "graphics_engine::post_effects::ToneMappingTechnique",
+            "graphics_engine::post_effects::damage_effect_stencil_bit",
             "graphics_engine::post_effects::edge_stencil_bit_mask",
             "graphics_engine::post_effects::edge_stencil_enabled",
             "graphics_engine::post_effects::jitter_scale_factor",
@@ -242481,7 +242735,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 56,
-                "line": 303
+                "line": 343
               }
             }
           ],
