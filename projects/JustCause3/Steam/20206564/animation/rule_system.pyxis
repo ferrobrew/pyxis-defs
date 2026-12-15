@@ -63,6 +63,20 @@ pub type AnimationRuleSystem {
     /// alongside [`m_HeightOverGround`](Self::m_HeightOverGround); a cast that hits nothing within
     /// its 200 metres leaves the full length less the cast's lift.
     pub m_HeightOverGroundExcludingWater: f32,
+    /// The character's fall distance, metres. Zeroed by
+    /// [`Character::DoGroundInfoRaycasts`](character::character::Character::DoGroundInfoRaycasts)
+    /// with ground contact, or when [`m_HeightOverGroundExcludingWater`](Self::m_HeightOverGroundExcludingWater)
+    /// is zero or less; otherwise the fall-distance calculation sets it to the distance down to the
+    /// ground or water surface, or the distance already fallen when no surface is reached within
+    /// its casts, never below [`m_HeightOverGround`](Self::m_HeightOverGround). The graph's
+    /// `CFallDistanceCondition` compares it with its distance.
+    #[address(0x3C)]
+    pub m_FallDistance: f32,
+    /// The time to reach the ground or water surface in the current fall, seconds, computed from
+    /// [`m_FallDistance`](Self::m_FallDistance) and the proxy's vertical velocity, and zeroed with
+    /// it.
+    #[address(0x40)]
+    pub m_TimeUntilLanding: f32,
 
     /// The running state machine instance this rule system drives.
     #[address(0x48)]
@@ -108,6 +122,32 @@ impl Transition {
     pub fn GetDestination(&self) -> *const State;
 }
 
+/// The state-machine condition `CGraphParentVehicleSpeedCondition`: whether the squared length of
+/// the ground-relative velocity of the vehicle the character is attached to at the character's
+/// position falls between the condition's squared minimum and maximum speeds. Rico's graph uses it
+/// as `C_CURRENT_VEHICLE_IS_MOVING`, `C_CURRENT_VEHICLE_IS_STATIONARY`,
+/// `C_VEHICLE_IS_FAST_ENOUGH_FOR_PARA_TRANSITION`, and
+/// `C_VEHICLE_IS_FAST_ENOUGH_FOR_BACKFLIP_EXIT`.
+#[min_size(0x18)]
+pub type GraphParentVehicleSpeedCondition {
+    /// The smallest squared speed, (metres per second) squared, that passes the condition.
+    #[address(0x10)]
+    pub m_MinSpeedSqrd: f32,
+    /// The largest squared speed, (metres per second) squared, that passes the condition.
+    #[address(0x14)]
+    pub m_MaxSpeedSqrd: f32,
+}
+impl GraphParentVehicleSpeedCondition {
+    /// Reads the character from `machine`'s user data, requires it to be attached to an
+    /// interaction graph whose vehicle parent is a
+    /// [`Vehicle`](vehicle::vehicle::Vehicle), and compares the squared length of
+    /// [`Vehicle::GetGroundRelativePointVelocity`](vehicle::vehicle::Vehicle::GetGroundRelativePointVelocity)
+    /// at the character's world position against [`m_MinSpeedSqrd`](Self::m_MinSpeedSqrd) and
+    /// [`m_MaxSpeedSqrd`](Self::m_MaxSpeedSqrd): true within that range.
+    #[address(0x140_AC1_6D0)]
+    pub fn Evaluate(&self, machine: *const StateMachineInstance, transition: *const Transition) -> bool;
+}
+
 /// The state-machine condition `CValidateStuntPositionCondition`: whether the character can take
 /// the stunt position of a vehicle graph node with a given identifier. A helicopter's door-side
 /// arrival drops into the helicopter's stunt hang through it once its clip ends; without that
@@ -121,4 +161,45 @@ impl ValidateStuntPositionCondition {
     /// when the node's best point is not blocked.
     #[address(0x140_7D0_D80)]
     pub fn Evaluate(&self, machine: *const StateMachineInstance, transition: *const Transition) -> bool;
+}
+
+/// The state-machine condition `CVerticalSpeedCondition`: whether the character's measured
+/// vertical velocity compares past its limit. The graph uses it as
+/// `C_JUMP_OR_FALL_TO_IN_AIR_SPEED` in the jumps' and falls' wingsuit and canopy openings.
+#[min_size(0x18)]
+pub type VerticalSpeedCondition {
+    /// The comparison limit, metres per second.
+    #[address(0x10)]
+    pub m_SpeedLimit: f32,
+    /// Whether the condition passes above the limit; clear, it passes below it.
+    #[address(0x14)]
+    pub m_IsLowerLimit: bool,
+}
+impl VerticalSpeedCondition {
+    /// Compares the vertical component of
+    /// [`Character::m_MeasuredWorldVelocity`](character::character::Character::m_MeasuredWorldVelocity)
+    /// with [`m_SpeedLimit`](Self::m_SpeedLimit): true above the limit when
+    /// [`m_IsLowerLimit`](Self::m_IsLowerLimit) is set, and below it when clear.
+    #[address(0x140_7CD_8F0)]
+    pub fn Evaluate(&self, machine: *const StateMachineInstance) -> bool;
+}
+
+/// The state-machine condition `CFallDistanceCondition`: whether the character's fall distance
+/// compares past its limit. The graph uses it as `C_JUMP_OR_FALL_TO_IN_AIR_HEIGHT` in the jumps'
+/// and falls' wingsuit and canopy openings.
+#[min_size(0x18)]
+pub type FallDistanceCondition {
+    /// The fall distance compared against, metres.
+    #[address(0x10)]
+    pub m_CompareDistance: f32,
+    /// Whether the condition passes below the distance; clear, it passes at or above it.
+    #[address(0x14)]
+    pub m_IsCloser: bool,
+}
+impl FallDistanceCondition {
+    /// Compares [`m_FallDistance`](AnimationRuleSystem::m_FallDistance) of the character's body
+    /// rule system with [`m_CompareDistance`](Self::m_CompareDistance): true at or above the
+    /// distance when [`m_IsCloser`](Self::m_IsCloser) is clear, and below it when set.
+    #[address(0x140_7CE_D70)]
+    pub fn Evaluate(&self, machine: *const StateMachineInstance) -> bool;
 }
