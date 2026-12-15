@@ -63,6 +63,7 @@ pub type AnimationRuleSystem {
     /// alongside [`m_HeightOverGround`](Self::m_HeightOverGround); a cast that hits nothing within
     /// its 200 metres leaves the full length less the cast's lift.
     pub m_HeightOverGroundExcludingWater: f32,
+
     /// The character's fall distance, metres. Zeroed by
     /// [`Character::DoGroundInfoRaycasts`](character::character::Character::DoGroundInfoRaycasts)
     /// with ground contact, or when [`m_HeightOverGroundExcludingWater`](Self::m_HeightOverGroundExcludingWater)
@@ -72,6 +73,7 @@ pub type AnimationRuleSystem {
     /// `CFallDistanceCondition` compares it with its distance.
     #[address(0x3C)]
     pub m_FallDistance: f32,
+
     /// The time to reach the ground or water surface in the current fall, seconds, computed from
     /// [`m_FallDistance`](Self::m_FallDistance) and the proxy's vertical velocity, and zeroed with
     /// it.
@@ -133,6 +135,7 @@ pub type GraphParentVehicleSpeedCondition {
     /// The smallest squared speed, (metres per second) squared, that passes the condition.
     #[address(0x10)]
     pub m_MinSpeedSqrd: f32,
+
     /// The largest squared speed, (metres per second) squared, that passes the condition.
     #[address(0x14)]
     pub m_MaxSpeedSqrd: f32,
@@ -171,6 +174,7 @@ pub type VerticalSpeedCondition {
     /// The comparison limit, metres per second.
     #[address(0x10)]
     pub m_SpeedLimit: f32,
+
     /// Whether the condition passes above the limit; clear, it passes below it.
     #[address(0x14)]
     pub m_IsLowerLimit: bool,
@@ -192,6 +196,7 @@ pub type FallDistanceCondition {
     /// The fall distance compared against, metres.
     #[address(0x10)]
     pub m_CompareDistance: f32,
+
     /// Whether the condition passes below the distance; clear, it passes at or above it.
     #[address(0x14)]
     pub m_IsCloser: bool,

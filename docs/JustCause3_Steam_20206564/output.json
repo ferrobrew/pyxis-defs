@@ -11113,7 +11113,7 @@
             ],
             "source": {
               "file_index": 10,
-              "line": 97
+              "line": 111
             }
           },
           {
@@ -11122,7 +11122,7 @@
             "doc": " Active for the current state; the ragdoll get-up task's entry sets a modifier from its\n properties with this type.",
             "source": {
               "file_index": 10,
-              "line": 100
+              "line": 114
             }
           }
         ],
@@ -11135,7 +11135,7 @@
       },
       "source": {
         "file_index": 10,
-        "line": 94
+        "line": 108
       }
     },
     "animation::rule_system::AnimationRuleSystem": {
@@ -11259,8 +11259,70 @@
             }
           },
           {
+            "visibility": "public",
+            "name": "m_FallDistance",
+            "doc": " The character's fall distance, metres. Zeroed by\n [`Character::DoGroundInfoRaycasts`](character::character::Character::DoGroundInfoRaycasts)\n with ground contact, or when [`m_HeightOverGroundExcludingWater`](Self::m_HeightOverGroundExcludingWater)\n is zero or less; otherwise the fall-distance calculation sets it to the distance down to the\n ground or water surface, or the distance already fallen when no surface is reached within\n its casts, never below [`m_HeightOverGround`](Self::m_HeightOverGround). The graph's\n `CFallDistanceCondition` compares it with its distance.",
+            "doc_links": [
+              {
+                "text": "character::character::Character::DoGroundInfoRaycasts",
+                "target_kind": "item",
+                "path": "character::character::Character",
+                "anchor": "func-DoGroundInfoRaycasts"
+              },
+              {
+                "text": "Self::m_HeightOverGroundExcludingWater",
+                "target_kind": "item",
+                "path": "animation::rule_system::AnimationRuleSystem",
+                "anchor": "field-m_HeightOverGroundExcludingWater"
+              },
+              {
+                "text": "Self::m_HeightOverGround",
+                "target_kind": "item",
+                "path": "animation::rule_system::AnimationRuleSystem",
+                "anchor": "field-m_HeightOverGround"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 60,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 74
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_TimeUntilLanding",
+            "doc": " The time to reach the ground or water surface in the current fall, seconds, computed from\n [`m_FallDistance`](Self::m_FallDistance) and the proxy's vertical velocity, and zeroed with\n it.",
+            "doc_links": [
+              {
+                "text": "Self::m_FallDistance",
+                "target_kind": "item",
+                "path": "animation::rule_system::AnimationRuleSystem",
+                "anchor": "field-m_FallDistance"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 64,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 79
+            }
+          },
+          {
             "visibility": "private",
-            "name": "_field_3c",
+            "name": "_field_44",
             "doc": null,
             "type_ref": {
               "type": "array",
@@ -11268,15 +11330,15 @@
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 12
+              "size": 4
             },
-            "offset": 60,
-            "size": 12,
+            "offset": 68,
+            "size": 4,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 10,
-              "line": 69
+              "line": 83
             }
           },
           {
@@ -11299,7 +11361,7 @@
             "is_base": false,
             "source": {
               "file_index": 10,
-              "line": 69
+              "line": 83
             }
           }
         ],
@@ -11348,7 +11410,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 10,
-              "line": 79
+              "line": 93
             }
           },
           {
@@ -11390,7 +11452,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 10,
-              "line": 87
+              "line": 101
             }
           }
         ],
@@ -11405,6 +11467,313 @@
       "source": {
         "file_index": 10,
         "line": 51
+      }
+    },
+    "animation::rule_system::FallDistanceCondition": {
+      "path": "animation::rule_system::FallDistanceCondition",
+      "visibility": "public",
+      "size": 24,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The state-machine condition `CFallDistanceCondition`: whether the character's fall distance\n compares past its limit. The graph uses it as `C_JUMP_OR_FALL_TO_IN_AIR_HEIGHT` in the jumps'\n and falls' wingsuit and canopy openings.",
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 16
+            },
+            "offset": 0,
+            "size": 16,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 194
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_CompareDistance",
+            "doc": " The fall distance compared against, metres.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 16,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 194
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_IsCloser",
+            "doc": " Whether the condition passes below the distance; clear, it passes at or above it.",
+            "type_ref": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "offset": 20,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 197
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_15",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 3
+            },
+            "offset": 21,
+            "size": 3,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 187
+            }
+          }
+        ],
+        "associated_functions": [
+          {
+            "visibility": "public",
+            "name": "Evaluate",
+            "doc": " Compares [`m_FallDistance`](AnimationRuleSystem::m_FallDistance) of the character's body\n rule system with [`m_CompareDistance`](Self::m_CompareDistance): true at or above the\n distance when [`m_IsCloser`](Self::m_IsCloser) is clear, and below it when set.",
+            "doc_links": [
+              {
+                "text": "AnimationRuleSystem::m_FallDistance",
+                "target_kind": "item",
+                "path": "animation::rule_system::AnimationRuleSystem",
+                "anchor": "field-m_FallDistance"
+              },
+              {
+                "text": "Self::m_CompareDistance",
+                "target_kind": "item",
+                "path": "animation::rule_system::FallDistanceCondition",
+                "anchor": "field-m_CompareDistance"
+              },
+              {
+                "text": "Self::m_IsCloser",
+                "target_kind": "item",
+                "path": "animation::rule_system::FallDistanceCondition",
+                "anchor": "field-m_IsCloser"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5376896368
+            },
+            "arguments": [
+              {
+                "type": "const_self"
+              },
+              {
+                "type": "field",
+                "name": "machine",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "animation::rule_system::StateMachineInstance"
+                  }
+                }
+              }
+            ],
+            "return_type": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "calling_convention": "system",
+            "source": {
+              "file_index": 10,
+              "line": 204
+            }
+          }
+        ],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 10,
+        "line": 191
+      }
+    },
+    "animation::rule_system::GraphParentVehicleSpeedCondition": {
+      "path": "animation::rule_system::GraphParentVehicleSpeedCondition",
+      "visibility": "public",
+      "size": 24,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The state-machine condition `CGraphParentVehicleSpeedCondition`: whether the squared length of\n the ground-relative velocity of the vehicle the character is attached to at the character's\n position falls between the condition's squared minimum and maximum speeds. Rico's graph uses it\n as `C_CURRENT_VEHICLE_IS_MOVING`, `C_CURRENT_VEHICLE_IS_STATIONARY`,\n `C_VEHICLE_IS_FAST_ENOUGH_FOR_PARA_TRANSITION`, and\n `C_VEHICLE_IS_FAST_ENOUGH_FOR_BACKFLIP_EXIT`.",
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 16
+            },
+            "offset": 0,
+            "size": 16,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 135
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_MinSpeedSqrd",
+            "doc": " The smallest squared speed, (metres per second) squared, that passes the condition.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 16,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 135
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_MaxSpeedSqrd",
+            "doc": " The largest squared speed, (metres per second) squared, that passes the condition.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 20,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 138
+            }
+          }
+        ],
+        "associated_functions": [
+          {
+            "visibility": "public",
+            "name": "Evaluate",
+            "doc": " Reads the character from `machine`'s user data, requires it to be attached to an\n interaction graph whose vehicle parent is a\n [`Vehicle`](vehicle::vehicle::Vehicle), and compares the squared length of\n [`Vehicle::GetGroundRelativePointVelocity`](vehicle::vehicle::Vehicle::GetGroundRelativePointVelocity)\n at the character's world position against [`m_MinSpeedSqrd`](Self::m_MinSpeedSqrd) and\n [`m_MaxSpeedSqrd`](Self::m_MaxSpeedSqrd): true within that range.",
+            "doc_links": [
+              {
+                "text": "vehicle::vehicle::Vehicle",
+                "target_kind": "item",
+                "path": "vehicle::vehicle::Vehicle"
+              },
+              {
+                "text": "vehicle::vehicle::Vehicle::GetGroundRelativePointVelocity",
+                "target_kind": "item",
+                "path": "vehicle::vehicle::Vehicle",
+                "anchor": "func-GetGroundRelativePointVelocity"
+              },
+              {
+                "text": "Self::m_MinSpeedSqrd",
+                "target_kind": "item",
+                "path": "animation::rule_system::GraphParentVehicleSpeedCondition",
+                "anchor": "field-m_MinSpeedSqrd"
+              },
+              {
+                "text": "Self::m_MaxSpeedSqrd",
+                "target_kind": "item",
+                "path": "animation::rule_system::GraphParentVehicleSpeedCondition",
+                "anchor": "field-m_MaxSpeedSqrd"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5379987152
+            },
+            "arguments": [
+              {
+                "type": "const_self"
+              },
+              {
+                "type": "field",
+                "name": "machine",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "animation::rule_system::StateMachineInstance"
+                  }
+                }
+              },
+              {
+                "type": "field",
+                "name": "transition",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "animation::rule_system::Transition"
+                  }
+                }
+              }
+            ],
+            "return_type": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "calling_convention": "system",
+            "source": {
+              "file_index": 10,
+              "line": 148
+            }
+          }
+        ],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 10,
+        "line": 132
       }
     },
     "animation::rule_system::State": {
@@ -11724,7 +12093,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 10,
-              "line": 108
+              "line": 122
             }
           }
         ],
@@ -11738,7 +12107,7 @@
       },
       "source": {
         "file_index": 10,
-        "line": 104
+        "line": 118
       }
     },
     "animation::rule_system::ValidateStuntPositionCondition": {
@@ -11794,7 +12163,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 10,
-              "line": 123
+              "line": 163
             }
           }
         ],
@@ -11808,7 +12177,163 @@
       },
       "source": {
         "file_index": 10,
-        "line": 116
+        "line": 156
+      }
+    },
+    "animation::rule_system::VerticalSpeedCondition": {
+      "path": "animation::rule_system::VerticalSpeedCondition",
+      "visibility": "public",
+      "size": 24,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The state-machine condition `CVerticalSpeedCondition`: whether the character's measured\n vertical velocity compares past its limit. The graph uses it as\n `C_JUMP_OR_FALL_TO_IN_AIR_SPEED` in the jumps' and falls' wingsuit and canopy openings.",
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 16
+            },
+            "offset": 0,
+            "size": 16,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 173
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_SpeedLimit",
+            "doc": " The comparison limit, metres per second.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 16,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 173
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_IsLowerLimit",
+            "doc": " Whether the condition passes above the limit; clear, it passes below it.",
+            "type_ref": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "offset": 20,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 176
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_15",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 3
+            },
+            "offset": 21,
+            "size": 3,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 10,
+              "line": 166
+            }
+          }
+        ],
+        "associated_functions": [
+          {
+            "visibility": "public",
+            "name": "Evaluate",
+            "doc": " Compares the vertical component of\n [`Character::m_MeasuredWorldVelocity`](character::character::Character::m_MeasuredWorldVelocity)\n with [`m_SpeedLimit`](Self::m_SpeedLimit): true above the limit when\n [`m_IsLowerLimit`](Self::m_IsLowerLimit) is set, and below it when clear.",
+            "doc_links": [
+              {
+                "text": "character::character::Character::m_MeasuredWorldVelocity",
+                "target_kind": "item",
+                "path": "character::character::Character",
+                "anchor": "field-m_MeasuredWorldVelocity"
+              },
+              {
+                "text": "Self::m_SpeedLimit",
+                "target_kind": "item",
+                "path": "animation::rule_system::VerticalSpeedCondition",
+                "anchor": "field-m_SpeedLimit"
+              },
+              {
+                "text": "Self::m_IsLowerLimit",
+                "target_kind": "item",
+                "path": "animation::rule_system::VerticalSpeedCondition",
+                "anchor": "field-m_IsLowerLimit"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5376891120
+            },
+            "arguments": [
+              {
+                "type": "const_self"
+              },
+              {
+                "type": "field",
+                "name": "machine",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "animation::rule_system::StateMachineInstance"
+                  }
+                }
+              }
+            ],
+            "return_type": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "calling_convention": "system",
+            "source": {
+              "file_index": 10,
+              "line": 184
+            }
+          }
+        ],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 10,
+        "line": 170
       }
     },
     "animation::skeleton::HKA_POSE_F_BONE_LOCAL_DIRTY": {
@@ -236075,10 +236600,13 @@
           "items": [
             "animation::rule_system::AnimationModifierType",
             "animation::rule_system::AnimationRuleSystem",
+            "animation::rule_system::FallDistanceCondition",
+            "animation::rule_system::GraphParentVehicleSpeedCondition",
             "animation::rule_system::State",
             "animation::rule_system::StateMachineInstance",
             "animation::rule_system::Transition",
-            "animation::rule_system::ValidateStuntPositionCondition"
+            "animation::rule_system::ValidateStuntPositionCondition",
+            "animation::rule_system::VerticalSpeedCondition"
           ],
           "submodules": {},
           "functions": [],
