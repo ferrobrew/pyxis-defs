@@ -1,6 +1,6 @@
 use graphics_engine::graphics_engine::{HContext_t, HRenderSetup_t, HTexture_t, RenderContext};
 use graphics_engine::render_pass::RBIInfo;
-use types::math::Matrix4;
+use types::math::{Matrix4, Vector4};
 
 /// Anti-aliasing resolve mode.
 #[copyable]
@@ -95,11 +95,62 @@ pub type PostEffectsManager {
     #[address(0x170)]
     pub m_GlobalContext: *mut PostEffectContext,
 
+    /// The smoothed near focus distance used by the bokeh depth-of-field focal parameters.
+    #[address(0x17C)]
+    pub m_NearFocusDistance: f32,
+
+    /// The smoothed far focus distance used by the bokeh depth-of-field focal parameters.
+    #[address(0x180)]
+    pub m_FarFocusDistance: f32,
+
+    /// The smoothed near maximum depth of field: the near focal range is active only when this and
+    /// [`m_NearFocusDistance`](Self::m_NearFocusDistance) are both positive.
+    #[address(0x1C0)]
+    pub m_NearMaxDof: f32,
+
+    /// The smoothed far maximum depth of field: the far focal range is active only when this and
+    /// [`m_FarFocusDistance`](Self::m_FarFocusDistance) are both positive.
+    #[address(0x1C4)]
+    pub m_FarMaxDof: f32,
+
+    /// The smoothed near focus differential, which scales the near focal coefficients
+    /// [`DOFUtil::GetFocalParams`](graphics_engine::post_effects::GetFocalParams) builds.
+    #[address(0x1C8)]
+    pub m_NearFocusDifferential: f32,
+
+    /// The smoothed far focus differential, which scales the far focal coefficients
+    /// [`DOFUtil::GetFocalParams`](graphics_engine::post_effects::GetFocalParams) builds.
+    #[address(0x1CC)]
+    pub m_FarFocusDifferential: f32,
+
+    /// The smoothed heat-haze strength; a positive value makes [`IsBokehActive`](Self::IsBokehActive)
+    /// true even without a focal range.
+    #[address(0x1D4)]
+    pub m_HeatHazeStrength: f32,
+
     /// Master enable for the post-effects chain. When clear, [`DepthOfFieldEffect::Apply`] swaps the
     /// full composite (exposure, grading, depth of field) for the tonemap-only or passthrough
     /// shader, and the manager skips the sun halo, fade, and global-pass enqueue.
     #[address(0x20E)]
     pub m_Enabled: bool,
+
+    /// One of the three bokeh enable flags [`IsBokehActive`](Self::IsBokehActive) ORs; cleared at
+    /// creation, and its writer is unverified.
+    #[address(0x210)]
+    pub m_EnableBokeh: bool,
+
+    /// One of the three bokeh enable flags: set by
+    /// [`EnableBokehWhenForceLowQualityVisuals`](Self::EnableBokehWhenForceLowQualityVisuals) from
+    /// the sequence effect's start and deactivation.
+    #[address(0x211)]
+    pub m_BokehWhenForceLowQualityVisuals: bool,
+
+    /// One of the three bokeh enable flags: set by
+    /// [`EnableBokehWhenForceLowQualityVisuals_UIManagerVersion`](Self::EnableBokehWhenForceLowQualityVisuals_UIManagerVersion)
+    /// from [`UIManager::UpdatePostEffects`](ui::ui_manager::UIManager::UpdatePostEffects) while the
+    /// UI's post-effect weight is positive (the pause and map backdrop blur).
+    #[address(0x212)]
+    pub m_BokehFromUi: bool,
 
     /// The sRGB views of the post chain's full-screen temporary textures, one per ring slot.
     #[address(0x280)]
@@ -135,9 +186,39 @@ impl PostEffectsManager {
     pub fn ApplyWorldFadeFilter(&mut self, dt: f32);
 
     /// Whether the bokeh depth-of-field path is active, selecting the downscale plus bokeh blur over
-    /// the plain [`BlurEffect`].
+    /// the plain [`BlurEffect`]. Holds while the chain is enabled
+    /// ([`m_Enabled`](Self::m_Enabled)), at least one of the three bokeh enable flags is set
+    /// ([`m_EnableBokeh`](Self::m_EnableBokeh),
+    /// [`m_BokehWhenForceLowQualityVisuals`](Self::m_BokehWhenForceLowQualityVisuals), or
+    /// [`m_BokehFromUi`](Self::m_BokehFromUi)), and either a focal range is active (a positive
+    /// focus distance with its maximum depth of field positive) or the heat haze strength is
+    /// positive.
     #[address(0x140_0A0_270)]
     pub fn IsBokehActive(&self) -> bool;
+
+    /// Stores a post-effect parameter request: when `threshold` exceeds the current threshold for
+    /// parameter `parameter`, stores `value` and the new threshold. Applies to the manager's
+    /// parameter table, which [`UpdateParameterRequests`](Self::UpdateParameterRequests) smooths
+    /// into the active values each frame.
+    #[address(0x140_0F9_D00)]
+    pub fn SetParameter(&mut self, parameter: i32, value: f32, threshold: f32);
+
+    /// Smooths the pending parameter requests into the manager's active parameter values and
+    /// resets the request thresholds.
+    #[address(0x140_0FA_180)]
+    pub fn UpdateParameterRequests(&mut self);
+
+    /// Sets the chain's master enable ([`m_Enabled`](Self::m_Enabled)).
+    #[address(0x140_0F9_B20)]
+    pub fn SetEnabled(&mut self, enabled: bool);
+
+    /// Sets [`m_BokehWhenForceLowQualityVisuals`](Self::m_BokehWhenForceLowQualityVisuals).
+    #[address(0x140_0FA_120)]
+    pub fn EnableBokehWhenForceLowQualityVisuals(&mut self, enabled: bool);
+
+    /// Sets [`m_BokehFromUi`](Self::m_BokehFromUi).
+    #[address(0x140_0FA_130)]
+    pub fn EnableBokehWhenForceLowQualityVisuals_UIManagerVersion(&mut self, enabled: bool);
 
     /// Whether motion blur is active.
     #[address(0x140_0FA_3E0)]
@@ -341,3 +422,10 @@ impl AntiAliasingEffect {
 /// 1..4 of the packing draw that ends the bokeh downscale prepass.
 #[address(0x140_0C7_7E0)]
 pub fn GetViewProjInverse(out: *mut Matrix4, ctx: *mut PostEffectContext) -> *mut Matrix4;
+
+/// Builds the bokeh depth-of-field's four focal coefficients into `out`, which is also returned,
+/// from the manager's smoothed focus distances, maximum depths of field, and focus differentials.
+/// A side with a non-positive focus distance leaves its coefficient pair zero; a positive distance
+/// clamps its differential to a minimum and its reciprocal becomes the pair's scale.
+#[address(0x140_0A7_B70)]
+pub fn GetFocalParams(out: *mut Vector4, mgr: *mut PostEffectsManager) -> *mut Vector4;

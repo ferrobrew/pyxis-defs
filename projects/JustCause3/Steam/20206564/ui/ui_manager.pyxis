@@ -461,6 +461,15 @@ impl UIManager {
     #[address(0x140_F1B_4C0)]
     pub fn IsUsingStaticBackGround(&self) -> bool;
 
+    /// Updates the UI's post-effect contribution: advances the menu blur's weight and, while the
+    /// weight is positive, enables the post-effects manager's UI bokeh flag
+    /// ([`m_BokehFromUi`](graphics_engine::post_effects::PostEffectsManager::m_BokehFromUi)) and
+    /// requests the menu's near blur amount and near and far focus distances through
+    /// [`PostEffectsManager::SetParameter`](graphics_engine::post_effects::PostEffectsManager::SetParameter).
+    /// Runs on the UI render path before the UI draws.
+    #[address(0x140_F89_DC0)]
+    pub fn UpdatePostEffects(&mut self, dt: f32, dtf: f32);
+
     /// The per-frame UI input step: computes gamepad use, runs
     /// [`MousePointerVisibility`](Self::MousePointerVisibility), dispatches the
     /// highest-input-priority `CUIBase`'s input management, then calls
