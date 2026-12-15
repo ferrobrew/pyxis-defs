@@ -1,5 +1,6 @@
 use animation::pose_producer::PoseProducer;
 use physics::{hknpRagdoll, hknpWorld};
+use state::StateContext;
 use types::math::Matrix4;
 
 /// A character's ragdoll instance (`NAnimationSystem::CRagdollInstanceImpl`): the Havok ragdoll
@@ -43,3 +44,34 @@ impl RagdollInstance {
     #[address(0x140_40E_F50)]
     pub fn PrePhysicsUpdate(&mut self, wanted_world_matrix: *const Matrix4, pose: *mut PoseProducer, dt: f32);
 }
+
+/// Enters the `NGetUpFromRagdoll` state task. Rico's graph runs it in `S_GETUP_BLENDIN` and
+/// `S_GETUP`, distinguished by the task's blend-in property. It reads the ragdoll blend progress
+/// and support velocity from the character's blackboard and applies a
+/// [`STATE_BOUND`](animation::rule_system::AnimationModifierType::STATE_BOUND) modifier for the
+/// matched get-up clip. For a valid world matrix in the blend-in state, it saves the current
+/// transform and computes the destination transform from the hips and the supporting surface.
+#[address(0x140_80E_370)]
+pub fn NGetUpFromRagdoll_OnEnter(context: *mut StateContext, properties: *const void, instance: *mut void);
+
+/// Exits the `NGetUpFromRagdoll` state task. It stores the blend progress and support velocity
+/// in the character's blackboard for the next state and clears the proxy input's
+/// [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity).
+#[address(0x140_80E_480)]
+pub fn NGetUpFromRagdoll_OnExit(context: *mut StateContext, properties: *const void, instance: *mut void);
+
+/// Updates the `NGetUpFromRagdoll` state task in
+/// [`UpdatePassPrePhysics_Serial`](character::character::Character::UpdatePassPrePhysics_Serial).
+/// It decreases the ragdoll's [`m_BlendWeight`](RagdollInstance::m_BlendWeight) as the blend
+/// progresses. In the blend-in state, it refreshes the destination transform early in the blend,
+/// interpolates the character's world position and orientation, and enables
+/// [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity) while positioning
+/// the proxy. The saved support velocity also advances both endpoints of the position blend.
+/// In the get-up state, it sets
+/// [`MOTION_STATE_TASK_DEFINED`](character::character::Character::MOTION_STATE_TASK_DEFINED) and
+/// clears [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity). Both paths
+/// write the support velocity to [`wantedVelocity`](physics::CharacterInput::wantedVelocity) in
+/// the character's local space. An optional animation segment separately blends the character and
+/// proxy orientation toward upright.
+#[address(0x140_80E_540)]
+pub fn NGetUpFromRagdoll_Update(context: *mut StateContext, properties: *const void, instance: *mut void);
