@@ -37,6 +37,44 @@ pub enum TranslationMode: i32 {
     ETranslationMode_COUNT = 0x2,
 }
 
+/// The effect system's runtime state (`SEffectSystem`), which owns the live particle effect
+/// instances and steps their simulation and render data. Only the type is needed here: the effect
+/// render job receives the system pointer from the frame's effect update and passes it back to
+/// [`EffectInstanceData::BeginUpdateRenderJob`].
+pub type EffectSystem;
+
+/// One playing particle effect's render-side state (`SEffectInstanceData`): the effect's two cached
+/// world placements, its handle in the effect system, its parameters, and its instantiators. The
+/// effect system's pool owns it, and an [`AttachedInstance`]'s effect holds its address while the
+/// effect plays.
+#[min_size(0x220), align(16)]
+pub type EffectInstanceData {
+    /// The effect's earlier cached world placement: the placement the effect system copies from
+    /// [`m_TransformT1`](Self::m_TransformT1) between updates, so the render job can interpolate
+    /// between them.
+    #[address(0x19C)]
+    pub m_TransformT0: Matrix4,
+
+    /// The effect's latest cached world placement, resolved each update by the attached instance's
+    /// transform function.
+    #[address(0x1DC)]
+    pub m_TransformT1: Matrix4,
+
+    /// The effect's instance handle in the effect system.
+    #[address(0x21C)]
+    pub m_Handle: u16,
+}
+impl EffectInstanceData {
+    /// Advances the effect instance for one rendered frame: interpolates
+    /// [`m_TransformT0`](Self::m_TransformT0) to [`m_TransformT1`](Self::m_TransformT1) by `dtf`
+    /// and submits the result to the effect system, starts, stops, or restarts the effect from its
+    /// state, refreshes its parameters, and updates its instantiators. `dt` is the frame's
+    /// simulation step. It runs for every live effect instance on the fragment worker that updates
+    /// the effect system for the frame.
+    #[address(0x140_4C5_090)]
+    pub fn BeginUpdateRenderJob(&mut self, system: *mut EffectSystem, dt: f32, dtf: f32);
+}
+
 /// The world placement handed to a playing attached effect (`SEffectTransformInfo`): a transform,
 /// the velocity of the attachment, and what the transform is used for. Resolved per instance each
 /// update by the instance's transform function and copied whole into
@@ -77,6 +115,11 @@ pub type AttachedInstance {
     /// How the instance's translation follows the attachment.
     #[address(0x50)]
     pub m_TranslationMode: TranslationMode,
+
+    /// The playing particle effect's instance data, or null when the instance has no particle
+    /// effect.
+    #[address(0x68)]
+    pub m_EffectInstance: *mut EffectInstanceData,
 
     /// The next playing instance in the owning container's list, or null.
     #[address(0x98)]
