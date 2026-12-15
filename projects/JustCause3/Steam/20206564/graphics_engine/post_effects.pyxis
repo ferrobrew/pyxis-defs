@@ -21,6 +21,7 @@ pub enum ToneMappingTechnique: i32 {
     Photographic = 0x2,
 }
 
+#[min_size(0x148)]
 pub type PostEffectContext {
     pub m_RenderContext: *mut RenderContext,
 
@@ -48,6 +49,17 @@ pub type PostEffectContext {
     /// this divided by the raw-brightness histogram mid-point.
     #[address(0x9C)]
     pub m_AutoExposureKey: f32,
+
+    /// The player's damage amount, which [`PlayerDamageEffect::Apply`] clamps to the unit range and
+    /// uses as the blend from the scene towards its greyscale form.
+    #[address(0x140)]
+    pub m_DamageAmount: f32,
+
+    /// When set, [`PlayerDamageEffect::Apply`] applies its contrast form over every pixel and skips
+    /// the stencil test that leaves the marked dynamic models untouched; clear, it draws the plain
+    /// blend and stencils around those models.
+    #[address(0x146)]
+    pub m_DamageContrast: bool,
 }
 
 #[min_size(0x4A0)]
@@ -72,6 +84,16 @@ pub type PostEffectsManager {
     /// to.
     #[address(0x110)]
     pub m_AntiAliasing: *mut AntiAliasingEffect,
+
+    /// The post-effect context of the world pass chain, whose
+    /// [`m_DamageContrast`](PostEffectContext::m_DamageContrast) selects the damage effect's
+    /// contrast form.
+    #[address(0x168)]
+    pub m_WorldContext: *mut PostEffectContext,
+
+    /// The post-effect context of the global-filter pass.
+    #[address(0x170)]
+    pub m_GlobalContext: *mut PostEffectContext,
 
     /// Master enable for the post-effects chain. When clear, [`DepthOfFieldEffect::Apply`] swaps the
     /// full composite (exposure, grading, depth of field) for the tonemap-only or passthrough
@@ -224,11 +246,25 @@ impl GlareEffect {
     pub fn Apply(&mut self, ctx: *mut HContext_t, pec: *mut PostEffectContext, a4: *mut void, a5: *mut void) -> u64;
 }
 
-/// The red damage vignette. Returns the input slot index unchanged.
+/// The red damage vignette.
 pub type PlayerDamageEffect;
 impl PlayerDamageEffect {
+    /// Clamps [`PostEffectContext::m_DamageAmount`] to the unit range and stores it as the effect's
+    /// strength. When the strength is zero, draws nothing and returns `input` unchanged. Otherwise
+    /// uploads four fragment constants to the effect's full-screen draw -- the strength, the
+    /// contrast enable, the contrast scale, and zero: the strength blends the scene towards
+    /// greyscale, and when the contrast enable is set the contrast scale first stretches the luma
+    /// about mid-grey, clamped to the unit range. The contrast enable is set, and the draw runs
+    /// with no stencil test, when [`PostEffectContext::m_DamageContrast`] is set. Otherwise the
+    /// contrast enable is clear, the draw tests stencil `NOT_EQUAL` against
+    /// [`damage_effect_stencil_bit`] with both the reference and read mask taking that bit and
+    /// all stencil operations `KEEP`, and a second draw through the `2DTexSimple` pass-through
+    /// program tests `EQUAL` against the same bit: the first overlays every pixel but those the
+    /// masked dynamic pass marked, and the second copies the marked pixels back from the input.
+    /// The stencil test is disabled again afterwards. Returns the next of the effect's two
+    /// alternating render setups, `(input + 1) % 2`.
     #[address(0x140_0F7_6E0)]
-    pub fn Apply(&mut self, ctx: *mut HContext_t, pec: *mut PostEffectContext, a4: *mut void, input: u32) -> u32;
+    pub fn Apply(&mut self, ctx: *mut HContext_t, pec: *mut PostEffectContext, mgr: *mut PostEffectsManager, input: u32) -> u32;
 }
 
 /// The sun halo. [`PreApply`](Self::PreApply) prepares it and sets the ready flag;
@@ -264,6 +300,10 @@ pub extern edge_stencil_enabled: bool;
 /// statically initialised in the module image).
 #[address(0x142_D3A_6FE)]
 pub extern edge_stencil_bit_mask: u8;
+/// The stencil bit [`PlayerDamageEffect::Apply`] compares against: its reference and read mask
+/// are this bit (`g_PlayerDamageStencilBit`, statically initialised in the module image).
+#[address(0x142_D3B_B50)]
+pub extern damage_effect_stencil_bit: u8;
 
 /// The anti-aliasing resolve. [`AAMode::AA_SMAA_T2X`] additionally reprojects against a previous-frame
 /// history texture.
