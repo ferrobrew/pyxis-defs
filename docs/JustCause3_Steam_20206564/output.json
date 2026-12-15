@@ -225462,7 +225462,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 195
+              "line": 197
             }
           },
           {
@@ -225479,7 +225479,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 196
+              "line": 198
             }
           },
           {
@@ -225496,7 +225496,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 197
+              "line": 199
             }
           },
           {
@@ -225513,7 +225513,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 198
+              "line": 200
             }
           }
         ],
@@ -225528,7 +225528,7 @@
       },
       "source": {
         "file_index": 114,
-        "line": 194
+        "line": 196
       }
     },
     "vehicle::parts::Part": {
@@ -225930,7 +225930,7 @@
             "doc": " The part took damage.",
             "source": {
               "file_index": 114,
-              "line": 240
+              "line": 242
             }
           },
           {
@@ -225939,7 +225939,7 @@
             "doc": " The part was worked on purpose, as a door the door controller opens.",
             "source": {
               "file_index": 114,
-              "line": 242
+              "line": 244
             }
           },
           {
@@ -225948,7 +225948,7 @@
             "doc": " The part starts in this state when the body is made.",
             "source": {
               "file_index": 114,
-              "line": 244
+              "line": 246
             }
           }
         ],
@@ -225961,7 +225961,7 @@
       },
       "source": {
         "file_index": 114,
-        "line": 238
+        "line": 240
       }
     },
     "vehicle::parts::PartInstance": {
@@ -226606,7 +226606,7 @@
           {
             "visibility": "public",
             "name": "GetPfxVehiclePartIfAny",
-            "doc": " The part's own body, a `CPfxVehiclePart` (a [`PfxRigidBody`](physics::PfxRigidBody)), when\n the part has been loosened or broken off into one; null while the part is merged into its\n body's own rigid body. It reads the part's world-collision rigid body and keeps it only when\n its type test says it is a vehicle part.",
+            "doc": " The part's own body, a `CPfxVehiclePart` (a [`PfxRigidBody`](physics::PfxRigidBody)), when\n the part has been loosened or broken off into one; null while the part is merged into its\n body's own rigid body. It reads the part's world-collision rigid body and keeps it only when\n its type test says it is a vehicle part. It is one of the part's two bodies: loosening also\n makes a raycast body, a second body on the same motion that ray queries hit, which this\n does not return.",
             "doc_links": [
               {
                 "text": "physics::PfxRigidBody",
@@ -226633,7 +226633,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 114,
-              "line": 169
+              "line": 171
             }
           }
         ],
@@ -226691,7 +226691,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 180
+              "line": 182
             }
           },
           {
@@ -226708,7 +226708,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 180
+              "line": 182
             }
           },
           {
@@ -226729,7 +226729,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 184
+              "line": 186
             }
           },
           {
@@ -226749,7 +226749,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 184
+              "line": 186
             }
           },
           {
@@ -226777,7 +226777,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 187
+              "line": 189
             }
           },
           {
@@ -226802,7 +226802,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 189
+              "line": 191
             }
           },
           {
@@ -226836,7 +226836,7 @@
             "is_base": false,
             "source": {
               "file_index": 114,
-              "line": 172
+              "line": 174
             }
           }
         ],
@@ -226880,7 +226880,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 114,
-              "line": 204
+              "line": 206
             }
           },
           {
@@ -226914,7 +226914,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 114,
-              "line": 209
+              "line": 211
             }
           },
           {
@@ -226985,7 +226985,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 114,
-              "line": 227
+              "line": 229
             }
           },
           {
@@ -227016,7 +227016,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 114,
-              "line": 232
+              "line": 234
             }
           }
         ],
@@ -227030,7 +227030,7 @@
       },
       "source": {
         "file_index": 114,
-        "line": 177
+        "line": 179
       }
     },
     "vehicle::parts::VehiclePartGameObject": {
@@ -227041,7 +227041,7 @@
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " `CVehiclePartGameObject`: the rigid object (`CRigidObject`) a vehicle spawns for a part that\n loosens or breaks off (`CVehicle::SpawnPhysicalPart`), such as an open door: it owns the part's\n own body and draws the part. Only some members are bound.",
+        "doc": " `CVehiclePartGameObject`: the rigid object (`CRigidObject`) a vehicle spawns for a part that\n loosens or breaks off (`CVehicle::SpawnPhysicalPart`), such as an open door: it owns the part's\n own body and draws the part. The part has two bodies on one motion\n (`CPartInstance::CreatePartBodies`): a dynamic body for the part's world-collision shape and a\n second for its raycast shape, which this object keeps beside the first\n (`CVehiclePartGameObject::CreateRaycastBody`) and links to its own engine instance, so a ray\n that hits the part reports this object on the second body. Only some members are bound.",
         "fields": [],
         "associated_functions": [
           {
@@ -227071,7 +227071,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 114,
-              "line": 255
+              "line": 261
             }
           },
           {
@@ -227097,7 +227097,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 114,
-              "line": 260
+              "line": 266
             }
           }
         ],
@@ -227111,7 +227111,7 @@
       },
       "source": {
         "file_index": 114,
-        "line": 250
+        "line": 256
       }
     },
     "vehicle::stunt_areas::StuntArea": {
