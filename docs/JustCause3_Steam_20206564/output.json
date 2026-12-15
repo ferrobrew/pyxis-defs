@@ -112483,7 +112483,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 394
+              "line": 406
             }
           },
           {
@@ -112500,7 +112500,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 394
+              "line": 406
             }
           },
           {
@@ -112529,7 +112529,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 389
+              "line": 401
             }
           }
         ],
@@ -112598,7 +112598,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 399
+              "line": 411
             }
           },
           {
@@ -112653,7 +112653,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 404
+              "line": 416
             }
           },
           {
@@ -112700,7 +112700,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 409
+              "line": 421
             }
           }
         ],
@@ -112714,7 +112714,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 392
+        "line": 404
       }
     },
     "graphics_engine::post_effects::BlurEffect": {
@@ -113416,24 +113416,86 @@
     "graphics_engine::post_effects::PlayerDamageEffect": {
       "path": "graphics_engine::post_effects::PlayerDamageEffect",
       "visibility": "public",
-      "size": 0,
+      "size": 72,
       "alignment": 8,
       "category": "defined",
       "kind": {
         "type": "type",
         "doc": " The red damage vignette.",
-        "fields": [],
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 64
+            },
+            "offset": 0,
+            "size": 64,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 336
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_Strength",
+            "doc": " The clamped damage strength uploaded as the fragment program's first constant; zero skips the\n draw.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 64,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 336
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_Contrast",
+            "doc": " The contrast scale uploaded as the fragment program's third constant; the shader applies it\n only when the contrast enable is set.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 68,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 56,
+              "line": 341
+            }
+          }
+        ],
         "associated_functions": [
           {
             "visibility": "public",
             "name": "Apply",
-            "doc": " Clamps [`PostEffectContext::m_DamageAmount`] to the unit range and stores it as the effect's\n strength. When the strength is zero, draws nothing and returns `input` unchanged. Otherwise\n uploads four fragment constants to the effect's full-screen draw -- the strength, the\n contrast enable, the contrast scale, and zero: the strength blends the scene towards\n greyscale, and when the contrast enable is set the contrast scale first stretches the luma\n about mid-grey, clamped to the unit range. The contrast enable is set, and the draw runs\n with no stencil test, when [`PostEffectContext::m_DamageContrast`] is set. Otherwise the\n contrast enable is clear, the draw tests stencil `NOT_EQUAL` against\n [`damage_effect_stencil_bit`] with both the reference and read mask taking that bit and\n all stencil operations `KEEP`, and a second draw through the `2DTexSimple` pass-through\n program tests `EQUAL` against the same bit: the first overlays every pixel but those the\n masked dynamic pass marked, and the second copies the marked pixels back from the input.\n The stencil test is disabled again afterwards. Returns the next of the effect's two\n alternating render setups, `(input + 1) % 2`.",
+            "doc": " Clamps [`PostEffectContext::m_DamageAmount`] to the unit range and stores it in\n [`m_Strength`](Self::m_Strength). When the strength is zero, draws nothing and returns\n `input` unchanged. Otherwise\n uploads four fragment constants to the effect's full-screen draw -- the strength, the\n contrast enable, the contrast scale, and zero: the strength blends the scene towards\n greyscale, and when the contrast enable is set the contrast scale first stretches the luma\n about mid-grey, clamped to the unit range. The contrast enable is set, and the draw runs\n with no stencil test, when [`PostEffectContext::m_DamageContrast`] is set. Otherwise the\n contrast enable is clear, the draw tests stencil `NOT_EQUAL` against\n [`damage_effect_stencil_bit`] with both the reference and read mask taking that bit and\n all stencil operations `KEEP`, and a second draw through the `2DTexSimple` pass-through\n program tests `EQUAL` against the same bit: the first overlays every pixel but those the\n masked dynamic pass marked, and the second copies the marked pixels back from the input.\n The stencil test is disabled again afterwards. Returns the next of the effect's two\n alternating render setups, `(input + 1) % 2`.",
             "doc_links": [
               {
                 "text": "PostEffectContext::m_DamageAmount",
                 "target_kind": "item",
                 "path": "graphics_engine::post_effects::PostEffectContext",
                 "anchor": "field-m_DamageAmount"
+              },
+              {
+                "text": "Self::m_Strength",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PlayerDamageEffect",
+                "anchor": "field-m_Strength"
               },
               {
                 "text": "PostEffectContext::m_DamageContrast",
@@ -113504,7 +113566,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 348
+              "line": 360
             }
           }
         ],
@@ -113518,7 +113580,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 331
+        "line": 332
       }
     },
     "graphics_engine::post_effects::PostEffectContext": {
@@ -115347,7 +115409,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 358
+              "line": 370
             }
           },
           {
@@ -115378,7 +115440,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 358
+              "line": 370
             }
           },
           {
@@ -115413,7 +115475,7 @@
             "is_base": false,
             "source": {
               "file_index": 56,
-              "line": 351
+              "line": 363
             }
           }
         ],
@@ -115471,7 +115533,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 362
+              "line": 374
             }
           },
           {
@@ -115505,7 +115567,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 56,
-              "line": 365
+              "line": 377
             }
           }
         ],
@@ -115519,7 +115581,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 354
+        "line": 366
       }
     },
     "graphics_engine::post_effects::ToneMappingTechnique": {
@@ -115609,7 +115671,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 387
+        "line": 399
       }
     },
     "graphics_engine::post_effects::edge_stencil_bit_mask": {
@@ -115629,7 +115691,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 383
+        "line": 395
       }
     },
     "graphics_engine::post_effects::edge_stencil_enabled": {
@@ -115649,7 +115711,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 379
+        "line": 391
       }
     },
     "graphics_engine::post_effects::jitter_scale_factor": {
@@ -115676,7 +115738,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 375
+        "line": 387
       }
     },
     "graphics_engine::post_effects::jittered_samples": {
@@ -115717,7 +115779,7 @@
       },
       "source": {
         "file_index": 56,
-        "line": 372
+        "line": 384
       }
     },
     "graphics_engine::render_block::DetailRBType": {
@@ -244150,7 +244212,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 56,
-                "line": 424
+                "line": 436
               }
             },
             {
@@ -244195,7 +244257,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 56,
-                "line": 431
+                "line": 443
               }
             }
           ],
