@@ -3,9 +3,23 @@ use types::std_vector::Vector;
 use state::StateContext;
 
 /// The IK solve step requested for an effector target, and the accumulated step for a pass. Each
-/// target carries its own step; the pass's step is promoted to the maximum of its targets' steps
-/// (with arm-combining special cases) before [`Solve`](HumanIK::Solve) maps it to the Autodesk
-/// HumanIK solver bitmask. Higher values solve more of the body.
+/// target carries its own step, and
+/// [`UpdateEffectorsFromTargets`](HumanIK::UpdateEffectorsFromTargets) promotes the pass's step
+/// over its targets before [`Solve`](HumanIK::Solve) maps it to the Autodesk HumanIK solver
+/// bitmask. Higher values solve more of the body.
+///
+/// The promotion walks the pass's position targets and then its rotation targets, in list order.
+/// One arm's step on a pass at the other arm's makes [`ARMS`](SolveStep::ARMS); an arm's step,
+/// either arm's or both arms', on a pass at [`SPINE_ONLY`](SolveStep::SPINE_ONLY) or
+/// [`SPINE_HEAD_ONLY`](SolveStep::SPINE_HEAD_ONLY) makes [`UPPER_BODY`](SolveStep::UPPER_BODY); any
+/// other step raises the pass's step to its own when it is higher. So apart from the arms, the pass
+/// solves at the highest step any target carries, and only those steps' masks matter: the mask for
+/// [`UPPER_BODY`](SolveStep::UPPER_BODY) has none of the lower body's bits, the ones
+/// [`SPINE_HEAD_LOWER_BODY`](SolveStep::SPINE_HEAD_LOWER_BODY)'s mask adds over
+/// [`SPINE_HEAD_ONLY`](SolveStep::SPINE_HEAD_ONLY)'s, so a pass holding an
+/// [`UPPER_BODY`](SolveStep::UPPER_BODY) target beside lower-body targets at
+/// [`SPINE_HEAD_LOWER_BODY`](SolveStep::SPINE_HEAD_LOWER_BODY) solves without the legs.
+/// [`FULL_BODY`](SolveStep::FULL_BODY)'s mask holds every bit of both.
 pub enum SolveStep: i32 {
     UNDEFINED = 0x0,
     SPINE_ONLY = 0x1,
@@ -430,6 +444,8 @@ impl HumanIK {
     /// A pass holds at most one position target per effector: if an entry for `effector` already
     /// exists — including one [`ClearTargets`](Self::ClearTargets) has invalidated but not yet
     /// removed — it is overwritten in place and re-validated rather than a second entry being added.
+    /// The overwrite takes every argument of the call, the `solve_step` among them, so the last
+    /// supplier's step is the entry's.
     ///
     /// The prototype is confirmed.
     #[address(0x140_408_860)]
@@ -487,7 +503,8 @@ impl HumanIK {
     pub fn CharacterToIKState(&mut self, pose: u64);
 
     /// Pushes the active pass's queued targets into the HIK effector-set state and promotes the
-    /// pass's [`SolveStep`], then applies the current per-effector control values.
+    /// pass's [`SolveStep`] by each target's, as [`SolveStep`] describes, then applies the current
+    /// per-effector control values.
     ///
     /// Every entry in the pass's lists is applied, whether or not it `is_valid`: an invalidated
     /// leftover keeps steering its effector with its stale data while its reach weight blends out.
