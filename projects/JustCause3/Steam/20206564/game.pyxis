@@ -163,8 +163,8 @@ pub bitflags GameUpdateFlags: u32 {
 pub type GameStateRun;
 impl GameStateRun {
     /// `CGameStateRun::Update`: the run state's sim tick, called by [`Game::UpdateGame`] once per
-    /// tick in play and by [`GameStateFrontend::Update`] once its sub-state reaches the main menu
-    /// with the world loaded behind it. It queues the frame's raycast fragments, then the input
+    /// tick in play and by [`GameStateFrontend::Update`] from its load wait onward, once the
+    /// world is behind the title. It queues the frame's raycast fragments, then the input
     /// job ([`RunInputThread`]), and runs the network, traffic and ambient-spawn starts, the task
     /// pool's continuations, the road decorations, the water, the effects' pre-simulation update,
     /// the world time, the render cameras' transform history, the character manager's
@@ -234,9 +234,10 @@ impl GameStateFrontend {
     /// `CGameStateFrontend::Update`: the frontend's tick, stepping its sub-state machine (waiting
     /// for IO, the title, login, language, loading the global data, the spawn, landscape, and
     /// location loads, and the main menu). Before the main menu's sub-states it calls
-    /// [`GameState::PreUpdate`] inline on the game thread with its own reduced update. Once the
-    /// world is loaded behind the main menu it calls [`GameStateRun::Update`] instead, so the input
-    /// job runs as it does in play.
+    /// [`GameState::PreUpdate`] inline on the game thread with its own reduced update. From the
+    /// load wait onward ([`GameStateFrontendSubState::LOAD_WAIT`]) it calls [`GameStateRun::Update`]
+    /// instead, so the input job runs as it does in play. The camera is made active only when the
+    /// load wait hands over to [`GameStateFrontendSubState::MAIN_MENU`].
     #[address(0x140_A15_A40)]
     pub fn Update(update_contexts: *mut UpdateContexts);
 
@@ -244,6 +245,55 @@ impl GameStateFrontend {
     /// system ([`SpawnSystem::ResetSystem`](spawn_system::SpawnSystem::ResetSystem)).
     #[address(0x140_9AC_700)]
     pub fn ResetSystems();
+}
+
+/// The step of [`GameStateFrontend`]'s state machine, which [`GameStateFrontend::Update`] runs a
+/// tick of. The machine begins at the title and loads, in order, the spawn point, the landscape,
+/// and the locations before the main menu, and returns to the title when the player quits to it.
+#[singleton(0x142_D6F_8AC), copyable]
+pub enum GameStateFrontendSubState: u32 {
+    /// `CGameStateFrontend::UpdateWaitIO`: waits for the file IO.
+    WAIT_IO = 0x0,
+    /// `CGameStateFrontend::UpdateAwaitUnload`: waits for the previous session to unload.
+    AWAIT_UNLOAD = 0x1,
+    /// Waits for the downloadable content manager to finish enumerating, and shows the wrong
+    /// game version message when it has to.
+    WAIT_DLC_ENUMERATION = 0x2,
+    /// `CGameStateFrontend::UpdateWaitDLCVersionMsg`: waits for the wrong game version message.
+    WAIT_DLC_VERSION_MSG = 0x3,
+    /// `CGameStateFrontend::UpdateWaitResources`: waits for the frontend's resources.
+    WAIT_RESOURCES = 0x4,
+    /// `CGameStateFrontend::UpdateLoadGlobal`: loads the global data.
+    LOAD_GLOBAL = 0x5,
+    /// `CGameStateFrontend::UpdateTitle`: the title screen, where the quit to the menu returns.
+    TITLE = 0x6,
+    /// `CGameStateFrontend::UpdateLogin`: the login.
+    LOGIN = 0x7,
+    /// `CGameStateFrontend::UpdateLanguage`: the language selection.
+    LANGUAGE = 0x8,
+    /// Waits for the login manager to settle, and resets to the title when the player is logged
+    /// out.
+    WAIT_LOGIN = 0x9,
+    /// `CGameStateFrontend::UpdateLoadSpawn`: waits for the game locations, then places the
+    /// spawn.
+    LOAD_SPAWN = 0xA,
+    /// `CGameStateFrontend::UpdateLoadLandscape`: loads the landscape.
+    LOAD_LANDSCAPE = 0xB,
+    /// `CGameStateFrontend::UpdateLoadLocations`: loads the locations.
+    LOAD_LOCATIONS = 0xC,
+    /// `CGameStateFrontend::UpdateLoadWait`: waits for the streaming, the landscape, the climate
+    /// zones, and the title's intro sequence to finish, then makes the game camera active, sets
+    /// up the frontend scene, and shows the main menu. The local player exists from here on.
+    LOAD_WAIT = 0xD,
+    /// The main menu is up over the loaded world. The step starts the game itself when the title
+    /// has asked for that, and otherwise only raises the low memory messages. Starting the game
+    /// moves on to [`DONE`](Self::DONE), and only from here.
+    MAIN_MENU = 0xE,
+    /// `CGameStateFrontend::UpdateDone`: the game has started, and the next tick leaves the
+    /// frontend for the run state.
+    DONE = 0xF,
+    /// `CGameStateFrontend::UpdateQuit`: the player is quitting the game.
+    QUIT = 0x10,
 }
 
 /// The resource cache shared by resource handles and game-object initialization contexts.
