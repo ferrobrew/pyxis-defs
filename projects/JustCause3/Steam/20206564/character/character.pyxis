@@ -8,6 +8,7 @@ use character::avatar::{Avatar, MentalState};
 use character::control_parameters::ControlParameters;
 use character::inventory::{EquipMode, Inventory, WeaponSlot};
 use character::swim_action_params::SwimActionParams;
+use character::wingsuit_action_params::WingsuitActionParams;
 use input::locomotion::CharacterMovementSettings;
 use interaction::InteractionUserProxy;
 use equipment::attached_effects::AttachedEffectContainer;
@@ -441,6 +442,10 @@ pub type Character {
     /// aim reference moves.
     #[address(0x2_BB0)]
     pub m_IdleFidgetTimer: f32,
+
+    /// The wingsuit's per-character state; see [`WingsuitActionParams`].
+    #[address(0x2_E34)]
+    pub m_WingsuitActionParams: WingsuitActionParams,
 
     /// The swim locomotion family's per-character state; see [`SwimActionParams`].
     #[address(0x3_004)]
