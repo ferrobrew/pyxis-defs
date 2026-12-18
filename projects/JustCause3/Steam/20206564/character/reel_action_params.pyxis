@@ -1,0 +1,26 @@
+use types::math::Vector3;
+
+/// `SReelActionParams`: the per-character state of a grapple reel, embedded in
+/// [`Character`](character::character::Character). The reel task updates it as the reel runs. Only
+/// some members are bound.
+#[size(0x90), align(4)]
+pub type ReelActionParams {
+    /// The direction from where the reel started toward its target, normalized: on the reel's
+    /// first update, from the character's root toward the point the reel then steers to. On a
+    /// vehicle that update first sets it from the body's position toward the hook, for the
+    /// update's entry selection, then replaces it.
+    #[address(0x44)]
+    pub m_OriginalDir: Vector3,
+    /// Where the reel started: the character's root on the reel's first update.
+    pub m_OriginalPos: Vector3,
+    /// The distance from the reel's start to its first target.
+    pub m_OrigReelDist: f32,
+
+    /// The direction from the character's root to the reel's target on the previous tick. The reel
+    /// task stores each tick's direction once the tick's target is known, and passes the stored one
+    /// to the vehicle entry's update
+    /// ([`VehicleGrapplePointProxy::UpdateVehicleReelInEntrySelection`](equipment::grapple_point_proxy::VehicleGrapplePointProxy::UpdateVehicleReelInEntrySelection)),
+    /// which faces a stunt-area entry along it.
+    #[address(0x84)]
+    pub m_PreviousReelDirection: Vector3,
+}

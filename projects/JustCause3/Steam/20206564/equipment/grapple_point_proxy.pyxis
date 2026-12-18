@@ -1,5 +1,6 @@
 use character::character::Character;
 use game::GameObject;
+use interaction::{InteractionGraph, InteractionGraphEntry, InteractionUserProxy};
 use types::math::{Matrix4, Vector3};
 use vehicle::vehicle::Vehicle;
 
@@ -103,13 +104,40 @@ pub enum VehicleGrappleType: i32 {
     None = 0x5,
 }
 
+/// How a vehicle reel places its chosen stunt-area entry
+/// (`CVehicleGrapplePointProxy::EStuntPlaneTargetPolicy`), in
+/// [`VehicleGrapplePointProxy::m_StuntplaneTargetPolicy`]. The entry selection
+/// ([`ExtractReelInEntryInfo`](VehicleGrapplePointProxy::ExtractReelInEntryInfo)) sets it, from how
+/// far the character lies off the area's plane as seen from where the hook struck, and each
+/// recalculation
+/// ([`RecalculateReelInEntryTranslation`](VehicleGrapplePointProxy::RecalculateReelInEntryTranslation))
+/// places the entry by it.
+#[copyable]
+pub enum StuntPlaneTargetPolicy: i32 {
+    /// The chosen entry is not on a stunt area.
+    STUNTPLANE_POLICY_NOT_SET = 0x0,
+    /// The entry is placed from the character's position: where it projects onto the area, facing
+    /// along the reel's direction, or, while the character is over the area and not far below it,
+    /// at the area's nearest edge, facing along the line between that edge and the character.
+    STUNTPLANE_POLICY_EDGE = 0x1,
+    /// The entry is placed where the hook struck, projected onto the area, facing along the reel's
+    /// direction.
+    STUNTPLANE_POLICY_ACTUAL_TARGET = 0x2,
+}
+
 /// A grapple attachment to a vehicle or one of its physics parts (`CVehicleGrapplePointProxy`).
 /// While the character reels toward a vehicle it also holds the vehicle interaction-graph entry
-/// the reel will end in: the reel prefers any valid entry on the vehicle's door side and falls back
-/// to a hang entry, so a reel onto a helicopter ends at its door side when one validates.
-#[min_size(0xC4)]
+/// the reel will end in, and the reel steers to that entry's start
+/// ([`GetReelInStuntPosition`](Self::GetReelInStuntPosition)) rather than to the hook. On a
+/// helicopter the reel prefers any valid entry on the door side and falls back to a hang entry, so
+/// a reel onto a helicopter ends at its door side when one validates. On a vehicle with stunt
+/// areas the entries are its stunt-area nodes, which carry no authored facing: the reel's direction
+/// supplies it.
+#[min_size(0xC8)]
 pub type VehicleGrapplePointProxy {
-    /// Where the reel's chosen entry starts, in the vehicle's interaction graph's space.
+    /// Where the reel's chosen entry starts, in the vehicle's interaction graph's space: the
+    /// entry's goal less the land clip's root motion along the entry's facing. The reel's target
+    /// while the entry stands chosen.
     #[address(0xA8)]
     pub m_ReelInEntryPositionGS: Vector3,
     /// Where the reel's chosen entry ends, in the graph's space. Its sideways part is what the
@@ -119,9 +147,12 @@ pub type VehicleGrapplePointProxy {
     /// The index of the reel's chosen entry in the vehicle's interaction graph, or -1 for none.
     /// While the reel runs, its update revalidates the chosen entry on every tick and, with none
     /// chosen or the chosen one no longer valid, selects afresh from the character's position and
-    /// the reel's direction (`CVehicleGrapplePointProxy::ExtractReelInEntryInfo`): it prefers the
-    /// nearest valid entry on the door side and falls back to the nearest hang entry.
+    /// the reel's direction ([`ExtractReelInEntryInfo`](Self::ExtractReelInEntryInfo)): it prefers
+    /// the nearest valid entry on the door side and falls back to the nearest hang entry, or, on a
+    /// vehicle with stunt areas, takes the stunt-area entry whose start the reel's path reaches.
     pub m_ReelInEntryIndex: i32,
+    /// How the chosen stunt-area entry is placed.
+    pub m_StuntplaneTargetPolicy: StuntPlaneTargetPolicy,
 }
 impl VehicleGrapplePointProxy {
     /// The kind of vehicle the attachment is on: [`VehicleGrappleType::None`] when the proxy is
@@ -145,8 +176,65 @@ impl VehicleGrapplePointProxy {
     /// valid entry has its start and goal recalculated. With none chosen, or the chosen one no
     /// longer valid, an entry is selected afresh. Returns whether an entry stands chosen. Returns
     /// false without choosing for a vehicle that is upside down or refuses reel entries.
+    ///
+    /// The reel task passes the reel's direction on the previous tick
+    /// ([`ReelActionParams::m_PreviousReelDirection`](character::reel_action_params::ReelActionParams::m_PreviousReelDirection)),
+    /// and records the result in the hook's attachment setup: an entry stands chosen, or the reel
+    /// steers to the hook itself.
     #[address(0x140_944_120)]
     pub fn UpdateVehicleReelInEntrySelection(&mut self, character: *mut Character, extension_position: *const Vector3, direction: *const Vector3) -> bool;
+
+    /// Writes the chosen entry's start ([`m_ReelInEntryPositionGS`](Self::m_ReelInEntryPositionGS))
+    /// carried into the world through the vehicle's interaction graph's transform into
+    /// `ws_pos_out`. Returns false for a proxy that is not live, without a chosen entry, or without
+    /// a vehicle. The grappling hook reads it as the reel's target on a vehicle. The disassembler
+    /// labels this function `CGrapplingHookWire::IsTowingAnything`.
+    #[address(0x140_93C_A00)]
+    pub fn GetReelInStuntPosition(&self, ws_pos_out: *mut Vector3) -> bool;
+
+    /// Selects the reel's entry afresh for `character` reeling toward `grappled_pos_ws` along
+    /// `estimated_reel_direction_ws`, returning whether one was found. It first clears the chosen
+    /// entry, its start, and its goal, so a selection that finds nothing leaves none chosen. It
+    /// walks the vehicle's interaction-graph entries whose act, the grapple's stunt land, leads
+    /// from the character's state to the entry's state. For a stunt-area node it places a reference
+    /// transform at the hook's point, at the character's projection onto the area, or at the
+    /// area's nearest edge ([`StuntPlaneTargetPolicy`]), facing along the reel's direction, and
+    /// offsets the start from the goal by the land clip's root motion
+    /// ([`CalculateReelInEntryTranslation`](Self::CalculateReelInEntryTranslation)). A candidate
+    /// whose start lies behind the character along the direction is dropped, unless it is placed at
+    /// the nearest edge of an area the character is over. It scores the rest with a path check,
+    /// stores the winner in [`m_ReelInEntryIndex`](Self::m_ReelInEntryIndex) with its start, its
+    /// goal, and its policy, and adds it to the character's interaction user as a valid entry.
+    /// [`UpdateVehicleReelInEntrySelection`](Self::UpdateVehicleReelInEntrySelection) calls it.
+    #[address(0x140_93B_2F0)]
+    pub fn ExtractReelInEntryInfo(&mut self, character: *mut Character, vehicle: *mut Vehicle, grappled_pos_ws: *const Vector3, estimated_reel_direction_ws: *const Vector3) -> bool;
+
+    /// Whether the chosen `entry` of `graph` is still valid for `character`, by the sideways test
+    /// [`m_ReelInGoalPositionGS`](Self::m_ReelInGoalPositionGS) describes.
+    #[address(0x140_910_860)]
+    pub fn RevalidateReelInEntry(&mut self, character: *mut Character, vehicle: *mut Vehicle, user: *mut InteractionUserProxy, graph: *mut InteractionGraph, entry: *mut InteractionGraphEntry) -> bool;
+
+    /// Moves the chosen `entry`'s start for `character` reeling toward `grappled_pos_ws`. For a
+    /// stunt-area node it rebuilds the entry's reference transform facing along
+    /// `estimated_reel_dir_ws`, placed as [`m_StuntplaneTargetPolicy`](Self::m_StuntplaneTargetPolicy)
+    /// says; for another node, at the graph's closest point to the character. It offsets the start
+    /// from the land clip's root motion
+    /// ([`CalculateReelInEntryTranslation`](Self::CalculateReelInEntryTranslation)) and commits it
+    /// to [`m_ReelInEntryPositionGS`](Self::m_ReelInEntryPositionGS) only when it lies ahead of the
+    /// character along the entry's facing and, for a stunt-area node, the path to it is clear;
+    /// otherwise the start stays where it was. Since the reel steers toward the start and, through
+    /// the reel task's direction, the start's facing follows the reel, a character that passes the
+    /// start on a moving vehicle is given one facing back the way it came.
+    #[address(0x140_8F7_FC0)]
+    pub fn RecalculateReelInEntryTranslation(&mut self, character: *mut Character, grappled_pos_ws: *const Vector3, estimated_reel_dir_ws: *const Vector3, user: *mut InteractionUserProxy, graph: *mut InteractionGraph, entry: *mut InteractionGraphEntry);
+
+    /// Computes `entry`'s start and goal in graph space (`start_out`, `goal_out`) from the
+    /// reference transform `reference_transform_gs` and the entry's animation's extracted root
+    /// motion, for a reel along `direction_gs`. Returns whether it could. `recalculating` is true
+    /// from the recalculation and false from the selection; `off_target` is true unless the entry is
+    /// placed by [`StuntPlaneTargetPolicy::STUNTPLANE_POLICY_ACTUAL_TARGET`].
+    #[address(0x140_8D8_DF0)]
+    pub fn CalculateReelInEntryTranslation(&mut self, user: *mut InteractionUserProxy, entry: *mut InteractionGraphEntry, direction_gs: *const Vector3, reference_transform_gs: *const Matrix4, recalculating: bool, off_target: bool, start_out: *mut Vector3, goal_out: *mut Vector3) -> bool;
 
     /// Moves the attachment to a new world-space position and normal, updating both its visual
     /// local transform and its physics-local attachment while retaining the vehicle.

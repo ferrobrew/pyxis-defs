@@ -7,6 +7,7 @@ use blackboard::ObjectBlackboard;
 use character::avatar::{Avatar, MentalState};
 use character::control_parameters::ControlParameters;
 use character::inventory::{EquipMode, Inventory, WeaponSlot};
+use character::reel_action_params::ReelActionParams;
 use character::swim_action_params::SwimActionParams;
 use character::wingsuit_action_params::WingsuitActionParams;
 use input::locomotion::CharacterMovementSettings;
@@ -450,6 +451,10 @@ pub type Character {
     /// The swim locomotion family's per-character state; see [`SwimActionParams`].
     #[address(0x3_004)]
     pub m_SwimActionParams: SwimActionParams,
+
+    /// The grapple reel's per-character state; see [`ReelActionParams`].
+    #[address(0x3_280)]
+    pub m_ReelActionParams: ReelActionParams,
 }
 impl Character {
     #[address(0x140_7D5_B00)]
