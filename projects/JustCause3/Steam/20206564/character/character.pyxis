@@ -12,7 +12,7 @@ use character::swim_action_params::SwimActionParams;
 use character::wingsuit_action_params::WingsuitActionParams;
 use input::locomotion::CharacterMovementSettings;
 use interaction::InteractionUserProxy;
-use equipment::attached_effects::AttachedEffectContainer;
+use equipment::attached_effects::{AttachedEffectContainer, AttachedEffectUsage};
 use equipment::grappling_hook::GrapplingHook;
 use equipment::weapon::WeaponBase;
 use game::GameObjectUpdateContext;
@@ -455,6 +455,29 @@ pub type Character {
     /// The grapple reel's per-character state; see [`ReelActionParams`].
     #[address(0x3_280)]
     pub m_ReelActionParams: ReelActionParams,
+
+    /// The `WingsuitBoost` usage of [`m_AttachedEffects`](Self::m_AttachedEffects): the boost
+    /// wingsuit's thruster effect and its sound, resolved when the character's properties are set,
+    /// and null when the container did not load it. For the player,
+    /// [`UpdatePassFinalizePose_Parallel`](Self::UpdatePassFinalizePose_Parallel) activates it,
+    /// with no restart and against
+    /// [`EGameMaterialId_Default`](physics::GameMaterialId::EGameMaterialId_Default), on every
+    /// pass while the boost wingsuit ([`HasBoostWingsuit`](Self::HasBoostWingsuit)) boosts in
+    /// flight or the boost suit's ground take-off runs, unless the
+    /// [`hash_upgrade_wingsuit_boost_increase_power`](profile_manager::hash_upgrade_wingsuit_boost_increase_power)
+    /// gear mod is purchased and enabled, when it plays
+    /// [`m_WingsuitBoostUpgradeEffectUsage`](Self::m_WingsuitBoostUpgradeEffectUsage) instead. On
+    /// every other pass it deactivates both usages softly
+    /// ([`DeactivateAttachedEffect`](equipment::attached_effects::AttachedEffectContainer::DeactivateAttachedEffect)).
+    #[address(0x3_450)]
+    pub m_WingsuitBoostEffectUsage: *mut AttachedEffectUsage,
+
+    /// The `WingsuitBoostUpgrade` usage of [`m_AttachedEffects`](Self::m_AttachedEffects): the
+    /// boost's effect and sound while the boost-power gear mod is purchased and enabled, played in
+    /// place of [`m_WingsuitBoostEffectUsage`](Self::m_WingsuitBoostEffectUsage) under the same
+    /// conditions.
+    #[address(0x3_458)]
+    pub m_WingsuitBoostUpgradeEffectUsage: *mut AttachedEffectUsage,
 }
 impl Character {
     #[address(0x140_7D5_B00)]
@@ -734,8 +757,8 @@ impl Character {
     #[address(0x140_75F_630)]
     pub fn IsUsingWingsuit(&self) -> bool;
 
-    /// Whether the character has the boost wingsuit, the wingsuit with guns: the flag on its aim
-    /// control, false without one. While it has it and flies the wingsuit
+    /// Whether the character has the boost wingsuit, the wingsuit with guns: the boost flag of the
+    /// wingsuit object its inventory holds, false without one. While it has it and flies the wingsuit
     /// ([`IsUsingWingsuit`](Self::IsUsingWingsuit)), the inventory's weapon updates
     /// ([`Inventory::UpdateWeapons_Parallel`](character::inventory::Inventory::UpdateWeapons_Parallel))
     /// update the wingsuit's guns in place of the wielded weapon.
