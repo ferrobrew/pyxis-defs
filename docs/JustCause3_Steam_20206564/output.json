@@ -10882,6 +10882,233 @@
         "line": 62
       }
     },
+    "animation::ragdoll::GetUpFromRagdollInstanceProperties": {
+      "path": "animation::ragdoll::GetUpFromRagdollInstanceProperties",
+      "visibility": "public",
+      "size": 144,
+      "alignment": 4,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The per-instance runtime state of the `NGetUpFromRagdoll` state task\n (`NGetUpFromRagdoll::SInstanceProperties`).",
+        "fields": [
+          {
+            "visibility": "public",
+            "name": "m_BlendTime",
+            "doc": " How far the blend has run, seconds. [`NGetUpFromRagdoll_OnEnter`] reads it from the\n character's blackboard, where [`NGetUpFromRagdoll_OnExit`] stores it, so the get-up state\n carries on from where the blend-in left off. [`NGetUpFromRagdoll_Update`] advances it by the\n update's [`m_Dt`](StateContext::m_Dt) while it is short of\n [`GetUpFromRagdollProperties::m_BlendDuration`], and derives the blend from it before\n advancing.",
+            "doc_links": [
+              {
+                "text": "NGetUpFromRagdoll_OnEnter",
+                "target_kind": "module",
+                "path": "animation::ragdoll",
+                "anchor": "func-NGetUpFromRagdoll_OnEnter"
+              },
+              {
+                "text": "NGetUpFromRagdoll_OnExit",
+                "target_kind": "module",
+                "path": "animation::ragdoll",
+                "anchor": "func-NGetUpFromRagdoll_OnExit"
+              },
+              {
+                "text": "NGetUpFromRagdoll_Update",
+                "target_kind": "module",
+                "path": "animation::ragdoll",
+                "anchor": "func-NGetUpFromRagdoll_Update"
+              },
+              {
+                "text": "StateContext::m_Dt",
+                "target_kind": "item",
+                "path": "state::StateContext",
+                "anchor": "field-m_Dt"
+              },
+              {
+                "text": "GetUpFromRagdollProperties::m_BlendDuration",
+                "target_kind": "item",
+                "path": "animation::ragdoll::GetUpFromRagdollProperties",
+                "anchor": "field-m_BlendDuration"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 0,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 9,
+              "line": 72
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_StartTransform",
+            "doc": " The character's [`m_WorldMatrixT1`](character::character::Character::m_WorldMatrixT1) as\n the blend-in began, which the root's blend starts from.",
+            "doc_links": [
+              {
+                "text": "character::character::Character::m_WorldMatrixT1",
+                "target_kind": "item",
+                "path": "character::character::Character",
+                "anchor": "field-m_WorldMatrixT1"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "types::math::Matrix4"
+            },
+            "offset": 4,
+            "size": 64,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 9,
+              "line": 75
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_DestinationTransform",
+            "doc": " Where the blend-in places the root: on the surface under the ragdoll's hips, aligned with\n it (`NRagdollUtility::CreateSurfaceAlignedCharacterWorldTransform`), facing as the ragdoll's\n pose matched.",
+            "type_ref": {
+              "type": "raw",
+              "path": "types::math::Matrix4"
+            },
+            "offset": 68,
+            "size": 64,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 9,
+              "line": 79
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_SupportVelocity",
+            "doc": " The velocity of the surface under the hips, from the same call, which carries both ends of\n the root's blend along with a moving support.",
+            "type_ref": {
+              "type": "raw",
+              "path": "types::math::Vector3"
+            },
+            "offset": 132,
+            "size": 12,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 9,
+              "line": 82
+            }
+          }
+        ],
+        "associated_functions": [],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 9,
+        "line": 65
+      }
+    },
+    "animation::ragdoll::GetUpFromRagdollProperties": {
+      "path": "animation::ragdoll::GetUpFromRagdollProperties",
+      "visibility": "public",
+      "size": 8,
+      "alignment": 4,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The per-state loaded properties of the `NGetUpFromRagdoll` state task\n (`NGetUpFromRagdoll::SProperties`). Only some members are bound.",
+        "fields": [
+          {
+            "visibility": "public",
+            "name": "m_BlendDuration",
+            "doc": " How long the blend from the ragdoll to the animation runs, seconds: the time over which\n [`NGetUpFromRagdoll_Update`] brings the ragdoll's\n [`m_BlendWeight`](RagdollInstance::m_BlendWeight) down to zero and, in the blend-in state,\n turns the root to its destination.",
+            "doc_links": [
+              {
+                "text": "NGetUpFromRagdoll_Update",
+                "target_kind": "module",
+                "path": "animation::ragdoll",
+                "anchor": "func-NGetUpFromRagdoll_Update"
+              },
+              {
+                "text": "RagdollInstance::m_BlendWeight",
+                "target_kind": "item",
+                "path": "animation::ragdoll::RagdollInstance",
+                "anchor": "field-m_BlendWeight"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 0,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 9,
+              "line": 56
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_IsBlendIn",
+            "doc": " Whether the task runs as the blend-in (`S_GETUP_BLENDIN`), which places the root, rather\n than as the get-up proper (`S_GETUP`), which plays the matched clip.",
+            "type_ref": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "offset": 4,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 9,
+              "line": 59
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_5",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 3
+            },
+            "offset": 5,
+            "size": 3,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 9,
+              "line": 48
+            }
+          }
+        ],
+        "associated_functions": [],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 9,
+        "line": 51
+      }
+    },
     "animation::ragdoll::RagdollInstance": {
       "path": "animation::ragdoll::RagdollInstance",
       "visibility": "public",
@@ -237334,6 +237561,8 @@
         "ragdoll": {
           "doc": null,
           "items": [
+            "animation::ragdoll::GetUpFromRagdollInstanceProperties",
+            "animation::ragdoll::GetUpFromRagdollProperties",
             "animation::ragdoll::RagdollInstance"
           ],
           "submodules": {},
@@ -237341,8 +237570,14 @@
             {
               "visibility": "public",
               "name": "NGetUpFromRagdoll_OnEnter",
-              "doc": " Enters the `NGetUpFromRagdoll` state task. Rico's graph runs it in `S_GETUP_BLENDIN` and\n `S_GETUP`, distinguished by the task's blend-in property. It reads the ragdoll blend progress\n and support velocity from the character's blackboard and applies a\n [`STATE_BOUND`](animation::rule_system::AnimationModifierType::STATE_BOUND) modifier for the\n matched get-up clip. For a valid world matrix in the blend-in state, it saves the current\n transform and computes the destination transform from the hips and the supporting surface.",
+              "doc": " Enters the `NGetUpFromRagdoll` state task. Rico's graph runs it in `S_GETUP_BLENDIN` and\n `S_GETUP`, distinguished by [`GetUpFromRagdollProperties::m_IsBlendIn`]. It reads the blend\n progress and support velocity from the character's blackboard and applies a\n [`STATE_BOUND`](animation::rule_system::AnimationModifierType::STATE_BOUND) modifier for the\n matched get-up clip. For a valid world matrix in the blend-in state, it saves the current\n transform and computes the destination transform from the hips and the supporting surface.",
               "doc_links": [
+                {
+                  "text": "GetUpFromRagdollProperties::m_IsBlendIn",
+                  "target_kind": "item",
+                  "path": "animation::ragdoll::GetUpFromRagdollProperties",
+                  "anchor": "field-m_IsBlendIn"
+                },
                 {
                   "text": "animation::rule_system::AnimationModifierType::STATE_BOUND",
                   "target_kind": "item",
@@ -237373,7 +237608,7 @@
                     "type": "const_pointer",
                     "inner": {
                       "type": "raw",
-                      "path": "void"
+                      "path": "animation::ragdoll::GetUpFromRagdollProperties"
                     }
                   }
                 },
@@ -237384,7 +237619,7 @@
                     "type": "mut_pointer",
                     "inner": {
                       "type": "raw",
-                      "path": "void"
+                      "path": "animation::ragdoll::GetUpFromRagdollInstanceProperties"
                     }
                   }
                 }
@@ -237393,7 +237628,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 9,
-                "line": 55
+                "line": 92
               }
             },
             {
@@ -237431,7 +237666,7 @@
                     "type": "const_pointer",
                     "inner": {
                       "type": "raw",
-                      "path": "void"
+                      "path": "animation::ragdoll::GetUpFromRagdollProperties"
                     }
                   }
                 },
@@ -237442,7 +237677,7 @@
                     "type": "mut_pointer",
                     "inner": {
                       "type": "raw",
-                      "path": "void"
+                      "path": "animation::ragdoll::GetUpFromRagdollInstanceProperties"
                     }
                   }
                 }
@@ -237451,13 +237686,13 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 9,
-                "line": 61
+                "line": 98
               }
             },
             {
               "visibility": "public",
               "name": "NGetUpFromRagdoll_Update",
-              "doc": " Updates the `NGetUpFromRagdoll` state task in\n [`UpdatePassPrePhysics_Serial`](character::character::Character::UpdatePassPrePhysics_Serial).\n It decreases the ragdoll's [`m_BlendWeight`](RagdollInstance::m_BlendWeight) as the blend\n progresses. In the blend-in state, it refreshes the destination transform early in the blend,\n interpolates the character's world position and orientation, and enables\n [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity) while positioning\n the proxy. The saved support velocity also advances both endpoints of the position blend.\n In the get-up state, it sets\n [`MOTION_STATE_TASK_DEFINED`](character::character::Character::MOTION_STATE_TASK_DEFINED) and\n clears [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity). Both paths\n write the support velocity to [`wantedVelocity`](physics::CharacterInput::wantedVelocity) in\n the character's local space. An optional animation segment separately blends the character and\n proxy orientation toward upright.",
+              "doc": " Updates the `NGetUpFromRagdoll` state task in\n [`UpdatePassPrePhysics_Serial`](character::character::Character::UpdatePassPrePhysics_Serial).\n It brings the ragdoll's [`m_BlendWeight`](RagdollInstance::m_BlendWeight) down as\n [`m_BlendTime`](GetUpFromRagdollInstanceProperties::m_BlendTime) approaches\n [`m_BlendDuration`](GetUpFromRagdollProperties::m_BlendDuration), to zero at the end. In the\n blend-in state, it refreshes the destination transform early in the blend, sets the\n character's world transform between the start and the destination (the orientation in\n proportion to the blend's progress, the position reaching the destination within the blend's\n first part), and enables [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity)\n while positioning the proxy. The saved support velocity then advances both endpoints of the\n position blend. In the get-up state, it sets\n [`MOTION_STATE_TASK_DEFINED`](character::character::Character::MOTION_STATE_TASK_DEFINED) and\n clears [`gameControledVelocity`](physics::CharacterInput::gameControledVelocity). Both paths\n write the support velocity to [`wantedVelocity`](physics::CharacterInput::wantedVelocity) in\n the character's local space. An optional animation segment separately blends the character and\n proxy orientation toward upright.",
               "doc_links": [
                 {
                   "text": "character::character::Character::UpdatePassPrePhysics_Serial",
@@ -237470,6 +237705,18 @@
                   "target_kind": "item",
                   "path": "animation::ragdoll::RagdollInstance",
                   "anchor": "field-m_BlendWeight"
+                },
+                {
+                  "text": "GetUpFromRagdollInstanceProperties::m_BlendTime",
+                  "target_kind": "item",
+                  "path": "animation::ragdoll::GetUpFromRagdollInstanceProperties",
+                  "anchor": "field-m_BlendTime"
+                },
+                {
+                  "text": "GetUpFromRagdollProperties::m_BlendDuration",
+                  "target_kind": "item",
+                  "path": "animation::ragdoll::GetUpFromRagdollProperties",
+                  "anchor": "field-m_BlendDuration"
                 },
                 {
                   "text": "physics::CharacterInput::gameControledVelocity",
@@ -237512,7 +237759,7 @@
                     "type": "const_pointer",
                     "inner": {
                       "type": "raw",
-                      "path": "void"
+                      "path": "animation::ragdoll::GetUpFromRagdollProperties"
                     }
                   }
                 },
@@ -237523,7 +237770,7 @@
                     "type": "mut_pointer",
                     "inner": {
                       "type": "raw",
-                      "path": "void"
+                      "path": "animation::ragdoll::GetUpFromRagdollInstanceProperties"
                     }
                   }
                 }
@@ -237532,7 +237779,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 9,
-                "line": 77
+                "line": 117
               }
             }
           ],
