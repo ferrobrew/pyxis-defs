@@ -2,7 +2,7 @@ use character::character::Character;
 use equipment::weapon::WeaponBase;
 use game::GameObjectUpdateContext;
 use input::input_action_map::Action;
-use interaction::{InteractionContext, InteractionUserProxy};
+use interaction::{InteractionContext, InteractionGraphEntry, InteractionUserProxy};
 use state::StateContext;
 use types::math::{Matrix4, Vector3};
 use types::shared_ptr::SharedPtr;
@@ -207,6 +207,17 @@ impl Vehicle {
     /// part into the body there.
     #[address(0x140_FC7_2B0)]
     pub fn CloseDoor(&mut self, slot: DoorSlot);
+
+    /// Whether any door of `slot` is [`DoorState::DOOR_CLOSED`]: merged into the vehicle's body.
+    /// False for a slot without doors, and for one whose doors hang open, are opening or closing,
+    /// or broke off.
+    #[address(0x140_FC7_510)]
+    pub fn IsDoorClosed(&self, slot: DoorSlot) -> bool;
+
+    /// Whether `slot` has a door that has not broken off: one of its [`DoorInfo`]s is not
+    /// [`DoorState::DOOR_MISSING`].
+    #[address(0x140_FC7_540)]
+    pub fn DoorExists(&self, slot: DoorSlot) -> bool;
 
     /// Notes that the doors of `slot` finished closing: queues the slot's door-closed effect usage
     /// (the folding wing, the cargo bay door, and the missile hatch have their own), and for the
@@ -517,6 +528,44 @@ pub type DoorInfo {
 
     #[address(0x3C)]
     pub m_Flags: u32,
+}
+
+/// `CEntryVehicleDoorIsClosedCondition`: an animation-graph condition on a vehicle entry of the
+/// character's interaction graph, which holds while the door of its slot exists and is closed.
+/// An entry whose clip opens the door is expected to carry it, so that with that door open or
+/// broken off the graph takes the slot's entry without a door (such as
+/// `S_ENTER_PASSENGER_NO_DOOR_VEHICLE`), in which the character climbs in past the open doorway;
+/// which entries carry it is in the shipped interaction graphs and is unverified. Only the slot is
+/// bound.
+#[min_size(0x18)]
+pub type EntryVehicleDoorIsClosedCondition {
+    /// The door slot the condition reads.
+    #[address(0x10)]
+    pub m_DoorSlot: DoorSlot,
+}
+impl EntryVehicleDoorIsClosedCondition {
+    /// Whether the entry's vehicle, the top root object of `entry`'s graph's context, is a
+    /// [`Vehicle`] whose door of [`m_DoorSlot`](Self::m_DoorSlot) exists and is closed
+    /// ([`Vehicle::DoorExists`], [`Vehicle::IsDoorClosed`]).
+    #[address(0x140_AC2_050)]
+    pub fn EvaluateEntry(&self, user: *mut InteractionUserProxy, entry: *mut InteractionGraphEntry) -> bool;
+}
+
+/// `CEntryVehicleDoorExistCondition`: an animation-graph condition on a vehicle entry of the
+/// character's interaction graph, which holds while its slot has a door that has not broken off,
+/// whether open or closed. Only the slot is bound.
+#[min_size(0x18)]
+pub type EntryVehicleDoorExistCondition {
+    /// The door slot the condition reads.
+    #[address(0x10)]
+    pub m_DoorSlot: DoorSlot,
+}
+impl EntryVehicleDoorExistCondition {
+    /// Whether the entry's vehicle, the top root object of `entry`'s graph's context, is a
+    /// [`Vehicle`] whose slot [`m_DoorSlot`](Self::m_DoorSlot) has a door
+    /// ([`Vehicle::DoorExists`]).
+    #[address(0x140_AC2_140)]
+    pub fn EvaluateEntry(&self, user: *mut InteractionUserProxy, entry: *mut InteractionGraphEntry) -> bool;
 }
 
 /// `CVehicleDoorController`: a vehicle's doors ([`DoorInfo`]), kept in a
