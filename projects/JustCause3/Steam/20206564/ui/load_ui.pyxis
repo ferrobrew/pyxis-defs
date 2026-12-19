@@ -1,0 +1,59 @@
+use ui::ui_base::UIBase;
+
+/// The loading screen (`CLoadUI`, a [`UIBase`]): the movie with the loading image, the tips, and
+/// the progress bar. Entering the load state (`CGameStateLoad::OnEnter`), a teleport that uses the
+/// loading screen, and a restart point activate it. It is closed either at once
+/// ([`UIBase::Deactivate`]) or after a delay ([`DeactivateTimed`](Self::DeactivateTimed)): leaving
+/// the load state (`CGameStateLoad::OnExit`) arms the delay
+/// [`GAME_LOAD_EXIT_DEACTIVATE_TIME`](Self::GAME_LOAD_EXIT_DEACTIVATE_TIME) unless the mission
+/// system holds the screen, so the screen stays fully drawn for that long into the run state. No
+/// native code fades it. While it is active or wanted active, the UI manager refuses to open the
+/// pause menu.
+#[singleton(0x142_F38_848), size(0x110)]
+pub type LoadUI {
+    /// The `CLoadUI` vtable (the [`UIBase`] virtuals).
+    pub const VFTABLE: u64 = 0x1424ACA38,
+    /// The delay, seconds, that leaving the load state passes to
+    /// [`DeactivateTimed`](Self::DeactivateTimed) when the mission system does not hold the
+    /// screen.
+    pub const GAME_LOAD_EXIT_DEACTIVATE_TIME: f32 = 0.25,
+
+    #[base]
+    pub base: UIBase,
+
+    /// The progress last sent to the movie's `SetLoadProgress`, from zero to one. It only rises;
+    /// [`OnActiveImpl`](Self::OnActiveImpl) resets it below zero before sending zero.
+    #[address(0xF0)]
+    pub m_CurrentProgress: f32,
+
+    /// The pending timed close's delay, seconds, or zero when none is pending. Set by
+    /// [`DeactivateTimed`](Self::DeactivateTimed); [`UpdateImpl`](Self::UpdateImpl) clears it when
+    /// it closes the screen, and [`OnActiveImpl`](Self::OnActiveImpl) clears it.
+    #[address(0xF4)]
+    pub m_DeactivateTime: f32,
+
+    /// The UI time accumulated toward [`m_DeactivateTime`](Self::m_DeactivateTime).
+    #[address(0xF8)]
+    pub m_DeactivateTimeProgress: f32,
+}
+impl LoadUI {
+    /// Arms the timed close: sets [`m_DeactivateTime`](Self::m_DeactivateTime) to `time` and
+    /// zeroes [`m_DeactivateTimeProgress`](Self::m_DeactivateTimeProgress). The screen stays
+    /// active, and drawn, until [`UpdateImpl`](Self::UpdateImpl) has accumulated `time`.
+    #[address(0x140_DFB_450)]
+    pub fn DeactivateTimed(&mut self, time: f32);
+
+    /// The `OnActive` override: resets the progress and the timed close, stops the rumble and the
+    /// slow motion, and disables the player's steering.
+    #[address(0x140_E4E_5F0)]
+    pub fn OnActiveImpl(&mut self);
+
+    /// The `Update` override, which the UI manager's pre-render runs only while the screen is
+    /// [`ACTIVE`](ui::overlay_ui::UIBaseState::ACTIVE), before the root movie advances: it lifts
+    /// a fully black overlay when a script fade raised the screen, advances the automatic
+    /// progress, and, while a timed close is pending, adds `dt` to
+    /// [`m_DeactivateTimeProgress`](Self::m_DeactivateTimeProgress) and deactivates the screen
+    /// once it reaches [`m_DeactivateTime`](Self::m_DeactivateTime).
+    #[address(0x140_E4E_670)]
+    pub fn UpdateImpl(&mut self, dt: f32, dtf: f32);
+}

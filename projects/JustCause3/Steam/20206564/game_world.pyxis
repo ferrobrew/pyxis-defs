@@ -1,6 +1,7 @@
-use game::GameObjectUpdateContext;
+use game::{GameObject, GameObjectUpdateContext};
 use hash::HashString;
 use types::math::Matrix4;
+use types::shared_ptr::SharedPtr;
 
 /// The game world interface (`IGameWorld`), reached through the `Base::CSingle<IGameWorld>`
 /// instance pointer. The concrete object is `CGameWorld`, which owns the object manager, the
@@ -20,6 +21,14 @@ pub type GameWorld {
     pub const TELEPORT_FLAG_LEAVE_PLAYER_DISABLED: u32 = 0x4,
 
     vftable {
+        /// Creates a game object of the class `class_hash` names through the object manager's
+        /// factory, writes the strong reference into `result`, and returns `result`; the
+        /// reference is null when no creator has that class. With `add_to_world` the object is
+        /// also registered for the world's updates. The caller owns the reference and releases it
+        /// with [`ReleaseSharedPtrGameObject`](types::shared_ptr::ReleaseSharedPtrGameObject).
+        #[index(1)]
+        pub fn CreateGameObject(&mut self, result: *mut SharedPtr<GameObject>, class_hash: *const HashString, add_to_world: bool) -> *mut SharedPtr<GameObject>;
+
         /// Commits the world update queue's pending registrations and removals
         /// ([`UpdateQueue::CommitAddRemove`](update_queue::UpdateQueue::CommitAddRemove)), then
         /// runs the pre-simulation half of the queue (the priorities below 1024) with `context`,

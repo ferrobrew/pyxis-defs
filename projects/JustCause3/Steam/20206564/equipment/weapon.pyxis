@@ -3,6 +3,7 @@ use animation::message::AnimationMessageData;
 use character::character::{AnimatedModel, Character};
 use character::inventory::WeaponSlot;
 use equipment::explosive::PlantedExplosive;
+use force_pulse::ForcePulse;
 use game::{GameObject, GameObjectRenderContext, GameObjectUpdateContext};
 use graphics_engine::model_instance::{Model, ModelInstance};
 use interaction::InteractionContext;
@@ -1348,6 +1349,13 @@ pub type WeaponBase {
     /// clear. The bullet weapons ([`BulletWeaponBase::Fire_Projectile`]) pass it to each bullet and
     /// tracer as the bullet's player flag.
     pub m_IsUserPlayer: bool,
+
+    /// The weapon's template blast ([`ForcePulse`]), resolved by `Init` from the weapon's
+    /// force-pulse object id, or null for a weapon without one. An explosive the weapon sets off
+    /// detonates by copying it into a fresh pulse
+    /// ([`ForcePulse::CopyDataFrom`](ForcePulse::CopyDataFrom)).
+    #[address(0x530)]
+    pub m_ForcePulse: SharedPtr<ForcePulse>,
 
     /// The weapon's components ([`WeaponComponentBase`]): its model parts
     /// ([`ModelAttachementWeaponComponent`] and the barrel recoil and spin parts derived from it),
