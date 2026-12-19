@@ -62,6 +62,19 @@ impl InteractionUserProxy {
     pub fn ProcessPotentialEntries(&mut self) -> bool;
 }
 
+/// One interaction (`CInteraction`): conditions on its user and up to sixteen components that act
+/// on the user. Its layout is unmapped.
+pub type Interaction;
+impl Interaction {
+    /// Runs the interaction on `user`: it activates the components, and when the conditions pass
+    /// for `user`, executes each component that allows the user, in order; then it deactivates the
+    /// components. Returns whether the conditions passed. The main menu's scene
+    /// ([`MissionManager::SetupFrontendScene`](mission::MissionManager::SetupFrontendScene)), the
+    /// context action rules, the character rules, and the interaction triggers call it.
+    #[address(0x140_A46_030)]
+    pub fn DoInteraction(&mut self, user: *mut InteractionUserProxy) -> bool;
+}
+
 /// The interaction graph entry condition `CInteractionGraphParentWeaponNotInInventory`, one of the
 /// pickup conditions: a pickup graph that uses it is not offered to a character that already
 /// carries a weapon of the same kind in the offered weapon's slot. Only its evaluation is mapped.

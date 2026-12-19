@@ -1,4 +1,6 @@
+use game::GameObject;
 use graph_script::WeaponCacheEntry;
+use types::shared_ptr::SharedPtr;
 use types::std_vector::Vector;
 
 /// The mission manager (`NMissionSystem::CMissionManager`): the active mission, its restart
@@ -46,6 +48,19 @@ impl MissionManager {
     /// start call it.
     #[address(0x140_ACE_FE0)]
     pub fn GoToRestartPoint(&mut self, restart_point: *const void);
+
+    /// Sets up the main menu's scene around the restart point `restart_point`, a shared pointer
+    /// taken by value (the function releases it). Of the restart point's children, it activates
+    /// the scene's camera object and applies its day cycle, and it takes the restart point's
+    /// interaction context, or the first child that is one. It then runs the context's first
+    /// interaction ([`Interaction::DoInteraction`](interaction::Interaction::DoInteraction)) on the
+    /// local player's character's interaction user, which puts the character into the scene's
+    /// looped context action, the pose the player stands in behind the menu, until the game starts.
+    /// The frontend's load wait calls it once the world has loaded
+    /// ([`GameStateFrontendSubState::LOAD_WAIT`](game::GameStateFrontendSubState::LOAD_WAIT)),
+    /// unless a new game is starting.
+    #[address(0x140_AC9_3F0)]
+    pub fn SetupFrontendScene(&mut self, restart_point: *mut SharedPtr<GameObject>);
 }
 
 /// The challenge manager (`CROMManager`), which starts, retries, restarts, and aborts the
