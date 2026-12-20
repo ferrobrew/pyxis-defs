@@ -3,6 +3,7 @@ use character::character::Character;
 use physics::PfxRigidBody;
 use equipment::attached_effects::{AttachedEffectContainer, AttachedEffectUsage};
 use equipment::wire_end::{HookTargetInfo, WireEnd};
+use game::GameObject;
 use state::StateContext;
 use types::math::Vector3;
 use types::shared_ptr::{SharedPtr, WeakPtrGameObject};
@@ -207,6 +208,10 @@ pub type GrappleTuning {
 /// The grappling-hook equipment item (`CGrapplingHook`, a `CGameObject`): owns the wires, the
 /// reel/tether state machine, and the cached fire target. A character's hook is held by its
 /// inventory ([`Inventory::m_GrapplingHook`](character::inventory::Inventory::m_GrapplingHook)).
+/// The hook holds no field for the device worn on the forearm: the device's mesh is a rigid object
+/// among the hook's children ([`GameObject::m_Children`](game::GameObject::m_Children)), drawn from
+/// its own model instance, whose every LOD is one character block
+/// ([`RenderBlockCharacter`](graphics_engine::render_block::RenderBlockCharacter)).
 pub type GrapplingHook {
     /// The hash of the reel's looping usage (`hashlittle("ReelingIn")`), resolved into
     /// [`m_ReelingInEffectUsage`](Self::m_ReelingInEffectUsage).
@@ -229,6 +234,11 @@ pub type GrapplingHook {
     /// effect, which also plays only from a track message to the hook. Which animation sends it,
     /// and when, is unverified.
     pub const GRAPPLE_PRE_FIRE_USAGE: u32 = 0x5338704,
+
+    /// The hook's `CGameObject` base, at its start: `CGrapplingHook::SetProperties` passes the
+    /// hook itself to `CGameObject::SetProperties`.
+    #[base]
+    pub base: GameObject,
 
     /// The hook's attached effects and sounds (its `CAttachedEffectContainer` base), loaded from
     /// the grapple device's effect container when the hook's properties are set. The fire

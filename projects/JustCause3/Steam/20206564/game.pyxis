@@ -1,5 +1,6 @@
 use types::math::Matrix4;
 use types::shared_ptr::{SharedPtr, WeakPtrGameObject};
+use types::std_vector::Vector;
 
 #[singleton(0x142_E22_E68), min_size(0x2C0)]
 pub type Game {
@@ -551,10 +552,18 @@ pub type GameObject {
     /// transform: a child object such as the grappling hook's mesh takes its world transform from
     /// its parent's.
     pub m_Parent: WeakPtrGameObject,
+    /// The object's children in its entity hierarchy (`m_Children`), each a strong reference to a
+    /// child's `CGameObject` subobject. `CGameObject::AddChildObjectSimple` points the child's
+    /// [`m_Parent`](Self::m_Parent) at the object and appends the child,
+    /// `CGameObject::GetChildObject` indexes the array, and [`AddToUpdate`](Self::AddToUpdate) adds
+    /// each child to the updates in turn. The grappling hook's device mesh is one, a rigid object
+    /// under the hook.
+    pub m_Children: Vector<SharedPtr<GameObject>>,
 }
 impl GameObject {
-    /// Locks [`m_Parent`](Self::m_Parent) and copies the parent's world transform into `out`
-    /// through the parent's [`GetTransform`](Self::GetTransform); returns false without a parent.
+    /// Locks [`m_Parent`](game::GameObject::m_Parent) and copies the parent's world transform into
+    /// `out` through the parent's [`GetTransform`](game::GameObject::GetTransform); returns false
+    /// without a parent.
     #[address(0x140_4E6_760)]
     pub fn GetParentTransform(&self, out: *mut Matrix4) -> bool;
 

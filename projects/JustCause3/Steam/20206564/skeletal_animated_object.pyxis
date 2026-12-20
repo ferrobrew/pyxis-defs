@@ -1,4 +1,7 @@
 use character::character::AnimatedModel;
+use equipment::weapon::WeaponBase;
+use types::shared_ptr::SharedPtr;
+use types::std_vector::Vector;
 
 /// A skeletal animated object (`CSkeletalAnimatedObject`): a game object with an animated model of
 /// its own. Its render blocks are drawn with each model instance's embedded render-block-instance
@@ -21,6 +24,14 @@ pub type SkeletalAnimatedObject {
 pub type WingsuitObject {
     #[base]
     pub base: SkeletalAnimatedObject,
+
+    /// The wingsuit's guns, the boost wingsuit's: `CWingsuitObject::Init` finds the weapon objects
+    /// its properties name (two object ids, either of which may be empty) and appends each it
+    /// finds, `CWingsuitObject::GetWeapon` indexes it by gun, and the destructor releases it. Empty
+    /// for a wingsuit without guns. Each gun is a weapon object of its own, drawn as a weapon's
+    /// guns and model parts are.
+    #[address(0xB48)]
+    pub m_Weapons: Vector<SharedPtr<WeaponBase>>,
 }
 
 /// The parachute's game object (`CParachuteObject`), held in its wearer's inventory
