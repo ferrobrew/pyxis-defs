@@ -3,6 +3,7 @@ use equipment::grappling_hook::GrapplingHook;
 use equipment::weapon::{AmmunitionType, WeaponBase};
 use event::{EventImpl, ReceiveEvent};
 use game::GameObject;
+use skeletal_animated_object::{ParachuteObject, WingsuitObject};
 use state::StateContext;
 use types::math::Vector3;
 use types::shared_ptr::SharedPtr;
@@ -59,6 +60,18 @@ pub type Inventory {
     /// [`Character::GetWeaponInInventory`](character::character::Character::GetWeaponInInventory) returns a reference to an entry.
     #[address(0x20)]
     pub m_Weapons: [SharedPtr<WeaponBase>; 8],
+
+    /// The character's parachute object, or null without one. `CInventory::Init` gives a non-player
+    /// character the parachute object found among its spawn objects when it has none.
+    #[address(0xA0)]
+    pub m_Parachute: SharedPtr<ParachuteObject>,
+
+    /// The character's wingsuit object, or null without one. `CInventory::Init` gives a non-player
+    /// character the wingsuit object found among its spawn objects when it has none, and
+    /// [`Character::HasBoostWingsuit`](character::character::Character::HasBoostWingsuit) reads the
+    /// boost flag of this one.
+    #[address(0xB0)]
+    pub m_Wingsuit: SharedPtr<WingsuitObject>,
 
     /// The character's grappling hook, or null before the inventory is populated.
     /// `CCharacter::GetGrapplingHook` returns a reference to this field.

@@ -76,6 +76,26 @@ impl RenderBlockCharacter {
     pub fn SetMatrixPalette(&self, ctx: *mut HContext_t, matrices: *const Matrix3x4, batch: *const SkinBatch, register: u32);
 }
 
+/// The general model render block (`NGraphicsEngine::CRenderBlockGeneralMkIII`), of the
+/// [`RenderBlockTypeGeneralMkIII`] type: the block of most buildings and props, of the hand weapons'
+/// models, and of the skeletal animated objects' models, whose general blocks the object marks
+/// skinned when it initializes (`CSkeletalAnimatedObject::Init`) so that they draw through a bone
+/// palette. Neither draw binds the pixel shader: the pass's call to the block's setup does, through
+/// [`SetFragmentProgram`](graphics_engine::draw::SetFragmentProgram), so a draw runs with whichever
+/// program the setup last bound.
+pub type RenderBlockGeneralMkIII;
+impl RenderBlockGeneralMkIII {
+    /// Draws the block for the colour passes: uploads the instance's constants and, for a skinned
+    /// block, each batch's bone palette, and issues the block's draws.
+    #[address(0x140_14D_E60)]
+    pub fn Draw(&self, rc: *mut RenderContext, info: *const RBIInfo);
+
+    /// Draws the block for the depth-only and depth-and-velocity passes, with the same constants and
+    /// palettes as [`Draw`](Self::Draw).
+    #[address(0x140_144_2C0)]
+    pub fn DrawZ(&self, rc: *mut RenderContext, info: *const RBIInfo);
+}
+
 /// The low-resolution particle compose block: blends the low-resolution particle buffer
 /// ([`m_SceneTexture`](Self::m_SceneTexture)) over the full-resolution scene with a premultiplied
 /// (`ONE`, `INV_SRC_ALPHA`) fullscreen draw, using the paired depth textures for the bilateral

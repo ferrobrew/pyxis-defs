@@ -1,5 +1,6 @@
 use camera::camera::Camera;
 use graphics_engine::device::{Device, DeviceInfo, ID3D11InputLayout};
+use graphics_engine::draw::HFragmentProgram_t;
 use graphics_engine::render_pass::RenderStatus;
 use graphics_engine::shadow_manager::ShadowManager;
 use graphics_engine::texture::Texture;
@@ -422,6 +423,12 @@ pub fn CreateConstantBuffer(device: *mut HDevice_t, register_count: i32, usage: 
 /// only the depth-stencil state index and stencil ref are mapped.
 #[min_size(0x8CD0)]
 pub type HContext_t {
+    /// The fragment program [`SetFragmentProgram`](graphics_engine::draw::SetFragmentProgram) last
+    /// bound on this context, or null for none. The call compares the program it is given with this
+    /// one and skips the bind when they are the same.
+    #[address(0x8_160)]
+    pub m_FragmentProgram: *mut HFragmentProgram_t,
+
     /// The packed depth-stencil state index staged by the granular stencil/depth setters and flushed by
     /// [`SetupRenderStates`] into a cached `ID3D11DepthStencilState`. Bit layout, low dword: bit0
     /// `DepthEnable`, bit1 `DepthWriteMask`, bits2-5 `DepthFunc`, bit6 `StencilEnable`, bits7-10

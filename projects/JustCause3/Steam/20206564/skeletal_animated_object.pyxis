@@ -1,0 +1,31 @@
+use character::character::AnimatedModel;
+
+/// A skeletal animated object (`CSkeletalAnimatedObject`): a game object with an animated model of
+/// its own. Its render blocks are drawn with each model instance's embedded render-block-instance
+/// info, as a character's are. The gear a character wears is such an object: the wingsuit
+/// ([`WingsuitObject`]) and the parachute ([`ParachuteObject`]), held in the wearer's inventory and
+/// posed from the wearer's skeleton (`NWingsuitObjectControl::SyncBones` and
+/// `NParachuteObjectControl::SyncBones`).
+pub type SkeletalAnimatedObject {
+    /// The object's animated model. `CSkeletalAnimatedObject::Init` loads its models into the
+    /// model-instance slots ([`AnimatedModel::m_ModelInstances`]) and marks their general render
+    /// blocks skinned, so that they draw through a bone palette.
+    #[address(0x328)]
+    pub m_AnimatedModel: AnimatedModel,
+}
+
+/// The wingsuit's game object (`CWingsuitObject`), held in its wearer's inventory
+/// ([`Inventory::m_Wingsuit`](character::inventory::Inventory::m_Wingsuit)). While the wearer flies
+/// it, `NWingsuitObjectControl::SyncBones` poses its skeleton from the wearer's: each of its bones
+/// takes the transform of the wearer's bone of the same name.
+pub type WingsuitObject {
+    #[base]
+    pub base: SkeletalAnimatedObject,
+}
+
+/// The parachute's game object (`CParachuteObject`), held in its wearer's inventory
+/// ([`Inventory::m_Parachute`](character::inventory::Inventory::m_Parachute)).
+pub type ParachuteObject {
+    #[base]
+    pub base: SkeletalAnimatedObject,
+}
