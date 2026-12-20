@@ -85,6 +85,57 @@ pub type CharacterMovementSettings {
     pub m_SwimSettings: CharacterSwimSettings,
 }
 
+/// `SCharacterAirSteerSettings`: the stick's steering of a jump's ascent and a plain fall, read by
+/// [`UpdateFallSteering`]. Speeds are metres per second and rates metres per second per second.
+#[size(0x18), align(4), copyable]
+pub type CharacterAirSteerSettings {
+    /// The rate the stick pushes the horizontal velocity at when it points along the velocity.
+    /// The rate is interpolated from [`m_MaxDeceleration`](Self::m_MaxDeceleration) to this by how
+    /// the stick's direction lines up with the velocity's.
+    pub m_MaxAcceleration: f32,
+    /// The rate the stick pushes the horizontal velocity at when it points against the velocity.
+    pub m_MaxDeceleration: f32,
+    /// The speed of the turn toward the steering's facing: the air physics requests the facing
+    /// [`UpdateFallSteering`] returns at this slerp speed.
+    pub m_FacingSpeed: f32,
+    /// The rate the horizontal speed changes at with the stick at rest. The result is kept from
+    /// going below zero and is not clamped to [`m_MaxSpeed`](Self::m_MaxSpeed).
+    pub m_NoInputAcceleration: f32,
+    /// The top horizontal speed while the stick is held: a steered velocity faster than this is
+    /// cut to it in the same update, however fast it was.
+    pub m_MaxSpeed: f32,
+    /// Not read by [`UpdateFallSteering`].
+    pub m_AngularDisplacementSpeed: f32,
+}
+
+/// `SCharacterJumpSettings`: the jump and plain fall block of [`CustomMovementSettings`].
+#[size(0x1C), align(4), copyable]
+pub type CharacterJumpSettings {
+    /// The air steering that both the jump's ascent and the plain fall hand to
+    /// [`UpdateFallSteering`].
+    pub m_AirSteerSettings: CharacterAirSteerSettings,
+    /// The deceleration, metres per second per second, that a rising fall's vertical speed loses
+    /// on top of gravity. In the falling and the free-falling states,
+    /// [`NAirMovement_UpdateAirPhysics`](input::parachute::NAirMovement_UpdateAirPhysics) takes it
+    /// times the time step from a positive vertical speed, after the fall steering and before the
+    /// speed cap.
+    pub m_FallingUpwardsDecel: f32,
+}
+
+/// `SCustomMovementSettings`: the character's air movement tuning resource, referenced from
+/// [`Character::m_CustomMovementSettings`](character::character::Character::m_CustomMovementSettings).
+/// Only the jump block is mapped; the plain fall's air control, the free fall, the reel-in, the
+/// reeled hang, the parachute, and the wingsuit blocks are not.
+#[min_size(0x3D8), align(4)]
+pub type CustomMovementSettings {
+    /// The jump and plain fall settings.
+    /// [`NAirMovement_UpdateAirPhysics`](input::parachute::NAirMovement_UpdateAirPhysics) and
+    /// [`NStateTask_MovementJumpTask::Update`] resolve the resource on each update and hand this
+    /// block's air steering to [`UpdateFallSteering`].
+    #[address(0x3BC)]
+    pub m_JumpSettings: CharacterJumpSettings,
+}
+
 /// The locomotion task that reads the movement effectors and writes the move direction to the
 /// character blackboard. Like the other `NStateTask` functions, `self` is the *character* -- the
 /// task types are namespaces over free functions that take the character as `this` (the blackboard
@@ -332,16 +383,39 @@ impl NStateTask_MovementJumpTask {
     pub fn Update(ctx: *mut StateContext, p1: *mut void, p2: *mut void);
 }
 
-/// Air-steer helper: computes the airborne desired facing and steered velocity for a character from
-/// its stick input and the camera input matrix (`GetInputMatrix`). `out_facing` defaults to the
-/// character's current world-forward (`-m_WorldMatrixT1` third basis row) and is overwritten with the
-/// camera-relative steer direction only under meaningful stick input. `out_velocity_norm` /
-/// `out_speed` carry the steered velocity. Called from
-/// [`NStateTask_MovementJumpTask::Update`](NStateTask_MovementJumpTask::Update) (jump ascent) and
-/// `NAirMovement::UpdateAirPhysics` (fall), so it governs body facing across the whole airborne arc.
-/// The return is a leaked `out_facing` pointer the callers discard.
+/// `UpdateFallSteering`: the stick's steering of a jump's ascent and a plain fall. It reads the
+/// move actions through the character's [`m_Avatar`](character::character::Character::m_Avatar),
+/// maps the square stick onto a circle, and turns it into a direction on the ground plane with the
+/// camera input matrix
+/// ([`GameCameraManager::GetInputMatrix`](camera::game_camera_manager::GameCameraManager::GetInputMatrix),
+/// inlined): the matrix's negated third row, flattened, is forward. When the avatar has no input
+/// source it returns at once and writes nothing.
+///
+/// The horizontal part of `processed_velocity` is pushed along the stick's direction by the
+/// stick's magnitude times `dt` times a rate interpolated from `tuning`'s
+/// [`m_MaxDeceleration`](CharacterAirSteerSettings::m_MaxDeceleration), with the stick against the
+/// velocity, to its [`m_MaxAcceleration`](CharacterAirSteerSettings::m_MaxAcceleration), with the
+/// stick along it. A push that turns the velocity back against itself stops it instead. With the
+/// stick held, the steered speed is then cut to
+/// [`m_MaxSpeed`](CharacterAirSteerSettings::m_MaxSpeed) in this one call, however fast the
+/// velocity was. With the stick at rest, the horizontal speed changes by
+/// [`m_NoInputAcceleration`](CharacterAirSteerSettings::m_NoInputAcceleration) a second, with no
+/// such cut.
+///
+/// The steered horizontal velocity, with `processed_velocity`'s vertical speed, goes out as a
+/// direction in `out_velocity_norm` and a speed in `out_speed`. `out_facing` defaults to the
+/// character's current world forward (`-m_WorldMatrixT1` third basis row) and becomes the stick's
+/// direction while the stick pushes and does not point back against the velocity. The return is a
+/// leaked pointer the callers discard.
+///
+/// Called from [`NStateTask_MovementJumpTask::Update`](NStateTask_MovementJumpTask::Update) (the
+/// jump's ascent) and
+/// [`NAirMovement_UpdateAirPhysics`](input::parachute::NAirMovement_UpdateAirPhysics) (the plain
+/// fall, after the drag and before the upward deceleration and the speed cap), so it governs the
+/// body's facing across the airborne arc. Both pass the air steering of the character's custom
+/// movement settings' [`m_JumpSettings`](CustomMovementSettings::m_JumpSettings) as `tuning`.
 #[address(0x140_791_6F0)]
-pub fn UpdateFallSteering(character: *mut Character, dt: f32, tuning: *const void, processed_velocity: *const Vector3, out_facing: *mut Vector3, out_velocity_norm: *mut Vector3, out_speed: *mut f32) -> *mut Vector3;
+pub fn UpdateFallSteering(character: *mut Character, dt: f32, tuning: *const CharacterAirSteerSettings, processed_velocity: *const Vector3, out_facing: *mut Vector3, out_velocity_norm: *mut Vector3, out_speed: *mut f32) -> *mut Vector3;
 
 #[address(0x142_D65_F90)]
 pub extern LocoUtil_NoAimStrafeMaxAngle: f32;

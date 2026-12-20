@@ -15,7 +15,7 @@ use interaction::InteractionUserProxy;
 use equipment::attached_effects::{AttachedEffectContainer, AttachedEffectUsage};
 use equipment::grappling_hook::GrapplingHook;
 use equipment::weapon::WeaponBase;
-use game::GameObjectUpdateContext;
+use game::{GameObjectUpdateContext, ResourceHandle};
 use physics::{PfxCharacterInstance, ProxyState};
 use types::math::Matrix4;
 use types::math::Vector3;
@@ -222,6 +222,16 @@ pub type Character {
     /// sets a quarter.
     #[address(0x4D4)]
     pub m_DropGrenadeChance: f32,
+
+    /// The handle of the character's custom movement settings
+    /// ([`CustomMovementSettings`](input::locomotion::CustomMovementSettings), the
+    /// `TResourceCachePtr<SCustomMovementSettings>`'s handle), the air movement's tuning. The air
+    /// physics ([`NAirMovement_UpdateAirPhysics`](input::parachute::NAirMovement_UpdateAirPhysics))
+    /// and the jump's movement task resolve it through
+    /// [`ResourceCacheGetPointer`](game::ResourceCacheGetPointer) on each update, and both treat a
+    /// null handle as no settings.
+    #[address(0x930)]
+    pub m_CustomMovementSettings: *mut ResourceHandle,
 
     /// The character's aiming-settings resource (`TResourceCachePtr<SCharacterAimingSettings>`, a
     /// resource handle resolved through the resource cache). Both aim-input updates read the

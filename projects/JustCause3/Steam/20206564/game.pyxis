@@ -324,6 +324,14 @@ pub type ResourceInfo {
     pub m_Resource: *mut void,
 }
 
+/// `ResourceCacheGetPointer`: writes the loaded resource of `handle`'s record (the
+/// [`ResourceInfo::m_Resource`] at [`m_Index`](ResourceHandle::m_Index) in its cache's
+/// [`m_Resources`](ResourceCache::m_Resources)) to `out` and returns the cache's result code. It
+/// checks nothing and always returns the success code (zero). The resource-cache pointers
+/// (`TResourceCachePtr`) of characters and other objects resolve their handles through it.
+#[address(0x141_0CF_C60)]
+pub fn ResourceCacheGetPointer(handle: *mut ResourceHandle, out: *mut *mut void) -> u32;
+
 /// The project context carried by game-object update contexts. Its layout is unmapped.
 pub type ProjectContext;
 
