@@ -93,6 +93,25 @@ pub type ObjectBlackboard {
     /// presence makes `NStateTask_LocoUtil::EvaluateCharacterDisplacement` skip the animation
     /// root-motion branch and apply the [`MOVE_DIR_ID`](Self::MOVE_DIR_ID) direction instantly.
     pub const APPLY_TARGET_DIR_INSTANTLY_ID: u32 = 0xE844061C,
+    /// The id of a float marker the stunt set-target-direction task
+    /// (`NStateTask_InputLocoStuntSetTargetDirTask::SetupTargetDir`) writes while the move stick
+    /// is pushed and the point it looks ahead to along the move direction would leave the
+    /// character's stunt area: past the area's edge where the direction cannot be turned along
+    /// it, or on an area that does not walk. While it is present
+    /// [`SetupTargetSpeeds`](input::locomotion::NStateTask_InputLocoSetTargetSpeedsTask::SetupTargetSpeeds)
+    /// writes a zero speed target, and the stops task tries a step to the next stunt area
+    /// (`ACT_STUNT_TRANSITION`) once a start would be valid, and otherwise queues the stunt turns
+    /// ([`QueueStuntTurns`](input::locomotion::NStateTask_LocoUtil::QueueStuntTurns)).
+    pub const LEAVES_STUNT_AREA_ID: u32 = 0x2F2EE22E,
+    /// The id of the float distance to a wall predicted ahead along the move direction, zero when
+    /// none is. [`SetupTargetSpeeds`](input::locomotion::NStateTask_InputLocoSetTargetSpeedsTask::SetupTargetSpeeds)
+    /// writes a zero speed target while it is non-zero and under the movement settings'
+    /// [`m_PredictedWallDistanceTolerance`](input::locomotion::CharacterOnFootSettings::m_PredictedWallDistanceTolerance).
+    pub const PREDICTED_WALL_DISTANCE_ID: u32 = 0xBEFEB459,
+    /// The id of the float height of the drop predicted ahead along the move direction, which
+    /// [`SetupTargetSpeeds`](input::locomotion::NStateTask_InputLocoSetTargetSpeedsTask::SetupTargetSpeeds)
+    /// passes to [`Character::ShouldPreventFall`](character::character::Character::ShouldPreventFall).
+    pub const PREDICTED_FALL_HEIGHT_ID: u32 = 0x4013B75C,
     /// The id of the float weight of the right wrist's `SECONDARY`-pass position target, read by
     /// [`Character::UpdateSecondaryHandIKPass`](character::character::Character::UpdateSecondaryHandIKPass),
     /// which targets the wrist only while it is positive. The parachute handle IK task writes it.
