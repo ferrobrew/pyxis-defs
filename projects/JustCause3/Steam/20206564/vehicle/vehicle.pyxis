@@ -202,6 +202,12 @@ impl Vehicle {
     #[address(0x140_FC7_320)]
     pub fn OpenDoor(&mut self, slot: DoorSlot, keep_open: bool, keep_open_angle_deg: f32);
 
+    /// Opens every door of `slot` with the same arguments and preparation as
+    /// [`OpenDoor`](Self::OpenDoor), for the callers that want the door open quickly: the character
+    /// animations' `quick_open_door` message and the hijacking explosive.
+    #[address(0x140_FC7_430)]
+    pub fn QuickOpenDoor(&mut self, slot: DoorSlot, keep_open: bool, keep_open_angle_deg: f32);
+
     /// Asks every door of `slot` to close, the same way [`OpenDoor`](Self::OpenDoor) asks it to
     /// open: the door controller turns the hinge's motor back to its smallest angle and merges the
     /// part into the body there.
@@ -235,6 +241,12 @@ impl Vehicle {
     /// character's current interaction-graph node, or [`Seat::ENoSeatIdentifier`].
     #[address(0x140_F24_FB0)]
     pub fn GetSeat(&self, character: *const Character) -> Seat;
+
+    /// The character on `seat`'s graph node, dead or alive, or null for an empty seat and for one
+    /// the vehicle does not have. A character still playing its entry is on no node yet, and one
+    /// whose state left the graph is on its node until its user proxy's next update.
+    #[address(0x140_F24_490)]
+    pub fn GetOccupant(&self, seat: Seat) -> *mut Character;
 
     /// Writes to `velocity` the world velocity of the vehicle's physics body
     /// ([`m_PfxVehicle`](Self::m_PfxVehicle)) at the world point `point`, less the velocity of

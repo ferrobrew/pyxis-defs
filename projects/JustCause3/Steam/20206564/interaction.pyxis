@@ -37,14 +37,14 @@ pub type InteractionUserProxy {
     #[address(0x218)]
     pub m_ValidEntries: InteractionGraphEntryArray,
 
-    /// Set while [`ProcessPotentialEntries`](Self::ProcessPotentialEntries) runs, so that a
-    /// condition evaluated meanwhile reads [`m_PotentialEntries`](Self::m_PotentialEntries) rather
-    /// than [`m_ValidEntries`](Self::m_ValidEntries).
-    /// The user's state in its graph (`EInteractionGraphUserState`): zero is inactive.
-    /// [`SetGraphUserState`](Self::SetGraphUserState) writes it.
+    /// The user's state in its graph (`EIGraphUserState`): [`GRAPH_USER_INACTIVE`] and its
+    /// neighbours. [`SetGraphUserState`](Self::SetGraphUserState) writes it.
     #[address(0x238)]
     pub m_GraphUserState: i32,
 
+    /// Set while [`ProcessPotentialEntries`](Self::ProcessPotentialEntries) runs, so that a
+    /// condition evaluated meanwhile reads [`m_PotentialEntries`](Self::m_PotentialEntries) rather
+    /// than [`m_ValidEntries`](Self::m_ValidEntries).
     #[address(0x23C)]
     pub m_IsValidatingEntry: bool,
 }
@@ -61,6 +61,21 @@ impl InteractionUserProxy {
     #[address(0x140_A67_1F0)]
     pub fn ProcessPotentialEntries(&mut self) -> bool;
 }
+
+/// [`InteractionUserProxy::m_GraphUserState`]: the user is in no state of its graph. The exit of
+/// each graph state (a node, an entry, an exit, or a transition) sets it, and the proxy's update
+/// then removes a user that no other state took from its graph, which frees the node it was on.
+pub const GRAPH_USER_INACTIVE: i32 = 0;
+/// [`InteractionUserProxy::m_GraphUserState`]: the user is on a node, such as a vehicle's seat.
+pub const GRAPH_USER_ON_NODE: i32 = 1;
+/// [`InteractionUserProxy::m_GraphUserState`]: the user plays an entry, such as climbing into a
+/// vehicle.
+pub const GRAPH_USER_ENTERING: i32 = 2;
+/// [`InteractionUserProxy::m_GraphUserState`]: the user plays an exit.
+pub const GRAPH_USER_EXITING: i32 = 3;
+/// [`InteractionUserProxy::m_GraphUserState`]: the user moves from one node to another, such as
+/// from a vehicle's passenger seat to its driver's.
+pub const GRAPH_USER_IN_TRANSITION: i32 = 4;
 
 /// One interaction (`CInteraction`): conditions on its user and up to sixteen components that act
 /// on the user. Its layout is unmapped.

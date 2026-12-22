@@ -24,7 +24,7 @@ use types::std_string::String;
 use types::std_vector::Vector;
 use types::vector_math::AlignedVector3;
 use types::vector_math::AlignedQuat;
-use vehicle::vehicle::Vehicle;
+use vehicle::vehicle::{Seat, Vehicle};
 
 /// The character's packed aiming and presentation bit-flags (one byte of `CCharacter` bitfields).
 /// [`HandleAimingInputPlayer`](Character::HandleAimingInputPlayer) writes the weapon-aim bit each
@@ -984,6 +984,13 @@ impl Character {
     /// Whether the character is attached to any vehicle through the interaction graph.
     #[address(0x140_7D5_EA0)]
     pub fn IsAttachedToVehicle(&self) -> bool;
+
+    /// Puts the character in `seat` of `vehicle` with no entry animation, by running the components
+    /// of the seat node's interaction on the character without testing its conditions. The turret's
+    /// hatch opens for a gunner's seat. Returns whether the vehicle has the seat; the character
+    /// takes it once its animation graph has followed.
+    #[address(0x140_760_A50)]
+    pub fn EnterVehicleInstantly(&mut self, vehicle: *mut Vehicle, seat: Seat) -> bool;
 
     /// Whether the character is ragdolling: it has a ragdoll ([`m_Ragdoll`](Self::m_Ragdoll)) whose
     /// displacement is not controlled by its owner, so the ragdoll's bodies simulate freely and
