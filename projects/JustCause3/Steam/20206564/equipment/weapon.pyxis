@@ -1045,6 +1045,16 @@ pub type WeaponBase {
     #[address(0x217)]
     pub m_InfinitePickup: bool,
 
+    /// Whether every shot of a burst ([`WeaponData::m_BurstShotsLeft`]) is a round of the
+    /// magazine. The constructor sets it; what clears it for a weapon whose whole burst is one
+    /// round, as the Capstone Hydra's is, is not known. While it is clear,
+    /// [`ConsumeAmmo`](Self::ConsumeAmmo) debits the magazine only at the burst's last shot, and
+    /// the ammunition check
+    /// ([`CheckIfReloadShouldBeTriggeredBase`](Self::CheckIfReloadShouldBeTriggeredBase)) does
+    /// nothing until the burst is over.
+    #[address(0x220)]
+    pub m_BurstFireConsumesAmmo: bool,
+
     /// Whether the magazine is out of the weapon. Only the throw-away-magazine track message
     /// ([`TRACK_MESSAGE_THROW_AWAY_MAGAZINE`](Self::TRACK_MESSAGE_THROW_AWAY_MAGAZINE)) sets it,
     /// and only [`Reload`](Self::Reload) clears it. While it is set the ammunition check
@@ -1878,8 +1888,13 @@ impl WeaponBase {
     /// `should_try_to_fire` while the holder may not fire, and start a predicted reload of a
     /// partly empty magazine.
     ///
-    /// It runs on every tick for the gun being updated, whatever the input, and its reads and
-    /// requests are the user's, not the weapon's:
+    /// It does nothing for a gun partway through a burst ([`WeaponData::m_BurstShotsLeft`]) that
+    /// is one round of the magazine
+    /// ([`m_BurstFireConsumesAmmo`](Self::m_BurstFireConsumesAmmo) clear), so the burst fires to
+    /// its end even with the magazine out.
+    ///
+    /// Otherwise it runs on every tick for the gun being updated, whatever the input, and its reads
+    /// and requests are the user's, not the weapon's:
     ///
     /// - the shot is cleared while the user reloads
     ///   ([`Character::IsReloading`](character::character::Character::IsReloading)), draws or
@@ -1910,8 +1925,9 @@ impl WeaponBase {
     pub fn CheckIfReloadShouldBeTriggeredBase(&mut self, weapon_data: *mut WeaponData, should_try_to_fire: *mut bool, was_trigger_pulled: bool);
 
     /// The base implementation of [`ConsumeAmmo`](Self::ConsumeAmmo). A gun partway through a
-    /// counted run of shots counts `count` against that run first, and while the run has rounds
-    /// left it can return without touching the weapon's counts. Otherwise, for a weapon whose
+    /// burst counts `count` against [`WeaponData::m_BurstShotsLeft`] first, and while the burst has
+    /// shots left it returns without touching the weapon's counts, unless
+    /// [`m_BurstFireConsumesAmmo`](Self::m_BurstFireConsumesAmmo) is set. Otherwise, for a weapon whose
     /// tuning has a non-zero [`m_magazine_size`](WeaponTuning::m_magazine_size), it lowers the
     /// magazine by `count` through [`SetMagazineAmmo`](Self::SetMagazineAmmo), never below zero; a
     /// weapon with no magazine size draws `count` from its user's reserve instead, except in the
