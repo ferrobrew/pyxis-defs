@@ -165,7 +165,11 @@ impl RenderBlockGeneralMkIII {
 /// The low-resolution particle compose block: blends the low-resolution particle buffer
 /// ([`m_SceneTexture`](Self::m_SceneTexture)) over the full-resolution scene with a premultiplied
 /// (`ONE`, `INV_SRC_ALPHA`) fullscreen draw, using the paired depth textures for the bilateral
-/// edge test. Drawn from the `RP_POSTEFFECTS` pass list ahead of the post-effects chain.
+/// edge test. Drawn in
+/// [`RP_PARTICLE_LOWRES_OVERLAY`](graphics_engine::render_engine::RenderPassId::RP_PARTICLE_LOWRES_OVERLAY),
+/// whose pass the post-effects manager creates beside the one of
+/// [`RP_PARTICLE_LOWRES`](graphics_engine::render_engine::RenderPassId::RP_PARTICLE_LOWRES), which draws
+/// into the buffer.
 #[min_size(0x30)]
 pub type RenderBlockLRParticleCompose {
     /// The low-resolution buffer composited over the scene (fragment slot 0). Despite the name, it
