@@ -118634,7 +118634,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 406
+              "line": 477
             }
           },
           {
@@ -118651,7 +118651,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 406
+              "line": 477
             }
           },
           {
@@ -118680,7 +118680,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 401
+              "line": 472
             }
           }
         ],
@@ -118749,7 +118749,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 411
+              "line": 482
             }
           },
           {
@@ -118804,7 +118804,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 416
+              "line": 487
             }
           },
           {
@@ -118851,7 +118851,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 421
+              "line": 492
             }
           }
         ],
@@ -118865,7 +118865,60 @@
       },
       "source": {
         "file_index": 59,
-        "line": 404
+        "line": 475
+      }
+    },
+    "graphics_engine::post_effects::BloomTechnique": {
+      "path": "graphics_engine::post_effects::BloomTechnique",
+      "visibility": "public",
+      "size": 4,
+      "alignment": 4,
+      "category": "defined",
+      "kind": {
+        "type": "enum",
+        "doc": " How [`GlareEffect::Apply`] turns its levels into the bloom.",
+        "doc_links": [
+          {
+            "text": "GlareEffect::Apply",
+            "target_kind": "item",
+            "path": "graphics_engine::post_effects::GlareEffect",
+            "anchor": "func-Apply"
+          }
+        ],
+        "underlying_type": {
+          "type": "raw",
+          "path": "i32"
+        },
+        "variants": [
+          {
+            "name": "Separate",
+            "value": 1,
+            "doc": " Every level is blurred on its own, and one draw sums them.",
+            "source": {
+              "file_index": 59,
+              "line": 354
+            }
+          },
+          {
+            "name": "Accumulated",
+            "value": 2,
+            "doc": " Each level is blurred and added into the next larger one, from the smallest up.",
+            "source": {
+              "file_index": 59,
+              "line": 356
+            }
+          }
+        ],
+        "associated_functions": [],
+        "singleton": null,
+        "copyable": true,
+        "cloneable": true,
+        "default": null,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 59,
+        "line": 352
       }
     },
     "graphics_engine::post_effects::BlurEffect": {
@@ -118932,7 +118985,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 293
+              "line": 320
             }
           }
         ],
@@ -118946,7 +118999,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 290
+        "line": 317
       }
     },
     "graphics_engine::post_effects::BlurEffectBokeh": {
@@ -119023,7 +119076,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 301
+              "line": 328
             }
           }
         ],
@@ -119037,7 +119090,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 298
+        "line": 325
       }
     },
     "graphics_engine::post_effects::DepthOfFieldEffect": {
@@ -119112,7 +119165,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 313
+              "line": 340
             }
           }
         ],
@@ -119126,7 +119179,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 310
+        "line": 337
       }
     },
     "graphics_engine::post_effects::DownScale2x2PackFocus": {
@@ -119157,7 +119210,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 254
+              "line": 281
             }
           },
           {
@@ -119174,7 +119227,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 254
+              "line": 281
             }
           },
           {
@@ -119191,7 +119244,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 257
+              "line": 284
             }
           }
         ],
@@ -119272,7 +119325,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 286
+              "line": 313
             }
           }
         ],
@@ -119286,7 +119339,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 251
+        "line": 278
       }
     },
     "graphics_engine::post_effects::FadeEffect": {
@@ -119342,7 +119395,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 320
+              "line": 347
             }
           }
         ],
@@ -119356,24 +119409,237 @@
       },
       "source": {
         "file_index": 59,
-        "line": 317
+        "line": 344
       }
     },
     "graphics_engine::post_effects::GlareEffect": {
       "path": "graphics_engine::post_effects::GlareEffect",
       "visibility": "public",
-      "size": 0,
+      "size": 728,
       "alignment": 8,
       "category": "defined",
       "kind": {
         "type": "type",
         "doc": " The bloom / glare generator. Writes its own scratch targets, composited later.",
-        "fields": [],
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "BloomTechnique::Accumulated",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::BloomTechnique",
+                "anchor": "variant-Accumulated"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 704
+            },
+            "offset": 0,
+            "size": 704,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 364
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_Technique",
+            "doc": " How the levels become the bloom, [`BloomTechnique::Accumulated`] from construction.",
+            "doc_links": [
+              {
+                "text": "BloomTechnique::Accumulated",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::BloomTechnique",
+                "anchor": "variant-Accumulated"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "graphics_engine::post_effects::BloomTechnique"
+            },
+            "offset": 704,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 364
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_MaxDownSamplePower",
+            "doc": " How many times the accumulated technique's smallest level is halved from the screen's size, one\n to four. Four from construction.",
+            "type_ref": {
+              "type": "raw",
+              "path": "i32"
+            },
+            "offset": 708,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 369
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_FinalFrameIndex",
+            "doc": " Which of the two temporal targets holds the latest result.",
+            "type_ref": {
+              "type": "raw",
+              "path": "u32"
+            },
+            "offset": 712,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 373
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_BloomAdaptationSpeed",
+            "doc": " The share of the new result the temporal blend takes, from zero to one.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 716,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 377
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_UseMorphologicalOpening",
+            "doc": " Whether the bright pass is eroded and dilated, which drops lone bright pixels. Clear from\n construction.",
+            "type_ref": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "offset": 720,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 382
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_UseTemporalSmoothing",
+            "doc": " Whether the result is blended with the last frame's. Clear from construction.",
+            "type_ref": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "offset": 721,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 386
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_2d2",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 2
+            },
+            "offset": 722,
+            "size": 2,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 390
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_Enabled",
+            "doc": " Whether anything blooms: clear, the threshold is out of reach. Set from construction.",
+            "type_ref": {
+              "type": "raw",
+              "path": "bool"
+            },
+            "offset": 724,
+            "size": 1,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 390
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_2d5",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 3
+            },
+            "offset": 725,
+            "size": 3,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 359
+            }
+          }
+        ],
         "associated_functions": [
           {
             "visibility": "public",
             "name": "Apply",
-            "doc": null,
+            "doc": " Draws the bloom and the secondary bloom of `source`, the scene at half its size. The bright pass\n takes [`PostEffectContext::m_Exposure`] and the threshold's scale from `pec`, and the\n threshold and contrast from the manager's\n [`m_WorldContext`](PostEffectsManager::m_WorldContext).",
+            "doc_links": [
+              {
+                "text": "PostEffectContext::m_Exposure",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_Exposure"
+              },
+              {
+                "text": "PostEffectsManager::m_WorldContext",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectsManager",
+                "anchor": "field-m_WorldContext"
+              }
+            ],
             "body": {
               "type": "address",
               "address": 5369406736
@@ -119406,23 +119672,23 @@
               },
               {
                 "type": "field",
-                "name": "a4",
+                "name": "mgr",
                 "type_ref": {
                   "type": "mut_pointer",
                   "inner": {
                     "type": "raw",
-                    "path": "void"
+                    "path": "graphics_engine::post_effects::PostEffectsManager"
                   }
                 }
               },
               {
                 "type": "field",
-                "name": "a5",
+                "name": "source",
                 "type_ref": {
                   "type": "mut_pointer",
                   "inner": {
                     "type": "raw",
-                    "path": "void"
+                    "path": "graphics_engine::graphics_engine::HTexture_t"
                   }
                 }
               }
@@ -119434,7 +119700,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 327
+              "line": 398
             }
           }
         ],
@@ -119448,7 +119714,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 324
+        "line": 361
       }
     },
     "graphics_engine::post_effects::MotionBlurEffect": {
@@ -119547,7 +119813,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 307
+              "line": 334
             }
           }
         ],
@@ -119561,7 +119827,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 304
+        "line": 331
       }
     },
     "graphics_engine::post_effects::PlayerDamageEffect": {
@@ -119592,7 +119858,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 336
+              "line": 407
             }
           },
           {
@@ -119609,7 +119875,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 336
+              "line": 407
             }
           },
           {
@@ -119626,7 +119892,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 341
+              "line": 412
             }
           }
         ],
@@ -119717,7 +119983,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 360
+              "line": 431
             }
           }
         ],
@@ -119731,7 +119997,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 332
+        "line": 403
       }
     },
     "graphics_engine::post_effects::PostEffectContext": {
@@ -119923,29 +120189,38 @@
             "visibility": "private",
             "name": "_field_58",
             "doc": null,
-            "doc_links": [
-              {
-                "text": "ToneMappingEffect::Update",
-                "target_kind": "item",
-                "path": "graphics_engine::tone_mapping::ToneMappingEffect",
-                "anchor": "func-Update"
-              }
-            ],
             "type_ref": {
               "type": "array",
               "inner": {
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 68
+              "size": 64
             },
             "offset": 88,
-            "size": 68,
+            "size": 64,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 51
+              "line": 50
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_MaxRawHdrRange",
+            "doc": " The highest scene brightness the exposure's histogram covers.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 152,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 50
             }
           },
           {
@@ -119970,12 +120245,146 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 51
+              "line": 55
             }
           },
           {
             "visibility": "private",
             "name": "_field_a0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 36
+            },
+            "offset": 160,
+            "size": 36,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 59
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_BloomLighten",
+            "doc": " The weight the composite adds the bloom with.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 196,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 59
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_BloomSecondaryLighten",
+            "doc": " The weight the composite adds the secondary bloom with everywhere, beside what\n [`m_BloomLensDirtAmount`](Self::m_BloomLensDirtAmount) adds.",
+            "doc_links": [
+              {
+                "text": "Self::m_BloomLensDirtAmount",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_BloomLensDirtAmount"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 200,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 64
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_BloomThreshold",
+            "doc": " The share of the brightest exposed scene above which it blooms. [`GlareEffect::Apply`]\n multiplies it by [`m_MaxRawHdrRange`](Self::m_MaxRawHdrRange) and\n [`m_HistogramBrightPointAfterExposure`](Self::m_HistogramBrightPointAfterExposure).",
+            "doc_links": [
+              {
+                "text": "GlareEffect::Apply",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::GlareEffect",
+                "anchor": "func-Apply"
+              },
+              {
+                "text": "Self::m_MaxRawHdrRange",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_MaxRawHdrRange"
+              },
+              {
+                "text": "Self::m_HistogramBrightPointAfterExposure",
+                "target_kind": "item",
+                "path": "graphics_engine::post_effects::PostEffectContext",
+                "anchor": "field-m_HistogramBrightPointAfterExposure"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 204,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 70
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_BloomContrast",
+            "doc": " The power the bright pass raises what is above the threshold to.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 208,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 74
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_BloomLensDirtAmount",
+            "doc": " The weight the composite adds the secondary bloom with where the lens is dirty.",
+            "type_ref": {
+              "type": "raw",
+              "path": "f32"
+            },
+            "offset": 212,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 59,
+              "line": 78
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_d8",
             "doc": null,
             "doc_links": [
               {
@@ -119991,15 +120400,15 @@
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 160
+              "size": 104
             },
-            "offset": 160,
-            "size": 160,
+            "offset": 216,
+            "size": 104,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 56
+              "line": 83
             }
           },
           {
@@ -120024,7 +120433,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 56
+              "line": 83
             }
           },
           {
@@ -120053,7 +120462,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 62
+              "line": 89
             }
           },
           {
@@ -120078,7 +120487,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 62
+              "line": 89
             }
           },
           {
@@ -120153,7 +120562,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 86
+              "line": 113
             }
           },
           {
@@ -120181,7 +120590,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 86
+              "line": 113
             }
           },
           {
@@ -120210,7 +120619,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 92
+              "line": 119
             }
           },
           {
@@ -120238,7 +120647,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 92
+              "line": 119
             }
           },
           {
@@ -120258,7 +120667,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 96
+              "line": 123
             }
           },
           {
@@ -120279,7 +120688,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 100
+              "line": 127
             }
           },
           {
@@ -120296,7 +120705,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 100
+              "line": 127
             }
           },
           {
@@ -120313,7 +120722,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 104
+              "line": 131
             }
           },
           {
@@ -120342,7 +120751,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 109
+              "line": 136
             }
           },
           {
@@ -120367,7 +120776,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 109
+              "line": 136
             }
           },
           {
@@ -120392,7 +120801,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 114
+              "line": 141
             }
           },
           {
@@ -120417,7 +120826,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 119
+              "line": 146
             }
           },
           {
@@ -120442,7 +120851,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 124
+              "line": 151
             }
           },
           {
@@ -120471,7 +120880,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 129
+              "line": 156
             }
           },
           {
@@ -120496,7 +120905,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 129
+              "line": 156
             }
           },
           {
@@ -120525,7 +120934,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 135
+              "line": 162
             }
           },
           {
@@ -120550,7 +120959,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 135
+              "line": 162
             }
           },
           {
@@ -120579,7 +120988,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 140
+              "line": 167
             }
           },
           {
@@ -120604,7 +121013,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 140
+              "line": 167
             }
           },
           {
@@ -120629,7 +121038,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 146
+              "line": 173
             }
           },
           {
@@ -120660,7 +121069,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 153
+              "line": 180
             }
           },
           {
@@ -120681,7 +121090,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 157
+              "line": 184
             }
           },
           {
@@ -120705,7 +121114,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 157
+              "line": 184
             }
           },
           {
@@ -120729,7 +121138,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 162
+              "line": 189
             }
           },
           {
@@ -120750,7 +121159,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 166
+              "line": 193
             }
           },
           {
@@ -120770,7 +121179,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 166
+              "line": 193
             }
           },
           {
@@ -120791,7 +121200,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 170
+              "line": 197
             }
           },
           {
@@ -120811,7 +121220,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 170
+              "line": 197
             }
           }
         ],
@@ -120915,7 +121324,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 177
+              "line": 204
             }
           },
           {
@@ -120954,7 +121363,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 182
+              "line": 209
             }
           },
           {
@@ -120982,7 +121391,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 186
+              "line": 213
             }
           },
           {
@@ -121036,7 +121445,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 197
+              "line": 224
             }
           },
           {
@@ -121088,7 +121497,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 204
+              "line": 231
             }
           },
           {
@@ -121108,7 +121517,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 209
+              "line": 236
             }
           },
           {
@@ -121144,7 +121553,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 213
+              "line": 240
             }
           },
           {
@@ -121180,7 +121589,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 217
+              "line": 244
             }
           },
           {
@@ -121216,7 +121625,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 221
+              "line": 248
             }
           },
           {
@@ -121239,7 +121648,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 225
+              "line": 252
             }
           },
           {
@@ -121294,7 +121703,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 230
+              "line": 257
             }
           }
         ],
@@ -121313,7 +121722,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 66
+        "line": 93
       }
     },
     "graphics_engine::post_effects::PostEffectsManager::FULLSCREEN_TEMP_TEXTURE_COUNT": {
@@ -121336,7 +121745,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 81
+        "line": 108
       }
     },
     "graphics_engine::post_effects::PostEffectsManager::RESULT_TEXTURE_SLOT_BASE": {
@@ -121367,7 +121776,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 72
+        "line": 99
       }
     },
     "graphics_engine::post_effects::PostEffectsManager::SRGB_RESULT_TEXTURE_SLOT_BASE": {
@@ -121398,7 +121807,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 77
+        "line": 104
       }
     },
     "graphics_engine::post_effects::RenderBlockPostEffects": {
@@ -121487,7 +121896,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 246
+              "line": 273
             }
           }
         ],
@@ -121501,7 +121910,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 243
+        "line": 270
       }
     },
     "graphics_engine::post_effects::SunHaloEffect": {
@@ -121560,7 +121969,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 370
+              "line": 441
             }
           },
           {
@@ -121591,7 +122000,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 370
+              "line": 441
             }
           },
           {
@@ -121626,7 +122035,7 @@
             "is_base": false,
             "source": {
               "file_index": 59,
-              "line": 363
+              "line": 434
             }
           }
         ],
@@ -121684,7 +122093,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 374
+              "line": 445
             }
           },
           {
@@ -121718,7 +122127,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 59,
-              "line": 377
+              "line": 448
             }
           }
         ],
@@ -121732,7 +122141,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 366
+        "line": 437
       }
     },
     "graphics_engine::post_effects::ToneMappingTechnique": {
@@ -121822,7 +122231,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 399
+        "line": 470
       }
     },
     "graphics_engine::post_effects::edge_stencil_bit_mask": {
@@ -121842,7 +122251,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 395
+        "line": 466
       }
     },
     "graphics_engine::post_effects::edge_stencil_enabled": {
@@ -121862,7 +122271,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 391
+        "line": 462
       }
     },
     "graphics_engine::post_effects::jitter_scale_factor": {
@@ -121889,7 +122298,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 387
+        "line": 458
       }
     },
     "graphics_engine::post_effects::jittered_samples": {
@@ -121930,7 +122339,7 @@
       },
       "source": {
         "file_index": 59,
-        "line": 384
+        "line": 455
       }
     },
     "graphics_engine::render_block::DetailRBType": {
@@ -256041,6 +256450,7 @@
           "items": [
             "graphics_engine::post_effects::AAMode",
             "graphics_engine::post_effects::AntiAliasingEffect",
+            "graphics_engine::post_effects::BloomTechnique",
             "graphics_engine::post_effects::BlurEffect",
             "graphics_engine::post_effects::BlurEffectBokeh",
             "graphics_engine::post_effects::DepthOfFieldEffect",
@@ -256117,7 +256527,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 59,
-                "line": 436
+                "line": 507
               }
             },
             {
@@ -256162,7 +256572,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 59,
-                "line": 443
+                "line": 514
               }
             }
           ],
