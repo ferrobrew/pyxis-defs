@@ -493,6 +493,13 @@ impl Character {
     #[address(0x140_7D5_B00)]
     pub fn GetLocalPlayerCharacter() -> *mut Character;
 
+    /// The level of detail the character's model is drawn at when it stands at `position`, as a
+    /// fractional level. It comes from the distance to the active camera over
+    /// [`global_lod_factor`](graphics_engine::model_instance::global_lod_factor) times that camera's
+    /// [`m_FOVFactor`](camera::camera::Camera::m_FOVFactor) and the model instance's own scale.
+    #[address(0x140_75E_1F0)]
+    pub fn CalculateModelLod(&self, position: *const Vector3) -> f32;
+
     /// `CCharacter::TYPE_ID`: the run-time type id of `CCharacter`, for
     /// [`GameObject::IsType`](game::GameObject::IsType). Registers it on first use.
     #[address(0x140_60F_370)]

@@ -65,8 +65,20 @@ pub type Camera {
     pub m_ConeAngleOuterCosReci: f32,
     pub m_FOVT0: f32,
     pub m_FOVT1: f32,
+    /// The vertical field of view in radians, interpolated between `m_FOVT0` and `m_FOVT1` by
+    /// [`UpdateRender`](Self::UpdateRender).
     pub m_FOV: f32,
     pub m_FOVProjFactor: f32,
+    /// How much larger this field of view shows things than the engine's reference one does: the
+    /// ratio of the half-angle tangents, so it is one at the reference and rises as the view narrows
+    /// ([`CalculateFovFactor`](Self::CalculateFovFactor)). [`UpdateRender`](Self::UpdateRender)
+    /// writes it last.
+    ///
+    /// The active camera's value scales the distances at which detail is chosen, with
+    /// [`global_lod_factor`](graphics_engine::model_instance::global_lod_factor): static models
+    /// take it as it is, models in the dynamic context take it raised to at least one, and characters
+    /// take it as it is ([`Character::CalculateModelLod`](character::character::Character::CalculateModelLod)).
+    /// `CLandscapeManager::SetupUpdateCtx` also copies it into the vegetation's update context.
     pub m_FOVFactor: f32,
     pub m_Near: f32,
     pub m_Far: f32,
@@ -112,6 +124,11 @@ impl Camera {
     /// view matrix.
     #[address(0x140_09B_DB0)]
     pub fn SetComputeView(&mut self, enable: bool);
+
+    /// Computes [`m_FOVFactor`](Self::m_FOVFactor) from `m_FOVProjFactor`: the reference field of
+    /// view's half-angle tangent over this one's.
+    #[address(0x140_0B2_310)]
+    pub fn CalculateFovFactor(&self) -> f32;
 
     /// Rebuilds `m_Projection` from the FOV, near, far, and aspect parameters (perspective,
     /// off-center, or orthographic per the `m_UseOffCenter` and `m_Ortho` flags), clears

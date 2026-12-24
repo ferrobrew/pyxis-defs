@@ -6,6 +6,7 @@ use graphics_engine::shadow_manager::ShadowManager;
 use graphics_engine::texture::Texture;
 use types::math::{Matrix4, Vector3, Vector4};
 use types::std_string::String;
+use types::std_vector::Vector;
 
 #[size(8), align(8), rust_name = "windows::Win32::UI::WindowsAndMessaging::HICON", cpp_header = "<windows.h>", cpp_name = "::HICON"]
 extern type HICON;
@@ -236,17 +237,27 @@ pub type GraphicsEngine {
     #[address(0x1_248)]
     pub m_DeviceDisplayHeight: u32,
 
-    /// The title-safe area width, `max(32, 4 * width / 5)`, recomputed by
-    /// [`ApplyResize`](Self::ApplyResize) and [`ApplyMode`](Self::ApplyMode).
+    /// The smallest width [`UpdateDynamicResolution`](Self::UpdateDynamicResolution) renders at,
+    /// `max(32, 4 * width / 5)`, recomputed by [`ApplyResize`](Self::ApplyResize) and
+    /// [`ApplyMode`](Self::ApplyMode).
     #[address(0x1_258)]
-    pub m_TitleSafeWidth: u32,
+    pub m_MinRenderWidth: u32,
 
-    /// The title-safe area height, `max(32, 4 * height / 5)`.
+    /// The smallest height [`UpdateDynamicResolution`](Self::UpdateDynamicResolution) renders at,
+    /// `max(32, 4 * height / 5)`.
     #[address(0x1_25C)]
-    pub m_TitleSafeHeight: u32,
+    pub m_MinRenderHeight: u32,
+
+    /// The render setups [`UpdateDynamicResolution`](Self::UpdateDynamicResolution) gives a viewport
+    /// of the current render size.
+    #[address(0x1_268)]
+    pub m_DynamicResolutionSetups: Vector<*mut HRenderSetup_t>,
 
     /// The applied window width, written by [`ApplyResize`](Self::ApplyResize) (the clamped resize
     /// width) and [`ApplyMode`](Self::ApplyMode) (the new mode's width).
+    /// [`UpdateDynamicResolution`](Self::UpdateDynamicResolution) then keeps the current render
+    /// width here, between [`m_MinRenderWidth`](Self::m_MinRenderWidth) and
+    /// [`m_DeviceDisplayWidth`](Self::m_DeviceDisplayWidth).
     #[address(0x1_288)]
     pub m_AppliedWidth: u32,
 
@@ -257,7 +268,8 @@ pub type GraphicsEngine {
     /// The G-buffer UV scale the fullscreen reconstruction vertex shaders apply (`UVScale`, their
     /// vertex `cb1[5].xy`). `CRenderPass::SetupRenderContext` copies it into
     /// [`RenderContext::m_UVScale`](RenderContext::m_UVScale) each pass, and the clustered lighting
-    /// resolve uploads it from there. The writer has not been traced.
+    /// resolve uploads it from there. [`UpdateDynamicResolution`](Self::UpdateDynamicResolution)
+    /// writes it as the current render size over the display size.
     #[address(0x1_290)]
     pub m_UVScale: [f32; 2],
 
@@ -528,6 +540,21 @@ pub type HTexture_t;
 /// unconfirmed.
 #[address(0x141_966_D20)]
 pub fn SetRenderSetup(context: *mut HContext_t, setup: *mut HRenderSetup_t, force: bool);
+
+/// Gives each render setup in the vector a custom viewport of its own full size times the scale,
+/// rounded up, at the target's top left. A scale of one still sets the custom viewport.
+#[address(0x140_0B8_AA0)]
+pub fn ScaleRenderSetups(setups: *mut Vector<*mut HRenderSetup_t>, scale_x: f32, scale_y: f32);
+
+/// Sets or clears a render setup's custom viewport ([`HRenderSetup_t::m_HasCustomViewport`] and
+/// [`HRenderSetup_t::m_Viewport`]). With `enable` clear, the other arguments are ignored.
+#[address(0x141_956_540)]
+pub fn SetRenderSetupViewport(setup: *mut HRenderSetup_t, enable: bool, width: i32, x: i32, height: i32, y: i32, depth_range: f32, min_depth: f32);
+
+/// Reads a render setup's viewport: the custom one when it is set, and otherwise the size of its
+/// first colour target or, without one, its depth target.
+#[address(0x141_956_460)]
+pub fn GetRenderSetupViewport(setup: *const HRenderSetup_t, enabled: *mut bool, width: *mut i32, x: *mut i32, height: *mut i32, y: *mut i32, depth_range: *mut f32, min_depth: *mut f32);
 
 /// A GPU timestamp query handle (an `ID3D11Query` of `D3D11_QUERY_TIMESTAMP`).
 pub type HTimeStampQuery_t;
@@ -1049,6 +1076,19 @@ impl GraphicsEngine {
     #[address(0x140_0C4_690)]
     pub fn WaitForCPUDrawToFinish(&mut self);
 
+    /// The dynamic resolution's per-frame step, called from the [`Draw`](Self::Draw) prologue with
+    /// the engine's copy of the previous frame's camera and the active camera. When its two enable
+    /// flags are set, it lowers the render size ([`m_AppliedWidth`](Self::m_AppliedWidth) and
+    /// [`m_AppliedHeight`](Self::m_AppliedHeight)) by a step while the device's reported frame time
+    /// is over a target and the camera is moving, and raises it again under the target; it only ever
+    /// lowers it on an Intel adapter. Otherwise it holds the display size.
+    ///
+    /// Either way it clamps the size, writes [`m_UVScale`](Self::m_UVScale), and hands it to
+    /// [`ScaleRenderSetups`] for [`m_DynamicResolutionSetups`](Self::m_DynamicResolutionSetups).
+    /// IDA labels this address `CGameStateRun::UpdatePostEffectEdit`.
+    #[address(0x140_0B8_C60)]
+    pub fn UpdateDynamicResolution(&mut self, previous_camera: *const Camera, camera: *const Camera);
+
     /// The graphics entry point: runs the per-frame prologue (presents the previous frame, advances
     /// the clock and constant-buffer pools), then dispatches this frame's draw.
     #[address(0x140_0F4_170)]
@@ -1125,7 +1165,7 @@ impl GraphicsEngine {
     /// parameters, updates the graphics params, the cursor,
     /// [`m_DeviceDisplayWidth`](Self::m_DeviceDisplayWidth)/[`m_DeviceDisplayHeight`](Self::m_DeviceDisplayHeight),
     /// [`m_AppliedWidth`](Self::m_AppliedWidth)/[`m_AppliedHeight`](Self::m_AppliedHeight), and the
-    /// title-safe area, re-binds [`m_BackBufferRenderSetup`](Self::m_BackBufferRenderSetup), and
+    /// smallest render size, re-binds [`m_BackBufferRenderSetup`](Self::m_BackBufferRenderSetup), and
     /// restores the UI. Returns whether the device reset succeeded.
     #[address(0x140_0F3_AF0)]
     pub fn ApplyMode(&mut self) -> bool;
