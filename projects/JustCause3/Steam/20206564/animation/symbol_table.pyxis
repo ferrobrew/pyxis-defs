@@ -87,6 +87,11 @@ pub type EventIdSymbolTable {
     /// The ragdoll reaction requested by heavy NPC melee hits. The civilian and soldier motorcycle
     /// states do not provide this transition.
     pub const ACT_HITREACT_RAGDOLL: cstr = c"ACT_HITREACT_RAGDOLL",
+    /// The release of a reeled grapple: in `rico_base.afsmb` the wall attach (`S_GRAPPLE_ATTACH_0`,
+    /// where a reel onto a wall ends, and its turned variants) takes it to `S_GRAPPLE_RELEASE`, whose
+    /// tasks detach the wire, right the character, and let him fall, and the upside-down hangs take it
+    /// to their own release into a fall.
+    pub const ACT_GRPL_RELEASE: cstr = c"ACT_GRPL_RELEASE",
     /// The forward run start, out of the idle: one of the directional run-start (wind-up) acts that
     /// [`QueueStarts`](input::locomotion::NStateTask_LocoUtil::QueueStarts) chooses by the angle from
     /// the body's forward to the move direction. Its clip starts straight ahead.
