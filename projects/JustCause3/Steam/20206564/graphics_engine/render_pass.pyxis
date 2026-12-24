@@ -1,6 +1,7 @@
 use graphics_engine::graphics_engine::{HContext_t, HRenderSetup_t, HTexture_t, RenderContext};
 use graphics_engine::render_block::RBIInfo;
 use graphics_engine::render_engine::{RenderBlockTypeBase, RenderPassId};
+use graphics_engine::texture::Texture;
 use camera::camera::Camera;
 use types::math::{Matrix4, Vector3};
 
@@ -465,4 +466,98 @@ pub type VegetationTransparentPass {
     /// Whether the volumes and the setups exist.
     #[address(0x918)]
     pub m_Initialized: bool,
+}
+
+/// The render pass of the screen-space reflections (`CScreenSpaceReflectionPass`,
+/// [`RP_SCREEN_SPACE_REFLECTIONS`](graphics_engine::render_engine::RenderPassId::RP_SCREEN_SPACE_REFLECTIONS)).
+///
+/// Its draw first gathers the scene's depth, normals, and gloss at the pass's own size, with the planes laid
+/// over water in place of what lies below them. Then it marches the ray each glossy pixel mirrors through
+/// that depth, looks what it meets up in the last frame's scene, blurs the result as wide as the surface is
+/// rough, and leaves the light and its weight in two targets, which the deferred lighting and the water
+/// read at each pixel's place on the whole screen.
+#[min_size(0xA78)]
+pub type ScreenSpaceReflectionPass {
+    /// The weight of the reflection, from zero to one.
+    #[address(0x950)]
+    pub m_ReflectionAlphaTexture: *mut Texture,
+
+    /// The reflected light, multiplied by its weight.
+    #[address(0x970)]
+    pub m_ReflectionTexture: *mut Texture,
+
+    /// The setup the march draws with: the light and its weight for targets.
+    #[address(0x980)]
+    pub m_ReflectionRenderSetup: *mut HRenderSetup_t,
+
+    /// The scene as the last frame lit it.
+    #[address(0x9A8)]
+    pub m_PrevSceneBuffer: *mut Texture,
+
+    /// The half-resolution scene depth.
+    #[address(0x9B0)]
+    pub m_DownsampledDepthBuffer: *mut Texture,
+
+    /// The scene's world space normals, packed into zero to one.
+    #[address(0x9B8)]
+    pub m_NormalBuffer: *mut Texture,
+
+    /// The scene's surface properties, whose first channel is the gloss.
+    #[address(0x9C0)]
+    pub m_GlossBuffer: *mut Texture,
+
+    /// The depth of the planes laid over water, zero where there are none.
+    #[address(0x9D0)]
+    pub m_WaterPlaneReflectionProxyTexture: *mut Texture,
+
+    /// The gathered distance the march runs through, along the camera's axis, as a share of the far
+    /// plane's, with the water planes in it. One where there is nothing.
+    #[address(0x9D8)]
+    pub m_CompositeReflectionDepthBuffer: *mut Texture,
+
+    /// The step of the march, in pixels of the pass's size, for a surface at the camera.
+    #[address(0xA28)]
+    pub m_SSRayTracePixelSampleStride: f32,
+    /// The most the start of a ray is moved along, in steps, by a pattern over the pixels.
+    pub m_SSRayTraceJitterFactor: f32,
+    /// How far a ray goes, metres. The reflection fades towards it.
+    pub m_SSRayTraceMaxDistance: f32,
+    /// How far behind a surface a ray still counts as having met it, metres.
+    pub m_SSRayTraceDepthThickness: f32,
+    /// The share of the steps after which the reflection fades.
+    pub m_SSRayTraceMaxStepFadeoutStart: f32,
+    pub m_SSRayTraceMaxDistanceFadeoutStart: f32,
+    /// The distance of the surface at which the step has shrunk to its least, metres.
+    pub m_SSRayTraceMinStrideZDistance: f32,
+    /// The least step, as a share of
+    /// [`m_SSRayTracePixelSampleStride`](Self::m_SSRayTracePixelSampleStride).
+    pub m_SSRayTraceMinStrideFactor: f32,
+    /// The most steps a ray takes.
+    pub m_SSRayTraceMaxSampleSteps: i32,
+
+    /// The gloss every surface has at least for the blur.
+    #[address(0xA54)]
+    pub m_MakeItWet: f32,
+    /// The strength of the reflections.
+    pub m_LocalReflectionStrength: f32,
+    /// Added to the cosine between the view ray and the mirrored ray. Below one minus this the
+    /// reflection fades, so rays that lead back to the camera reflect nothing.
+    pub m_TowardsCameraFadeBias: f32,
+    /// The gloss below which a surface reflects nothing.
+    pub m_MinGlossFadeInLevel: f32,
+
+    /// The size of the pass's targets, and what the blur's dispatches and constants are derived from.
+    #[address(0xA68)]
+    pub m_WorkingWidth: i32,
+    pub m_WorkingHeight: i32,
+    /// Whether the targets exist.
+    pub m_Initialized: bool,
+    /// Whether the reflections are drawn. Clear, the draw clears the targets instead.
+    pub m_EnableReflection: bool,
+
+    /// Selects the blur path: the two dispatches when set, the two draws when clear.
+    #[address(0xA74)]
+    pub m_ComputeBlur: bool,
+    /// Selects the march: by pixels of the screen when set, by even parts of the ray when clear.
+    pub m_UseSSRayTraceReflections: bool,
 }
