@@ -120,6 +120,14 @@ pub fn AcquireThreadOwnership(ctx: *mut HContext_t);
 #[address(0x141_954_CF0)]
 pub fn ReleaseThreadOwnership(ctx: *mut HContext_t);
 
+/// Returns the context to its default state: clears every Direct3D binding
+/// (`ID3D11DeviceContext::ClearState`), the engine's own record of what is bound, and the bound
+/// render setup. The state setters skip a bind that the record says is already in place, so the
+/// engine calls this wherever other code has drawn on the context: after its interface, after the
+/// WaveWorks ocean, and after its off-screen videos.
+#[address(0x141_956_2A0)]
+pub fn ResetContext(ctx: *mut HContext_t);
+
 /// Binds a constant buffer to a vertex-program slot without the context mutex: issues
 /// `ID3D11DeviceContext::VSSetConstantBuffers` (vtable slot 7) for the one slot, and for the first
 /// four slots clears the context's record of the staged constants for that slot.

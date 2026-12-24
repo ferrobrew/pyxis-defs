@@ -1,4 +1,5 @@
-use graphics_engine::graphics_engine::{HContext_t, HDevice_t, HTexture_t, HVertexDeclaration_t, RenderContext};
+use graphics_engine::graphics_engine::{HContext_t, HDevice_t, HRenderSetup_t, HTexture_t, HVertexDeclaration_t, RenderContext};
+use graphics_engine::render_pass::RenderPass;
 use graphics_engine::render_engine::{RenderBlockTypeBase, ResourceContext};
 use graphics_engine::texture::Texture;
 use types::math::{Matrix4, Vector3};
@@ -1219,6 +1220,37 @@ impl RenderBlockScreenSpaceSubSurfaceSkin {
     /// bind, and uploads it as vertex constants 1..4.
     #[address(0x140_192_D60)]
     pub fn Draw(&self, rc: *mut RenderContext, info: *const RBIInfo);
+}
+
+/// The [`RenderPass`] that lights the characters' skin (`CScreenSpaceSubSurfaceSkinPass`), in
+/// [`RP_SCREEN_SPACE_SUBSURFACE_SKIN`](graphics_engine::render_engine::RenderPassId::RP_SCREEN_SPACE_SUBSURFACE_SKIN).
+/// Its `Draw` appends its one [`RenderBlockScreenSpaceSubSurfaceSkin`] to
+/// [`m_CurrentAddList`](RenderPass::m_CurrentAddList), to be drawn the next frame, and then draws the
+/// list. Its targets are of the display's size.
+#[min_size(0x9E0)]
+pub type ScreenSpaceSubSurfaceSkinPass {
+    /// The light on the skin (`"ScreenSpaceSkinDiffuse"`), which the block's first draw writes from the
+    /// G-buffer. The blur's later steps add onto it.
+    #[address(0x920)]
+    pub m_SkinDiffuseTexture: *mut Texture,
+
+    /// The blurred light (`"ScreenSpaceSubSurfaceSkin"`), which the deferred lighting reads on fragment
+    /// texture slot 25 unless [`m_ClearTargets`](Self::m_ClearTargets) is set.
+    #[address(0x950)]
+    pub m_OutputTexture: *mut Texture,
+
+    /// The render setups the block's draws bind, each with the main depth buffer: the first for the
+    /// light, and the rest for the blur's steps, the sixth writing
+    /// [`m_OutputTexture`](Self::m_OutputTexture).
+    #[address(0x960)]
+    pub m_RenderSetups: [*mut HRenderSetup_t; 6],
+
+    /// Set while the targets have not been cleared since they were made. The block's draw then clears
+    /// them whole; otherwise it relies on
+    /// [`RP_CLEAR_SCREEN_SPACE_SUBSURFACE_SKIN`](graphics_engine::render_engine::RenderPassId::RP_CLEAR_SCREEN_SPACE_SUBSURFACE_SKIN),
+    /// later in the frame, which wipes the skin it drew and clears this.
+    #[address(0x9D8)]
+    pub m_ClearTargets: bool,
 }
 
 /// The terrain detail render block (`NGraphicsEngine::CTerrainRenderBlockDetail`, engine name

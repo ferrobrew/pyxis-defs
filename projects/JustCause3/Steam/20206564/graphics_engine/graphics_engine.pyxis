@@ -90,8 +90,11 @@ pub type GraphicsEngine {
     #[address(0x18)]
     pub m_CPUFinishedDrawingEvent: *mut void,
 
-    /// When a draw fragment is outstanding, points at its completion signal (a `u32` that the
-    /// fragment sets non-zero); null otherwise.
+    /// The completion signal (a `u32` that the fragment sets non-zero) of the last fragment that
+    /// sorted the passes' draw lists
+    /// ([`SortRenderPasses`](graphics_engine::render_engine::RenderEngine::SortRenderPasses)), or null
+    /// before the first. [`HandleDrawThreadTask`](Self::HandleDrawThreadTask) starts it beside its
+    /// own drawing, and spins on the signal at its end without stealing work.
     /// [`WaitForCPUDrawToFinish`](Self::WaitForCPUDrawToFinish) drains it first, via the
     /// work-stealing `cpu_fragment::CpuFragmentWaitUntilSignalIsNonZero`.
     #[address(0x20)]
@@ -1066,7 +1069,7 @@ pub type RenderContext {
 /// [`HandleDrawThreadTask`](GraphicsEngine::HandleDrawThreadTask).
 pub type DrawThreadTaskParam;
 impl GraphicsEngine {
-    /// Blocks until the frame's CPU draw has completed: first drains an outstanding draw
+    /// Blocks until the frame's CPU draw has completed: first drains an outstanding sort
     /// fragment via [`m_DrawFragmentSignal`](Self::m_DrawFragmentSignal) (a
     /// work-stealing wait -- see
     /// `cpu_fragment::CpuFragmentWaitUntilSignalIsNonZero`),

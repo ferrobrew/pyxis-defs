@@ -155,6 +155,12 @@ pub type ModelInstance {
     #[address(0x20)]
     pub m_spModel: SharedPtr<Model>,
 
+    /// The instance's bounding box in the world, kept with its transform. The draw-list build measures
+    /// the distance that picks the level of detail from its centre, and a render block without a box
+    /// of its own is bounded by nothing else.
+    #[address(0x30)]
+    pub m_BoundingBox: AABox,
+
     /// The render info's tagged metadata word (`m_RBIInfo.m_MetaFlags`, the first word of the
     /// instance's render info): the address of the instance's [`MetaData`](graphics_engine::window_damage::MetaData)
     /// block, or zero for none, in the bits outside [`META_TAG_MASK`](Self::META_TAG_MASK). With
