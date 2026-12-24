@@ -243,20 +243,16 @@ pub type AttachedEffectContainer {
     /// [`EffectAndSoundPair::PlayOneOffs`] at a [`CreateCollisionMatrix`] facing back along the
     /// hit.
     pub const MELEE_IMPACT_USAGE: u32 = 0xD2F7574C,
-
     /// The usage hash of a character's left footstep (`hashlittle("LeftFootstep")`): the sound and
     /// the dust of the foot coming down, picked by the ground's material. The walks, the runs, the
     /// stops, the landings, and the turns on the spot all queue it as the clip's foot comes down.
     pub const LEFT_FOOTSTEP_USAGE: u32 = 0xC44A33C6,
-
     /// The usage hash of a character's right footstep (`hashlittle("RightFootstep")`), as
     /// [`LEFT_FOOTSTEP_USAGE`](Self::LEFT_FOOTSTEP_USAGE).
     pub const RIGHT_FOOTSTEP_USAGE: u32 = 0xD5DE0655,
-
     /// The usage hash of a character's left foot dragging over the ground
     /// (`hashlittle("LeftFootScuff")`), in skids, slides, and hard stops.
     pub const LEFT_FOOT_SCUFF_USAGE: u32 = 0x79A53574,
-
     /// The usage hash of a character's right foot dragging over the ground
     /// (`hashlittle("RightFootScuff")`), as [`LEFT_FOOT_SCUFF_USAGE`](Self::LEFT_FOOT_SCUFF_USAGE).
     pub const RIGHT_FOOT_SCUFF_USAGE: u32 = 0xE5DDF972,
