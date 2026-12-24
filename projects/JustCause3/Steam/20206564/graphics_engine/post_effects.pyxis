@@ -45,6 +45,24 @@ pub type PostEffectContext {
     #[address(0x54)]
     pub m_ToneMappingTechnique: ToneMappingTechnique,
 
+    /// The share of the exposure that [`ToneMappingEffect::Update`] keeps each frame while its target is
+    /// at or below it. The rest is taken from the target.
+    #[address(0x80)]
+    pub m_ExposureSpeedDown: f32,
+
+    /// The share of the exposure that [`ToneMappingEffect::Update`] keeps each frame while its target is
+    /// above it.
+    #[address(0x84)]
+    pub m_ExposureSpeedUp: f32,
+
+    /// The lowest target the exposure takes.
+    #[address(0x88)]
+    pub m_MinExposure: f32,
+
+    /// The highest target the exposure takes.
+    #[address(0x8C)]
+    pub m_MaxExposure: f32,
+
     /// The highest scene brightness the exposure's histogram covers.
     #[address(0x98)]
     pub m_MaxRawHdrRange: f32,
