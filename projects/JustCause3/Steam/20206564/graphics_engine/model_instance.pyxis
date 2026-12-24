@@ -43,6 +43,30 @@ pub extern lod_distances_sq: [f32; 5];
 #[address(0x142_F17_DF8)]
 pub extern static_bfbc: *mut BFBCContext;
 
+/// The render info of one batch of hardware instances (`SInstanceBlockMI`): the info the engine's own
+/// batching draws many model instances' copies of one block with. Its transforms are unset; each copy's
+/// comes from the instance stream.
+#[size(0xF8), align(8)]
+pub type InstanceBlockMI {
+    /// How many batches one frame can hold.
+    pub const MAX_BATCHES: u32 = 2048,
+
+    /// The info the batch's block is drawn with.
+    pub m_RBIInfo: RBIInfo,
+
+    /// How many instances the batch draws.
+    #[address(0xD4)]
+    pub m_InstanceCount: u16,
+    /// How many of them also write the depth and velocity pre-pass.
+    pub m_PreZInstanceCount: u16,
+}
+
+/// The batches of the last few frames (`CModelInstance::s_InstanceBlocks`), each an array of
+/// [`MAX_BATCHES`](InstanceBlockMI::MAX_BATCHES), which
+/// [`ModelInstance::ProcessInstancing`] fills in turn.
+#[address(0x142_EEC_DA0)]
+pub extern instance_blocks: [*mut InstanceBlockMI; 5];
+
 /// The draw-list build context `CModelInstance::AddToRender` fills and hands to the
 /// `ForEachRb` instantiations (`CModelInstance::SAddtoRenderContext`): the target passes and the
 /// camera the render blocks are tested against.
