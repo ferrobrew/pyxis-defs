@@ -301,6 +301,13 @@ pub type Character {
     /// The length of the current opacity fade, seconds.
     pub m_FadeTargetTime: f32,
 
+    /// The material the character stands on (a
+    /// [`GameMaterialId`](physics::GameMaterialId)), kept by
+    /// [`UpdateGroundInfo`](Self::UpdateGroundInfo): it picks the variant of every effect that
+    /// [`KickPendingEffectTriggers`](Self::KickPendingEffectTriggers) starts.
+    #[address(0x2_0FC)]
+    pub m_MaterialBelow: i32,
+
     /// The proxy state requested for the character, a [`ProxyState`] value.
     /// [`SetProxyState`](Self::SetProxyState) writes it, and
     /// [`UpdateProxyState`](Self::UpdateProxyState) applies it to the physics proxy on the
@@ -488,10 +495,37 @@ pub type Character {
     /// conditions.
     #[address(0x3_458)]
     pub m_WingsuitBoostUpgradeEffectUsage: *mut AttachedEffectUsage,
+
+    /// The usage hashes of [`m_AttachedEffects`](Self::m_AttachedEffects) waiting to start, in the
+    /// order they were queued ([`QueueEffect`](Self::QueueEffect)): the first
+    /// [`m_NumPendingEffectTriggers`](Self::m_NumPendingEffectTriggers) entries. The character's
+    /// animation clips queue most of them, through the `play_effect` track message
+    /// ([`HandleTrackMessage`](Self::HandleTrackMessage)): their footsteps, scuffs, and foley.
+    #[address(0x3_4A8)]
+    pub m_PendingEffectTriggers: [u32; 20],
+
+    /// How many entries of [`m_PendingEffectTriggers`](Self::m_PendingEffectTriggers) wait.
+    /// [`KickPendingEffectTriggers`](Self::KickPendingEffectTriggers) clears it.
+    #[address(0x3_4F8)]
+    pub m_NumPendingEffectTriggers: i32,
 }
 impl Character {
     #[address(0x140_7D5_B00)]
     pub fn GetLocalPlayerCharacter() -> *mut Character;
+
+    /// Queues the attached effect usage `usage_hash` in
+    /// [`m_PendingEffectTriggers`](Self::m_PendingEffectTriggers), to start at the end of the next
+    /// pose finalization. A full queue drops it.
+    #[address(0x140_75F_C20)]
+    pub fn QueueEffect(&mut self, usage_hash: u32);
+
+    /// Starts every queued usage of [`m_PendingEffectTriggers`](Self::m_PendingEffectTriggers) for the
+    /// material below the character ([`m_MaterialBelow`](Self::m_MaterialBelow)), restarting one that
+    /// still plays, and empties the queue. Runs in
+    /// [`UpdatePassFinalizePose_Parallel`](Self::UpdatePassFinalizePose_Parallel) after the IK solve
+    /// and the model-space pose computation.
+    #[address(0x140_7BC_7E0)]
+    pub fn KickPendingEffectTriggers(&mut self);
 
     /// The level of detail the character's model is drawn at when it stands at `position`, as a
     /// fractional level. It comes from the distance to the active camera over

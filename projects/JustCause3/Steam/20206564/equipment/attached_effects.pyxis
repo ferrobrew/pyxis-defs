@@ -196,9 +196,10 @@ pub type AttachedEffectUsage {
     #[address(0x61)]
     pub m_WasActivated: bool,
 
-    /// The container time ([`m_CurrentTime`](AttachedEffectContainer::m_CurrentTime)) the variant last played
-    /// at, and how long after it the variant may start again: an activation within the interval
-    /// starts nothing.
+    /// The container time ([`m_CurrentTime`](AttachedEffectContainer::m_CurrentTime)) that
+    /// [`m_RetriggerTime`](Self::m_RetriggerTime) is counted from: an activation within the interval
+    /// starts nothing. It is set as the usage loads, to longer ago than the interval, and an activation
+    /// does not renew it, so the interval holds nothing back.
     #[address(0x70)]
     pub m_LastPlayTime: f32,
     pub m_RetriggerTime: f32,
@@ -242,6 +243,23 @@ pub type AttachedEffectContainer {
     /// [`EffectAndSoundPair::PlayOneOffs`] at a [`CreateCollisionMatrix`] facing back along the
     /// hit.
     pub const MELEE_IMPACT_USAGE: u32 = 0xD2F7574C,
+
+    /// The usage hash of a character's left footstep (`hashlittle("LeftFootstep")`): the sound and
+    /// the dust of the foot coming down, picked by the ground's material. The walks, the runs, the
+    /// stops, the landings, and the turns on the spot all queue it as the clip's foot comes down.
+    pub const LEFT_FOOTSTEP_USAGE: u32 = 0xC44A33C6,
+
+    /// The usage hash of a character's right footstep (`hashlittle("RightFootstep")`), as
+    /// [`LEFT_FOOTSTEP_USAGE`](Self::LEFT_FOOTSTEP_USAGE).
+    pub const RIGHT_FOOTSTEP_USAGE: u32 = 0xD5DE0655,
+
+    /// The usage hash of a character's left foot dragging over the ground
+    /// (`hashlittle("LeftFootScuff")`), in skids, slides, and hard stops.
+    pub const LEFT_FOOT_SCUFF_USAGE: u32 = 0x79A53574,
+
+    /// The usage hash of a character's right foot dragging over the ground
+    /// (`hashlittle("RightFootScuff")`), as [`LEFT_FOOT_SCUFF_USAGE`](Self::LEFT_FOOT_SCUFF_USAGE).
+    pub const RIGHT_FOOT_SCUFF_USAGE: u32 = 0xE5DDF972,
 
     /// The head of the parameter-source list.
     #[address(0x28)]
@@ -303,7 +321,7 @@ impl AttachedEffectContainer {
     /// [`m_WasActivated`](AttachedEffectUsage::m_WasActivated). With `restart_if_playing`, an
     /// instance of the usage that is still playing is stopped and started again; without it, a
     /// playing instance for the same material is left to play. A variant within its retrigger
-    /// interval ([`m_RetriggerTime`](AttachedEffectUsage::m_RetriggerTime)), or any variant before
+    /// interval ([`m_LastPlayTime`](AttachedEffectUsage::m_LastPlayTime)), or any variant before
     /// the effect system exists, starts nothing. A null `usage` does nothing. Always returns true.
     #[address(0x140_469_340)]
     pub fn ActivateAttachedEffect(&mut self, usage: *mut AttachedEffectUsage, restart_if_playing: bool, material: GameMaterialId) -> bool;
