@@ -272,6 +272,19 @@ pub fn TerrainPatchSystemUpdate(handle: *mut STerrainPatchSystem, ctx: *mut void
 
 #[singleton(0x142_ED0_E18), size(0x2220)]
 pub type RenderEngine {
+    /// The coarse depth pre-pass, [`RP_Z_COARSE_PASS`](RenderPassId::RP_Z_COARSE_PASS).
+    #[address(0x8)]
+    pub m_CoarseZPass: *mut RenderPass,
+    /// The depth pre-pass, [`RP_Z_PASS`](RenderPassId::RP_Z_PASS).
+    pub m_ZPass: *mut RenderPass,
+    /// The depth and velocity pass, [`RP_Z_AND_VELOCITY_PASS`](RenderPassId::RP_Z_AND_VELOCITY_PASS).
+    pub m_ZAndVelocityPass: *mut RenderPass,
+    /// The road junctions' pass, [`RP_ROAD_JUNCTION`](RenderPassId::RP_ROAD_JUNCTION).
+    pub m_RoadJunctionPass: *mut RenderPass,
+    /// The opaque road junctions' pass,
+    /// [`RP_ROAD_JUNCTION_OPAQUE`](RenderPassId::RP_ROAD_JUNCTION_OPAQUE).
+    pub m_RoadJunctionOpaquePass: *mut RenderPass,
+
     /// The particle tessellation factor scale, adapted each frame by
     /// [`BeginParticlePassGpuTimingQuery`](Self::BeginParticlePassGpuTimingQuery): lowered by 0.1 while
     /// the particle pass's average GPU time exceeds 5 ms, raised by 0.1 below 4 ms, and clamped to at
@@ -546,6 +559,16 @@ impl RenderEngine {
     /// from `HandleDrawThreadTask`.
     #[address(0x140_173_850)]
     pub fn SetAllGlobalShaderProgramConstants(&mut self, ctx: *const RenderContext);
+
+    /// Records, for every entry of every pass's
+    /// [`m_CurrentDrawList`](graphics_engine::render_pass::RenderPass::m_CurrentDrawList), the constant
+    /// buffer its draws read
+    /// ([`RBIInfo::m_ConstantBufferDrawIndex`](graphics_engine::render_block::RBIInfo::m_ConstantBufferDrawIndex)):
+    /// the last one written. Called from the [`GraphicsEngine::Draw`](graphics_engine::graphics_engine::GraphicsEngine::Draw)
+    /// prologue, after the list rotation and just before the draw task is dispatched, so the buffers
+    /// written for the next frame meanwhile are not the ones being drawn from.
+    #[address(0x140_186_6D0)]
+    pub fn CalculateConstantBufferIndices(&mut self, context: *mut HContext_t, device: *mut HDevice_t);
 
     /// Writes `count` float4 rows into [`m_VPGlobalConstData`](Self::m_VPGlobalConstData)
     /// starting at row `index` (bounds-asserted against the array's length). The staging copy

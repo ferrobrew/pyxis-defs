@@ -1,6 +1,18 @@
-/// A BFBC (beam-frustum-based-culling) occluder frustum: a set of planes the cull tests boxes
-/// against. Opaque.
-pub type BFBCOccluderFrustum;
+use types::math::Vector3;
+
+/// A cull world (`SBFBCContext`): the boxes one owner registers, each with a word of user data, which
+/// [`BFBCProcess`] tests. The static world is a world of worlds: the user data of each of its boxes is
+/// one model collection's own context. Its layout is internal to the culling library and not mapped.
+pub type BFBCContext;
+
+/// A cull frustum (`SBFBCOccluderFrustum`): a set of planes the cull tests boxes against.
+#[size(0x90), align(16), copyable]
+pub type BFBCOccluderFrustum {
+    /// The planes, stored for the vectorised box test.
+    pub m_Planes: [f32; 32],
+    /// How many planes there are.
+    pub m_PlaneCount: i32,
+}
 
 /// The occluder collection the BFBC occluder-frustum build draws candidates from. Opaque.
 pub type BFBCOccluderCollection;
@@ -8,8 +20,90 @@ pub type BFBCOccluderCollection;
 /// The settings for the BFBC occluder-frustum build. Opaque.
 pub type BFBCOccluderFrustumSettings;
 
-/// A BFBC process state. Opaque.
+/// What a cull function carries from one cull to the next (`SBFBCProcessState`). Opaque.
 pub type BFBCProcessState;
+
+/// A test [`BFBCProcess`] applies to each box (`EBFBCProcessFunction`), which also decides the reading
+/// of its [`BFBCProcessParameter`].
+#[copyable]
+pub enum BFBCProcessFunction: i32 {
+    E_BFBC_PROCESSFUNCTION_FRUSTUM_CULL = 0x0,
+    E_BFBC_PROCESSFUNCTION_SIZE_CULL = 0x1,
+    E_BFBC_PROCESSFUNCTION_LIGHTGRID = 0x2,
+    E_BFBC_PROCESSFUNCTION_FOG_CULL = 0x3,
+    E_BFBC_PROCESSFUNCTION_SCREENSPACE_SIZE_CULL = 0x4,
+    E_BFBC_PROCESSFUNCTION_DISTANCE_SQUARED = 0x5,
+}
+
+/// The parameters of the frustum test (`SBFBCFrustumCullParameters`): the camera's frustum, then those
+/// of the occluders that hide what is behind them.
+#[size(0x1290), align(16), copyable]
+pub type BFBCFrustumCullParameters {
+    /// The condition (`EBFBCCondition`) under which a frustum culls a box that is wholly outside it, as
+    /// the camera's is given.
+    pub const CONDITION_OUTSIDE: i32 = 1,
+
+    /// The condition under which each frustum culls a box (`EBFBCCondition`).
+    pub m_FrustumConditions: [i32; 32],
+    /// The frustums. The first is the camera's.
+    pub m_OccluderFrustums: [BFBCOccluderFrustum; 32],
+    /// How many frustums are tested: the camera's, plus one for each active occluder.
+    pub m_FrustumCount: u32,
+}
+
+/// The parameters of the size test (`SBFBCScreenspaceSizeCullParameters`): a box is culled when it
+/// covers too little of the screen.
+#[size(0x14), align(4), copyable]
+pub type BFBCScreenspaceSizeCullParameters {
+    /// Where the camera is.
+    pub m_EyePosition: Vector3,
+    /// The share of the screen's height below which a box is culled.
+    pub m_MinScreenspacePercentage: f32,
+    /// The tangent of half the camera's vertical field of view.
+    pub m_FovFactor: f32,
+}
+
+/// The parameters of one test (`SBFBCProcessParameter`), read by its [`BFBCProcessFunction`]. Only two
+/// readings are mapped.
+#[size(0x1290), align(16), copyable]
+pub union BFBCProcessParameter {
+    pub m_FrustumCullParameters: BFBCFrustumCullParameters,
+    pub m_ScreenspaceSizeCullParameters: BFBCScreenspaceSizeCullParameters,
+}
+
+/// One box that passed a cull (`SBFBCResult`).
+#[size(0x10), align(8), copyable]
+pub type BFBCResult {
+    /// The user data the box was registered with: a model instance, or a model collection's context in
+    /// the static world.
+    pub m_ObjectUserData: *mut void,
+}
+
+/// What a cull did (`SBFBCStat`).
+#[size(0x18), align(4), copyable]
+pub type BFBCStat {
+    pub m_Tested: u32,
+    pub m_Culled: u32,
+    pub m_CullTime: f32,
+    pub m_CallbackTime: f32,
+    pub m_TotalTime: f32,
+    pub m_ActiveJobs: u32,
+}
+
+/// The function [`BFBCProcess`] hands the boxes that passed: the context, how many there are, the
+/// caller's `user` word, and the boxes.
+pub type BFBCCallback = fn(bfbc: *mut BFBCContext, count: i32, user: *mut void, results: *const BFBCResult);
+
+/// Tests every box of `bfbc` with each of the `count` `process_functions` in order, a parameter each, and calls
+/// `callback` with batches of the ones that pass them all.
+///
+/// It returns once every callback has. A context large enough and allowed to is split over CPU
+/// fragments, so the callback can run on several threads at once. It copies the parameters, and takes
+/// no lock against boxes being added or removed. `states` and `stats` may be null: a frustum test
+/// without a state keeps nothing from one cull to the next. `occluder_mask` is zero for the static
+/// world and one for the dynamic one.
+#[address(0x141_E47_E40)]
+pub fn BFBCProcess(bfbc: *mut BFBCContext, count: u32, process_functions: *const BFBCProcessFunction, parameters: *const BFBCProcessParameter, states: *mut *mut BFBCProcessState, occluder_mask: u16, user: *mut void, callback: BFBCCallback, stats: *mut BFBCStat);
 
 /// Builds a six-plane camera cull frustum into `out` from a row-major view matrix and projection
 /// matrix: it multiplies them and extracts the planes from the product (Gribb–Hartmann), so the

@@ -1,22 +1,8 @@
 use camera::camera::Camera;
 use game::GameObject;
+use graphics_engine::bfbc::{BFBCContext, BFBCProcessParameter, BFBCProcessState};
 use types::math::{Matrix4, Vector3};
 use types::std_vector::Vector;
-
-/// The opaque BFBC context: the per-system beam-frustum-based-culling state that `BFBCProcess` reads
-/// and writes. Its layout is internal to the BFBC backend and not mapped here.
-pub type SBFBCContext;
-
-/// The opaque BFBC process parameter block: the per-camera cull-frustum parameters produced by
-/// [`GetBFBCFrustumParamsForCameraAndTime`](graphics_engine::graphics_engine::OccluderCollectionManager::GetBFBCFrustumParamsForCameraAndTime)
-/// and consumed by `BFBCProcess`. See
-/// [`BFBCFrustumCullParameters`](graphics_engine::graphics_engine::BFBCFrustumCullParameters) for the
-/// one mapped field (`m_FrustumCount`).
-pub type SBFBCProcessParameter;
-
-/// The opaque BFBC process state: the per-camera cache slot handle returned alongside the parameter
-/// block.
-pub type SBFBCProcessState;
 
 /// One per-tag spawn budget entry. `CSpawnSystem::Update` iterates these each frame; when the live
 /// count exceeds the budget, the highest-despawn-rank object is despawned. Partial: only the budget
@@ -138,17 +124,17 @@ pub type SpawnSystem {
 
     /// The BFBC cull context the spawn system's visibility gate runs against.
     #[address(0x168)]
-    pub m_SpawnBFBC: *mut SBFBCContext,
+    pub m_SpawnBFBC: *mut BFBCContext,
 
     /// The BFBC cull-frustum parameters, populated each frame by
     /// [`GetBFBCFrustumParamsForCameraAndTime`](graphics_engine::graphics_engine::OccluderCollectionManager::GetBFBCFrustumParamsForCameraAndTime)
     /// against the active camera.
     #[address(0x170)]
-    pub m_SpawnBFBCParams: *const SBFBCProcessParameter,
+    pub m_SpawnBFBCParams: *const BFBCProcessParameter,
 
     /// The BFBC cache-slot state handle, populated alongside the parameters.
     #[address(0x178)]
-    pub m_SpawnBFBCState: *mut SBFBCProcessState,
+    pub m_SpawnBFBCState: *mut BFBCProcessState,
 
     /// The center position the spawn system streams around, set by
     /// [`SetCenterPosition`](Self::SetCenterPosition).

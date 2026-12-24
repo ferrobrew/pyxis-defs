@@ -1,4 +1,5 @@
 use graphics_engine::graphics_engine::{HContext_t, RenderContext};
+use graphics_engine::render_block::RBIInfo;
 use graphics_engine::render_engine::{RenderBlockTypeBase, RenderPassId};
 use camera::camera::Camera;
 use types::math::{Matrix4, Vector3};
@@ -48,10 +49,6 @@ pub type RenderBlock {
         pub fn GetBoundingBox(&mut self, min: *mut Vector3, max: *mut Vector3) -> bool;
     },
 }
-
-/// The per-item info accompanying a render block on a draw list (transform, sort key, and the like).
-/// Opaque; handled only behind pointers.
-pub type RBIInfo;
 
 /// The camera context a render pass sorts against (`NGraphicsEngine::IRenderBlock::SSortContext`).
 /// [`RenderPass::SortList`] receives it from either of its two callers:

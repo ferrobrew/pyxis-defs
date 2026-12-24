@@ -1,4 +1,5 @@
 use camera::camera::Camera;
+use graphics_engine::bfbc::{BFBCFrustumCullParameters, BFBCProcessState};
 use graphics_engine::device::{Device, DeviceInfo, ID3D11InputLayout};
 use graphics_engine::draw::HFragmentProgram_t;
 use graphics_engine::render_pass::RenderStatus;
@@ -475,6 +476,9 @@ pub fn CreateDepthStencilState(context: *mut HContext_t, index: u64) -> u64;
 
 /// A GPU device handle.
 pub type HDevice_t;
+
+/// A constant buffer handle.
+pub type HConstantBuffer_t;
 
 /// A D3D11 rasterizer viewport (`D3D11_VIEWPORT`): the screen-space output rectangle the rasterizer
 /// maps NDC into and clips to, plus its depth range.
@@ -1291,17 +1295,6 @@ pub extern draw_start_time: i64;
 #[address(0x140_0F2_C70)]
 pub fn HandleDrawThreadTaskProxy(param: *mut DrawThreadTaskParam) -> u32;
 
-/// The per-camera beam-frustum-based-culling parameters cached by
-/// [`GetBFBCFrustumParamsForCameraAndTime`](OccluderCollectionManager::GetBFBCFrustumParamsForCameraAndTime),
-/// pointed at by its `out_params`.
-#[min_size(0x1290)]
-pub type BFBCFrustumCullParameters {
-    /// The number of active cull frustums: the camera frustum plus one per active occluder
-    /// (`occluderCount + 1`), with up to 32 occluder slots (so `1..=33`; `1` = camera frustum only).
-    #[address(0x1_280)]
-    pub m_FrustumCount: u32,
-}
-
 /// The scene occluder / beam-frustum-based-culling manager. Its cull frustum is built (and cached
 /// per camera and time) from a camera's `m_View` and `m_ProjectionF`, and every scene-geometry,
 /// terrain, streaming, and occlusion consumer reads it through
@@ -1323,7 +1316,7 @@ impl OccluderCollectionManager {
     /// Build or fetch the cached BFBC cull-frustum parameters for `camera` at `time`. The frustum is
     /// derived from `camera.m_View` combined with `camera.m_ProjectionF`.
     /// `out_params` and `out_state` receive pointers into the manager's per-camera cache slot;
-    /// `*out_params` is the [`BFBCFrustumCullParameters`].
+    /// `*out_params` is the [`BFBCFrustumCullParameters`](graphics_engine::bfbc::BFBCFrustumCullParameters).
     #[address(0x140_0D6_8B0)]
-    pub fn GetBFBCFrustumParamsForCameraAndTime(&mut self, camera: *const Camera, time: i32, out_params: *mut *mut BFBCFrustumCullParameters, out_state: *mut u64);
+    pub fn GetBFBCFrustumParamsForCameraAndTime(&mut self, camera: *const Camera, time: i32, out_params: *mut *mut BFBCFrustumCullParameters, out_state: *mut *mut BFBCProcessState);
 }

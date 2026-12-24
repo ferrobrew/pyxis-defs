@@ -1,4 +1,7 @@
-use graphics_engine::graphics_engine::{HContext_t, HDevice_t, HRenderSetup_t, HTexture_t, HVertexDeclaration_t, RenderContext};
+use camera::camera::Camera;
+use graphics_engine::bfbc::BFBCContext;
+use graphics_engine::device::{Context, Device};
+use graphics_engine::graphics_engine::{HConstantBuffer_t, HContext_t, HDevice_t, HRenderSetup_t, HTexture_t, HVertexDeclaration_t, RenderContext};
 use graphics_engine::render_pass::RenderPass;
 use graphics_engine::render_engine::{RenderBlockTypeBase, ResourceContext};
 use graphics_engine::texture::Texture;
@@ -10,7 +13,7 @@ use types::math::{Matrix4, Vector3};
 /// row's fourth element. The 3x3 rotation is orthonormal only under the correct reading. The skinning palette is an array of these, one per skeleton
 /// bone, built per frame by
 /// [`PoseProducer::MakeSkinningPalette`](animation::pose_producer::PoseProducer::MakeSkinningPalette).
-#[size(0x30), copyable]
+#[size(0x30), align(4), copyable]
 pub type Matrix3x4 {
     pub m: [f32; 12],
 }
@@ -29,10 +32,72 @@ pub type SkinBatch {
     pub Offset: i32,
 }
 
-/// The per-draw render block instance info: the instance's constant buffers, LOD state, and world
-/// transforms.
-pub type RBIInfo;
+/// One transform of a [`RBIInfo`] (`CRBIInfo::Transform`).
+#[size(0x30), align(4), copyable]
+pub type RBIInfoTransform {
+    pub m_WorldTrans: Vector3,
+    /// The rotation and scale, by rows.
+    pub m_WorldMatrix: [f32; 9],
+}
+
+/// The per-draw render block instance info (`CRBIInfo`): the instance's constant buffers, LOD state,
+/// colours, and world transforms. Every block of a model instance is drawn with the one its instance
+/// embeds.
+///
+/// The constant buffers are a ring. [`UpdateConstantBuffer`](Self::UpdateConstantBuffer) writes the next
+/// one while a frame is prepared, and
+/// [`CalculateConstantBufferIndices`](graphics_engine::render_engine::RenderEngine::CalculateConstantBufferIndices)
+/// records, before a frame is dispatched, which one its draws read.
+#[size(0xD0), align(8)]
+pub type RBIInfo {
+    /// The bit of [`m_ConstantBufferUpdates`](Self::m_ConstantBufferUpdates) that marks the constants as
+    /// changed.
+    pub const CONSTANTS_DIRTY: u32 = 0x1,
+    /// How far the count in [`m_ConstantBufferUpdates`](Self::m_ConstantBufferUpdates) is shifted.
+    pub const UPDATE_COUNT_SHIFT: u32 = 1,
+
+    /// The tagged metadata word: the address of the instance's
+    /// [`MetaData`](graphics_engine::window_damage::MetaData) block, or zero for none, in the bits outside
+    /// [`META_TAG_MASK`](graphics_engine::model_instance::ModelInstance::META_TAG_MASK). With
+    /// [`META_INDIRECT`](graphics_engine::model_instance::ModelInstance::META_INDIRECT) set the address is
+    /// of a shared record instead, which holds the block's address at
+    /// [`META_INDIRECT_OFFSET`](graphics_engine::model_instance::ModelInstance::META_INDIRECT_OFFSET). The
+    /// window render block, the bullets' window damage, and the vehicle parts' window damage all
+    /// resolve the block this way.
+    pub m_MetaFlags: u64,
+    /// The ring of constant buffers. Only the first
+    /// [`m_NumConstantBuffers`](Self::m_NumConstantBuffers) are used.
+    pub m_ConstantBuffers: [*mut HConstantBuffer_t; 3],
+    /// How many times the constants have been written, above
+    /// [`UPDATE_COUNT_SHIFT`](Self::UPDATE_COUNT_SHIFT), and whether they have changed since
+    /// ([`CONSTANTS_DIRTY`](Self::CONSTANTS_DIRTY)). Written atomically. A change of the transform or of
+    /// a colour sets the bit.
+    pub m_ConstantBufferUpdates: u32,
+    /// The constant buffer the dispatched frame's draws read: the last one written when the frame was
+    /// dispatched.
+    pub m_ConstantBufferDrawIndex: u8,
+    /// How many constant buffers the ring has. Zero until the first is created.
+    pub m_NumConstantBuffers: u8,
+    /// The level of detail, for the odd and the even frames.
+    pub m_LOD: [u8; 2],
+    /// How far the instance is through its level of detail, for the odd and the even frames.
+    pub m_LODFraction: [u8; 2],
+    /// Which shadow cascades hold the instance, for the odd and the even frames.
+    pub m_Shadows: [u8; 2],
+    /// The colours the constants carry, each as red, green, blue, and alpha. The alpha of the first is
+    /// the instance's fade, 255 for fully shown.
+    pub m_aColor: [[u8; 4]; 5],
+    /// The world transforms, one for each slot of the frame ring.
+    pub m_Transform: [RBIInfoTransform; 3],
+}
 impl RBIInfo {
+    /// Writes the instance's constants (the current and the previous transform and the colours) to the
+    /// next buffer of the ring and clears [`CONSTANTS_DIRTY`](Self::CONSTANTS_DIRTY), or does nothing when
+    /// the bit is not set. The bit is taken atomically, so of two callers one writes. `context` is the
+    /// device's master context; `device` is unused.
+    #[address(0x140_4CB_A20)]
+    pub fn UpdateConstantBuffer(&mut self, device: *mut Device, context: *mut Context);
+
     /// Writes the instance world transform for the given transform slot into `out` (also returned).
     /// The render blocks pass [`RenderContext::m_RenderFrameIndex`](graphics_engine::graphics_engine::RenderContext::m_RenderFrameIndex)
     /// as the slot for the current dispatch.
@@ -768,7 +833,7 @@ pub type RenderBlockWindow {
 }
 impl RenderBlockWindow {
     /// Draws the block for the current pass. Nothing is drawn while the instance's colour alpha
-    /// (the byte [`ModelInstance::m_FadeAlpha`](graphics_engine::model_instance::ModelInstance::m_FadeAlpha)
+    /// (the byte [`RBIInfo::m_aColor`](graphics_engine::render_block::RBIInfo::m_aColor)
     /// holds) is zero, nor in the two outline-effect passes. Otherwise it sets the world and
     /// world-view-projection constants and the damage weights and the alpha for the window shader,
     /// binds the damage points of the instance's window metadata, when it has some, through the
@@ -1037,10 +1102,16 @@ pub type RenderBlockTypeAddFogVolume {
 /// that inline it, which are exactly the writers of
 /// [`RenderBlockTypeInstances`](graphics_engine::render_engine::RenderBlockTypeInstances)), with each
 /// site checked against `CRenderBlockFactory::AddType`.
-#[singleton(0x142_F17_128), min_size(0xA87)]
+#[singleton(0x142_F17_128), min_size(0x10A98)]
 pub type RenderBlockTypeParticle {
     #[base]
     pub base: RenderBlockTypeBase,
+
+    /// The camera the particle cull uses, set each frame by
+    /// [`BeginAddToRender`](Self::BeginAddToRender) from
+    /// [`CameraManager::m_ActiveCamera`](camera::camera_manager::CameraManager::m_ActiveCamera).
+    #[address(0x9F8)]
+    pub m_Camera: *const Camera,
 
     /// When set, a particle render block whose effect opts in and that falls below the low-resolution
     /// distance threshold routes its draw to the low-resolution particle pass (later composited back
@@ -1056,6 +1127,10 @@ pub type RenderBlockTypeParticle {
     /// [`m_LowResRendering`](Self::m_LowResRendering).
     #[address(0xA86)]
     pub m_ForceLowResRendering: bool,
+
+    /// The cull world of the particle effects.
+    #[address(0x10_A90)]
+    pub m_BFBC: *mut BFBCContext,
 }
 
 /// The skinned character skin render block (the `CharacterSkin` RBMDL block type): the skin-shaded
@@ -1887,6 +1962,21 @@ impl RenderBlockTypeParticle {
     /// [`LightManager::SetupForwardLightingResources`](graphics_engine::light_manager::LightManager::SetupForwardLightingResources).
     #[address(0x140_47E_D00)]
     pub fn Setup(&self, render_context: *mut RenderContext);
+
+    /// Starts the frame's particle cull: takes the active camera into [`m_Camera`](Self::m_Camera), with
+    /// its view and projection, and dispatches [`AddToRenderTask`](Self::AddToRenderTask) as a CPU
+    /// fragment. IDA labels this address `CGameWorldObjectManager::StartCommitAddRemove`.
+    #[address(0x140_4BB_8B0)]
+    pub fn BeginAddToRender(&mut self);
+
+    /// The particle cull: runs the frustum test over [`m_BFBC`](Self::m_BFBC) with the cached
+    /// parameters of [`m_Camera`](Self::m_Camera)
+    /// ([`GetBFBCFrustumParamsForCameraAndTime`](graphics_engine::graphics_engine::OccluderCollectionManager::GetBFBCFrustumParamsForCameraAndTime)),
+    /// gathers the render details of the effects that pass, and sorts them. Static; the argument is
+    /// unused. IDA labels this address
+    /// `CCharacterManager::SCharacterOcclusionHandler::ProcessCharacterOcclusion`.
+    #[address(0x140_4BB_7E0)]
+    pub fn AddToRenderTask(this: *mut RenderBlockTypeParticle) -> u64;
 }
 
 /// The road-junction render block (`NGraphicsEngine::CRenderBlockRoadJunction`).
