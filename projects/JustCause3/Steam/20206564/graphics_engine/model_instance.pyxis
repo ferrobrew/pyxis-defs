@@ -9,7 +9,6 @@ use types::shared_ptr::SharedPtr;
 /// multiply it by the active camera's [`m_FOVFactor`](camera::camera::Camera::m_FOVFactor).
 #[address(0x142_D4B_7B0)]
 pub extern global_lod_factor: f32;
-
 /// Whether the per-render-block draw-list build frustum-tests each render block's world bounding
 /// box (`g_useBoundingBoxModelRBView`). Together with [`enable_coarse_pre_z_models`] it selects which
 /// [`ForEachRb`](ModelInstance::ForEachRb_1_1) instantiation
