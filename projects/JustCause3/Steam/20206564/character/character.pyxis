@@ -91,12 +91,44 @@ pub bitflags CharacterPauseFlags: u8 {
     PAUSED = 0b0000_0001,
 }
 
-/// Per-character LOD/update-gating flags. Checked before the SIM-phase animation and IK work:
-/// [`UpdatePassFinalizePose_Parallel`](Character::UpdatePassFinalizePose_Parallel) skips the
-/// HumanIK solve when [`REDUCED_LOD`](Self::REDUCED_LOD) is set. Only that bit is mapped.
+/// What a character's updates leave out (`CCharacter::ELODFlags`), chosen anew each time by
+/// [`Character::UpdateLOD`].
 #[copyable]
-pub bitflags CharacterLodFlags: u8 {
-    REDUCED_LOD = 0b0000_0010,
+pub bitflags CharacterLodFlags: u32 {
+    /// `LOD__NO_IK`: [`UpdatePassFinalizePose_Parallel`](Character::UpdatePassFinalizePose_Parallel)
+    /// skips the HumanIK solve.
+    NO_IK = 0x2,
+    NO_ADDITIVE_ANIM = 0x4,
+    NO_PROXY_POSE_SYNC = 0x8,
+    NO_SYNCED_PARTIAL = 0x10,
+    NO_SECONDARY_ATTACH_OBJECTS = 0x20,
+    NO_WEAPON_UPDATE = 0x40,
+    NO_ANIMATION_UPDATE = 0x80,
+    /// `LOD__NO_SKINNING`. No update pass tests it.
+    NO_SKINNING = 0x100,
+    INVISIBLE = 0x200,
+    NO_GROUND_UPDATE = 0x400,
+    NO_AI_ROAD_USER = 0x800,
+    NO_INVENTORY_UPDATE = 0x1000,
+    /// `LOD__ROOT_ANIMATION_UPDATE`: `UpdatePassAnimations_Parallel` updates the body parts for one bone
+    /// rather than all of them. The character's pose keeps changing nonetheless.
+    ROOT_ANIMATION_UPDATE = 0x2000,
+    WEAPON_INVISIBLE = 0x4000,
+    NO_VOCAL_ANIM = 0x8000,
+    DEFERRED_GROUND_RAYCAST = 0x10000,
+    /// `LOD__OFFSCREEN`: what a character behind the camera leaves out.
+    OFFSCREEN = 0xA106,
+}
+
+/// What a character is part of, as far as its level of detail goes (`CCharacter::ELODHint`).
+#[copyable]
+pub enum CharacterLodHint: i32 {
+    LOD_HINT_VEHICLE_INVISIBLE = 0x0,
+    LOD_HINT_VEHICLE_SEMI_VISIBLE = 0x1,
+    LOD_HINT_VEHICLE_FULLY_VISIBLE = 0x2,
+    LOD_HINT_CONTEXT_ACTION_FORCE_ANIM_UPDATE = 0x3,
+    LOD_HINT_CONTEXT_ACTION = 0x4,
+    LOD_HINT_NOTHING = 0x5,
 }
 
 /// A byte of `CCharacter` bitfields that enable traversal abilities, each written by its own
@@ -392,9 +424,14 @@ pub type Character {
     #[address(0x2_788)]
     pub m_PauseFlags: CharacterPauseFlags,
 
-    /// Per-character LOD/update-gating flags; see [`CharacterLodFlags`].
+    /// What the character's updates leave out; see [`CharacterLodFlags`].
     #[address(0x2_78C)]
     pub m_LodFlags: CharacterLodFlags,
+    /// What they left out before the last [`UpdateLOD`](Self::UpdateLOD).
+    pub m_PreviousLodFlags: CharacterLodFlags,
+    /// What the character is part of. [`UpdateLOD`](Self::UpdateLOD) takes it and leaves
+    /// [`LOD_HINT_NOTHING`](CharacterLodHint::LOD_HINT_NOTHING).
+    pub m_LodHint: CharacterLodHint,
 
     /// The inventory slot of the weapon the character has selected. Its one writer is
     /// [`SetSelectedWeaponSlot`](Self::SetSelectedWeaponSlot); the animation graph's weapon
@@ -533,6 +570,13 @@ impl Character {
     /// [`m_FOVFactor`](camera::camera::Camera::m_FOVFactor) and the model instance's own scale.
     #[address(0x140_75E_1F0)]
     pub fn CalculateModelLod(&self, position: *const Vector3) -> f32;
+
+    /// `CCharacter::UpdateLOD`: chooses [`m_LodFlags`](Self::m_LodFlags) from the character's distance to
+    /// the active camera, what it is doing, and [`m_LodHint`](Self::m_LodHint). A character behind the
+    /// plane through the camera, unless a vehicle carries it, gets
+    /// [`OFFSCREEN`](CharacterLodFlags::OFFSCREEN); no other test of the camera's field is made.
+    #[address(0x140_7F9_1B0)]
+    pub fn UpdateLOD(&mut self);
 
     /// `CCharacter::TYPE_ID`: the run-time type id of `CCharacter`, for
     /// [`GameObject::IsType`](game::GameObject::IsType). Registers it on first use.
