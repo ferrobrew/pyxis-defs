@@ -45,10 +45,37 @@ pub type PostEffectContext {
     #[address(0x54)]
     pub m_ToneMappingTechnique: ToneMappingTechnique,
 
+    /// The highest scene brightness the exposure's histogram covers.
+    #[address(0x98)]
+    pub m_MaxRawHdrRange: f32,
+
     /// The auto-exposure target numerator. [`ToneMappingEffect::Update`] sets the exposure target to
     /// this divided by the raw-brightness histogram mid-point.
     #[address(0x9C)]
     pub m_AutoExposureKey: f32,
+
+    /// The weight the composite adds the bloom with.
+    #[address(0xC4)]
+    pub m_BloomLighten: f32,
+
+    /// The weight the composite adds the secondary bloom with everywhere, beside what
+    /// [`m_BloomLensDirtAmount`](Self::m_BloomLensDirtAmount) adds.
+    #[address(0xC8)]
+    pub m_BloomSecondaryLighten: f32,
+
+    /// The share of the brightest exposed scene above which it blooms. [`GlareEffect::Apply`]
+    /// multiplies it by [`m_MaxRawHdrRange`](Self::m_MaxRawHdrRange) and
+    /// [`m_HistogramBrightPointAfterExposure`](Self::m_HistogramBrightPointAfterExposure).
+    #[address(0xCC)]
+    pub m_BloomThreshold: f32,
+
+    /// The power the bright pass raises what is above the threshold to.
+    #[address(0xD0)]
+    pub m_BloomContrast: f32,
+
+    /// The weight the composite adds the secondary bloom with where the lens is dirty.
+    #[address(0xD4)]
+    pub m_BloomLensDirtAmount: f32,
 
     /// The player's damage amount, which [`PlayerDamageEffect::Apply`] clamps to the unit range and
     /// uses as the blend from the scene towards its greyscale form.
@@ -320,11 +347,55 @@ impl FadeEffect {
     pub fn Apply(&mut self, ctx: *mut HContext_t, a3: *mut void) -> u64;
 }
 
+/// How [`GlareEffect::Apply`] turns its levels into the bloom.
+#[copyable]
+pub enum BloomTechnique: i32 {
+    /// Every level is blurred on its own, and one draw sums them.
+    Separate = 0x1,
+    /// Each level is blurred and added into the next larger one, from the smallest up.
+    Accumulated = 0x2,
+}
+
 /// The bloom / glare generator. Writes its own scratch targets, composited later.
-pub type GlareEffect;
+#[min_size(0x2D8)]
+pub type GlareEffect {
+    /// How the levels become the bloom, [`BloomTechnique::Accumulated`] from construction.
+    #[address(0x2C0)]
+    pub m_Technique: BloomTechnique,
+
+    /// How many times the accumulated technique's smallest level is halved from the screen's size, one
+    /// to four. Four from construction.
+    #[address(0x2C4)]
+    pub m_MaxDownSamplePower: i32,
+
+    /// Which of the two temporal targets holds the latest result.
+    #[address(0x2C8)]
+    pub m_FinalFrameIndex: u32,
+
+    /// The share of the new result the temporal blend takes, from zero to one.
+    #[address(0x2CC)]
+    pub m_BloomAdaptationSpeed: f32,
+
+    /// Whether the bright pass is eroded and dilated, which drops lone bright pixels. Clear from
+    /// construction.
+    #[address(0x2D0)]
+    pub m_UseMorphologicalOpening: bool,
+
+    /// Whether the result is blended with the last frame's. Clear from construction.
+    #[address(0x2D1)]
+    pub m_UseTemporalSmoothing: bool,
+
+    /// Whether anything blooms: clear, the threshold is out of reach. Set from construction.
+    #[address(0x2D4)]
+    pub m_Enabled: bool,
+}
 impl GlareEffect {
+    /// Draws the bloom and the secondary bloom of `source`, the scene at half its size. The bright pass
+    /// takes [`PostEffectContext::m_Exposure`] and the threshold's scale from `pec`, and the
+    /// threshold and contrast from the manager's
+    /// [`m_WorldContext`](PostEffectsManager::m_WorldContext).
     #[address(0x140_0AA_510)]
-    pub fn Apply(&mut self, ctx: *mut HContext_t, pec: *mut PostEffectContext, a4: *mut void, a5: *mut void) -> u64;
+    pub fn Apply(&mut self, ctx: *mut HContext_t, pec: *mut PostEffectContext, mgr: *mut PostEffectsManager, source: *mut HTexture_t) -> u64;
 }
 
 /// The red damage vignette.
