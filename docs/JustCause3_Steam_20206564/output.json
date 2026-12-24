@@ -13340,7 +13340,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 12,
-              "line": 265
+              "line": 270
             }
           }
         ],
@@ -13370,6 +13370,7 @@
           "animation::symbol_table::EventIdSymbolTable::ACT_HITREACT_FLY",
           "animation::symbol_table::EventIdSymbolTable::ACT_FULL_RAGDOLL",
           "animation::symbol_table::EventIdSymbolTable::ACT_HITREACT_RAGDOLL",
+          "animation::symbol_table::EventIdSymbolTable::ACT_GRPL_RELEASE",
           "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_0",
           "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_90R",
           "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_90L",
@@ -13485,7 +13486,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 231
+        "line": 236
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_AIM_FOCUS_ROTATE_90R": {
@@ -13515,7 +13516,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 234
+        "line": 239
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_BOOST_WINGSUIT_BARREL_ROLL": {
@@ -13557,7 +13558,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 258
+        "line": 263
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FLICK_0": {
@@ -13588,7 +13589,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 208
+        "line": 213
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FLICK_0_AIM": {
@@ -13619,7 +13620,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 218
+        "line": 223
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FLICK_120L": {
@@ -13649,7 +13650,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 212
+        "line": 217
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FLICK_120R": {
@@ -13679,7 +13680,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 210
+        "line": 215
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FLICK_180_AIM": {
@@ -13709,7 +13710,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 226
+        "line": 231
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FLICK_90L_AIM": {
@@ -13739,7 +13740,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 224
+        "line": 229
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FLICK_90R_AIM": {
@@ -13769,7 +13770,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 221
+        "line": 226
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_FULL_RAGDOLL": {
@@ -13793,6 +13794,29 @@
       "source": {
         "file_index": 12,
         "line": 86
+      }
+    },
+    "animation::symbol_table::EventIdSymbolTable::ACT_GRPL_RELEASE": {
+      "path": "animation::symbol_table::EventIdSymbolTable::ACT_GRPL_RELEASE",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 1,
+      "category": "defined",
+      "kind": {
+        "type": "constant",
+        "doc": " The release of a reeled grapple: in `rico_base.afsmb` the wall attach (`S_GRAPPLE_ATTACH_0`,\n where a reel onto a wall ends, and its turned variants) takes it to `S_GRAPPLE_RELEASE`, whose\n tasks detach the wire, right the character, and let him fall, and the upside-down hangs take it\n to their own release into a fall.",
+        "value_type": {
+          "type": "raw",
+          "path": "cstr"
+        },
+        "value": {
+          "kind": "c_string",
+          "value": "ACT_GRPL_RELEASE"
+        }
+      },
+      "source": {
+        "file_index": 12,
+        "line": 94
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_HITREACT_FLY": {
@@ -14110,7 +14134,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 93
+        "line": 98
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_120L": {
@@ -14140,7 +14164,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 105
+        "line": 110
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_120R": {
@@ -14170,7 +14194,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 102
+        "line": 107
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_180L": {
@@ -14200,7 +14224,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 111
+        "line": 116
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_180R": {
@@ -14230,7 +14254,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 108
+        "line": 113
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_90L": {
@@ -14260,7 +14284,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 99
+        "line": 104
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_START_90R": {
@@ -14290,7 +14314,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 96
+        "line": 101
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_WALK_START_0": {
@@ -14326,7 +14350,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 116
+        "line": 121
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_WALK_START_120L": {
@@ -14356,7 +14380,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 128
+        "line": 133
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_WALK_START_120R": {
@@ -14386,7 +14410,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 125
+        "line": 130
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_WALK_START_180L": {
@@ -14416,7 +14440,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 134
+        "line": 139
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_WALK_START_180R": {
@@ -14446,7 +14470,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 131
+        "line": 136
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_WALK_START_90L": {
@@ -14476,7 +14500,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 122
+        "line": 127
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_IDLE_TO_WALK_START_90R": {
@@ -14506,7 +14530,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 119
+        "line": 124
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ON_UNEQUIP_WEAPON_SLOW": {
@@ -14625,7 +14649,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 174
+        "line": 179
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_180L_WARP": {
@@ -14655,7 +14679,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 182
+        "line": 187
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_180R": {
@@ -14685,7 +14709,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 176
+        "line": 181
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_180R_WARP": {
@@ -14715,7 +14739,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 184
+        "line": 189
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_45L": {
@@ -14738,7 +14762,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 166
+        "line": 171
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_45R": {
@@ -14768,7 +14792,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 168
+        "line": 173
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_90L": {
@@ -14798,7 +14822,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 170
+        "line": 175
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_90L_WARP": {
@@ -14828,7 +14852,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 178
+        "line": 183
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_90R": {
@@ -14858,7 +14882,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 172
+        "line": 177
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_90R_WARP": {
@@ -14888,7 +14912,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 180
+        "line": 185
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_END": {
@@ -14923,7 +14947,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 191
+        "line": 196
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_LEFT_START": {
@@ -14953,7 +14977,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 186
+        "line": 191
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_ROTATE_RIGHT_START": {
@@ -14983,7 +15007,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 188
+        "line": 193
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_SHOTGUN_PUMP": {
@@ -15081,7 +15105,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 138
+        "line": 143
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_0_WARP": {
@@ -15104,7 +15128,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 154
+        "line": 159
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_120L": {
@@ -15134,7 +15158,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 147
+        "line": 152
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_120R": {
@@ -15164,7 +15188,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 145
+        "line": 150
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_180L": {
@@ -15194,7 +15218,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 151
+        "line": 156
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_180L_WARP": {
@@ -15224,7 +15248,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 162
+        "line": 167
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_180R": {
@@ -15254,7 +15278,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 149
+        "line": 154
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_180R_WARP": {
@@ -15284,7 +15308,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 160
+        "line": 165
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_90L": {
@@ -15314,7 +15338,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 143
+        "line": 148
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_90L_WARP": {
@@ -15344,7 +15368,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 158
+        "line": 163
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_90R": {
@@ -15374,7 +15398,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 141
+        "line": 146
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STOP_TURN_90R_WARP": {
@@ -15404,7 +15428,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 156
+        "line": 161
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STUNT_TURN_0": {
@@ -15435,7 +15459,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 239
+        "line": 244
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STUNT_TURN_120L": {
@@ -15465,7 +15489,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 243
+        "line": 248
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_STUNT_TURN_120R": {
@@ -15495,7 +15519,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 241
+        "line": 246
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_TO_IDLE": {
@@ -15532,7 +15556,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 249
+        "line": 254
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_TO_IDLE_ONE_OFF": {
@@ -15593,7 +15617,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 198
+        "line": 203
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_TURN_180R": {
@@ -15623,7 +15647,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 200
+        "line": 205
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_TURN_90L": {
@@ -15646,7 +15670,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 194
+        "line": 199
       }
     },
     "animation::symbol_table::EventIdSymbolTable::ACT_TURN_90R": {
@@ -15676,7 +15700,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 196
+        "line": 201
       }
     },
     "animation::symbol_table::EventIdSymbolTable::UB_ACT_HOLSTER": {
@@ -15766,7 +15790,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 12,
-              "line": 305
+              "line": 310
             }
           }
         ],
@@ -15784,7 +15808,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 294
+        "line": 299
       }
     },
     "animation::symbol_table::RagdollParamIdSymbolTable::GRAPPLE_HANG": {
@@ -15807,7 +15831,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 297
+        "line": 302
       }
     },
     "animation::symbol_table::RagdollParamIdSymbolTable::PARACHUTING": {
@@ -15837,7 +15861,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 300
+        "line": 305
       }
     },
     "animation::symbol_table::RagdollRBGroupId": {
@@ -15872,7 +15896,7 @@
             "is_base": false,
             "source": {
               "file_index": 12,
-              "line": 281
+              "line": 286
             }
           }
         ],
@@ -15894,7 +15918,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 12,
-              "line": 286
+              "line": 291
             }
           }
         ],
@@ -15911,7 +15935,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 275
+        "line": 280
       }
     },
     "animation::symbol_table::RagdollRBGroupId::NONE": {
@@ -15934,7 +15958,7 @@
       },
       "source": {
         "file_index": 12,
-        "line": 278
+        "line": 283
       }
     },
     "audio::sound_library::WindowFocused": {
