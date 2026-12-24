@@ -1,4 +1,33 @@
 use graphics_engine::device::Device;
+use graphics_engine::texture::Texture;
+
+/// The settings of the ambient occlusion (`SSAOParams`). The occlusion is gathered from a disc about
+/// each point; the disc's radius, the bias, and the strength each go from a near to a far value over
+/// [`m_Range`](Self::m_Range).
+#[size(0x3C), align(4), copyable]
+pub type SSAOParams {
+    pub m_Radius: f32,
+    pub m_BiasFactor: f32,
+    pub m_DepthFade: f32,
+    pub m_Power: f32,
+    /// The view depth at which the far values are reached and the occlusion has faded out, metres.
+    pub m_Range: f32,
+    pub m_RejectDiff: f32,
+    /// How far apart the blur's taps are, in texels.
+    pub m_BlurAmount: f32,
+    /// The disc's radius at the camera, metres.
+    pub m_RadiusNear: f32,
+    /// The disc's radius at the far end of the range, metres.
+    pub m_RadiusFar: f32,
+    pub m_BiasFactorNear: f32,
+    pub m_BiasFactorFar: f32,
+    pub m_PowerNear: f32,
+    pub m_PowerFar: f32,
+    /// How sharply the blur stops at a step in the depth.
+    pub m_EdgeSharpness: f32,
+    /// The exponent the gathered occlusion is raised to.
+    pub m_OcclusionFalloff: f32,
+}
 
 /// The screen-space ambient-occlusion render pass.
 ///
@@ -35,6 +64,19 @@ pub type SSAOPass {
     /// The "no valid history" lever. When set, it skips the history resolve and weights the temporal
     /// shader fully toward the current AO; the render block clears it after the first apply.
     pub m_FirstPass: bool,
+
+    /// The scene depth the pass reads.
+    #[address(0xA18)]
+    pub m_DepthBufferCopy: *mut Texture,
+    /// The scene's normals the pass reads, in world space.
+    pub m_NormalBuffer: *mut Texture,
+
+    #[address(0xA48)]
+    pub m_SSAOParams: SSAOParams,
+
+    /// Whether the pass draws at all.
+    #[address(0xA90)]
+    pub m_EnableSSAO: bool,
 
     /// The scale of the pass's working size against the display size, 1 by default.
     /// [`ResizeTextures`](Self::ResizeTextures) reads it, and nothing else does, so a change takes

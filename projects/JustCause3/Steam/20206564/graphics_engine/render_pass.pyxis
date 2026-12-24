@@ -1,4 +1,4 @@
-use graphics_engine::graphics_engine::{HContext_t, RenderContext};
+use graphics_engine::graphics_engine::{HContext_t, HRenderSetup_t, HTexture_t, RenderContext};
 use graphics_engine::render_block::RBIInfo;
 use graphics_engine::render_engine::{RenderBlockTypeBase, RenderPassId};
 use camera::camera::Camera;
@@ -438,4 +438,31 @@ impl ConstantBufferPool {
     /// Recycles last frame's constant buffers from the in-use stack back to the free pool.
     #[address(0x140_0E0_4F0)]
     pub fn HandBackBuffers(&mut self);
+}
+
+/// The render pass of the blended foliage (`CVegetationTransparentPass`,
+/// [`RP_VEGETATION_TRANSPARENT_AOIT`](graphics_engine::render_engine::RenderPassId::RP_VEGETATION_TRANSPARENT_AOIT)),
+/// which blends its layers in any order (adaptive order-independent transparency).
+///
+/// Its draw sends the list's blocks to a depth and a colour volume of the display's size, two layers
+/// deep, each fragment at its own pixel, and then blends the volumes over the scene with one draw that
+/// reads them at the pixel and empties them again.
+#[min_size(0x920)]
+pub type VegetationTransparentPass {
+    /// The depth and the coverage of the two layers.
+    #[address(0x8C0)]
+    pub m_AOITDepthBuffer: *mut HTexture_t,
+    /// The colours of the two layers.
+    pub m_AOITColorBuffer: *mut HTexture_t,
+
+    /// The setup the foliage is drawn with: no colour target, the scene's depth, and the volumes for
+    /// writing.
+    #[address(0x8D8)]
+    pub m_AOITRenderSetup: *mut HRenderSetup_t,
+    /// The setup the volumes are blended over the scene with.
+    pub m_AOITResolveRenderSetup: *mut HRenderSetup_t,
+
+    /// Whether the volumes and the setups exist.
+    #[address(0x918)]
+    pub m_Initialized: bool,
 }

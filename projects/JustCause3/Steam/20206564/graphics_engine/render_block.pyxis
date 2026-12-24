@@ -1224,6 +1224,17 @@ impl RenderBlockSSAO {
     pub fn Draw(&self, rc: *mut RenderContext, info: *const RBIInfo);
 }
 
+/// The ambient-occlusion render block *type*, with what its blocks share.
+#[singleton(0x142_ED7_5E8), min_size(0x40)]
+pub type RenderBlockTypeSSAO {
+    #[base]
+    pub base: RenderBlockTypeBase,
+
+    /// The setup the composite draws with. The occlusion is the alpha of its colour target.
+    #[address(0x38)]
+    pub m_FinalRenderSetup: *mut HRenderSetup_t,
+}
+
 /// The screen-space reflection render block. Its `Draw` reconstructs world position from depth via
 /// [`Matrix4::PerspectiveFovInverse`](types::math::Matrix4) and ray-marches a scene colour capture
 /// taken earlier in the frame.

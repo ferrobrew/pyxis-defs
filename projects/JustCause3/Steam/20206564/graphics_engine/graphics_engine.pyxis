@@ -188,6 +188,12 @@ pub type GraphicsEngine {
     #[address(0xFA0)]
     pub m_VelocityBufferTexture: *mut Texture,
 
+    /// The occlusion of the volumes placed under and around models, drawn by
+    /// [`RP_AO_VOLUMES`](graphics_engine::render_engine::RenderPassId::RP_AO_VOLUMES). The ambient occlusion's
+    /// composite multiplies it in.
+    #[address(0xFC0)]
+    pub m_AOVolumeTexture: *mut Texture,
+
     /// The final composite render setup: colour → [`m_BackBufferLinear`](Self::m_BackBufferLinear),
     /// depth → the main depth surface. Built by
     /// [`CreateRenderSetups`](Self::CreateRenderSetups) against the live swapchain back
