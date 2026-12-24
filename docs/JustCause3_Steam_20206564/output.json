@@ -112472,7 +112472,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 353
+              "line": 377
             }
           },
           {
@@ -112489,7 +112489,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 354
+              "line": 378
             }
           }
         ],
@@ -112504,7 +112504,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 352
+        "line": 376
       }
     },
     "graphics_engine::model_instance::AddToRenderContext": {
@@ -112554,7 +112554,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 57
+              "line": 81
             }
           },
           {
@@ -112574,7 +112574,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 59
+              "line": 83
             }
           },
           {
@@ -112594,7 +112594,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 61
+              "line": 85
             }
           },
           {
@@ -112614,7 +112614,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 63
+              "line": 87
             }
           },
           {
@@ -112634,7 +112634,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 65
+              "line": 89
             }
           },
           {
@@ -112654,7 +112654,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 67
+              "line": 91
             }
           },
           {
@@ -112674,7 +112674,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 69
+              "line": 93
             }
           },
           {
@@ -112694,7 +112694,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 71
+              "line": 95
             }
           },
           {
@@ -112714,7 +112714,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 73
+              "line": 97
             }
           }
         ],
@@ -112729,7 +112729,151 @@
       },
       "source": {
         "file_index": 58,
-        "line": 55
+        "line": 79
+      }
+    },
+    "graphics_engine::model_instance::InstanceBlockMI": {
+      "path": "graphics_engine::model_instance::InstanceBlockMI",
+      "visibility": "public",
+      "size": 248,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The render info of one batch of hardware instances (`SInstanceBlockMI`): the info the engine's own\n batching draws many model instances' copies of one block with. Its transforms are unset; each copy's\n comes from the instance stream.",
+        "fields": [
+          {
+            "visibility": "public",
+            "name": "m_RBIInfo",
+            "doc": " The info the batch's block is drawn with.",
+            "type_ref": {
+              "type": "raw",
+              "path": "graphics_engine::render_block::RBIInfo"
+            },
+            "offset": 0,
+            "size": 208,
+            "alignment": 8,
+            "is_base": false,
+            "source": {
+              "file_index": 58,
+              "line": 55
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_d0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 4
+            },
+            "offset": 208,
+            "size": 4,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 58,
+              "line": 59
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_InstanceCount",
+            "doc": " How many instances the batch draws.",
+            "type_ref": {
+              "type": "raw",
+              "path": "u16"
+            },
+            "offset": 212,
+            "size": 2,
+            "alignment": 2,
+            "is_base": false,
+            "source": {
+              "file_index": 58,
+              "line": 59
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_PreZInstanceCount",
+            "doc": " How many of them also write the depth and velocity pre-pass.",
+            "type_ref": {
+              "type": "raw",
+              "path": "u16"
+            },
+            "offset": 214,
+            "size": 2,
+            "alignment": 2,
+            "is_base": false,
+            "source": {
+              "file_index": 58,
+              "line": 61
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_d8",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 32
+            },
+            "offset": 216,
+            "size": 32,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 58,
+              "line": 46
+            }
+          }
+        ],
+        "associated_functions": [],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false,
+        "nested_items": [
+          "graphics_engine::model_instance::InstanceBlockMI::MAX_BATCHES"
+        ]
+      },
+      "source": {
+        "file_index": 58,
+        "line": 50
+      }
+    },
+    "graphics_engine::model_instance::InstanceBlockMI::MAX_BATCHES": {
+      "path": "graphics_engine::model_instance::InstanceBlockMI::MAX_BATCHES",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 1,
+      "category": "defined",
+      "kind": {
+        "type": "constant",
+        "doc": " How many batches one frame can hold.",
+        "value_type": {
+          "type": "raw",
+          "path": "u32"
+        },
+        "value": {
+          "kind": "int",
+          "value": 2048
+        }
+      },
+      "source": {
+        "file_index": 58,
+        "line": 52
       }
     },
     "graphics_engine::model_instance::Model": {
@@ -112771,7 +112915,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -112792,7 +112936,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 169
+              "line": 193
             }
           },
           {
@@ -112809,7 +112953,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 169
+              "line": 193
             }
           }
         ],
@@ -112833,7 +112977,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -112853,7 +112997,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -112873,7 +113017,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -112896,7 +113040,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 151
+                "line": 175
               }
             },
             {
@@ -112916,7 +113060,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -112936,7 +113080,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -112984,7 +113128,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 157
+                "line": 181
               }
             },
             {
@@ -113004,7 +113148,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113024,7 +113168,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113044,7 +113188,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113064,7 +113208,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113084,7 +113228,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113104,7 +113248,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113124,7 +113268,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113144,7 +113288,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 147
+                "line": 171
               }
             },
             {
@@ -113183,7 +113327,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 58,
-                "line": 164
+                "line": 188
               }
             }
           ]
@@ -113197,7 +113341,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 146
+        "line": 170
       }
     },
     "graphics_engine::model_instance::ModelCollection": {
@@ -113238,7 +113382,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 369
+              "line": 393
             }
           },
           {
@@ -113263,7 +113407,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 373
+              "line": 397
             }
           },
           {
@@ -113284,7 +113428,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 377
+              "line": 401
             }
           },
           {
@@ -113307,7 +113451,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 377
+              "line": 401
             }
           },
           {
@@ -113328,7 +113472,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 381
+              "line": 405
             }
           },
           {
@@ -113348,7 +113492,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 381
+              "line": 405
             }
           },
           {
@@ -113365,7 +113509,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 385
+              "line": 409
             }
           },
           {
@@ -113394,7 +113538,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 357
+              "line": 381
             }
           }
         ],
@@ -113476,7 +113620,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 395
+              "line": 419
             }
           },
           {
@@ -113496,7 +113640,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 399
+              "line": 423
             }
           },
           {
@@ -113535,7 +113679,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 408
+              "line": 432
             }
           }
         ],
@@ -113554,7 +113698,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 361
+        "line": 385
       }
     },
     "graphics_engine::model_instance::ModelCollection::FILE_ALIGNMENT": {
@@ -113577,7 +113721,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 367
+        "line": 391
       }
     },
     "graphics_engine::model_instance::ModelCollection::FILE_MAGIC": {
@@ -113600,7 +113744,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 363
+        "line": 387
       }
     },
     "graphics_engine::model_instance::ModelCollection::FILE_VERSION": {
@@ -113623,7 +113767,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 365
+        "line": 389
       }
     },
     "graphics_engine::model_instance::ModelInstance": {
@@ -113686,7 +113830,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 197
+              "line": 221
             }
           },
           {
@@ -113711,7 +113855,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 202
+              "line": 226
             }
           },
           {
@@ -113758,7 +113902,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 212
+              "line": 236
             }
           },
           {
@@ -113801,7 +113945,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 212
+              "line": 236
             }
           },
           {
@@ -113830,7 +113974,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 218
+              "line": 242
             }
           },
           {
@@ -113867,7 +114011,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 224
+              "line": 248
             }
           },
           {
@@ -113902,7 +114046,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 230
+              "line": 254
             }
           },
           {
@@ -113936,7 +114080,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 230
+              "line": 254
             }
           },
           {
@@ -113959,7 +114103,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 235
+              "line": 259
             }
           },
           {
@@ -113976,7 +114120,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 241
+              "line": 265
             }
           },
           {
@@ -113997,7 +114141,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 247
+              "line": 271
             }
           },
           {
@@ -114014,7 +114158,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 247
+              "line": 271
             }
           }
         ],
@@ -114118,7 +114262,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 256
+              "line": 280
             }
           },
           {
@@ -114149,7 +114293,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 265
+              "line": 289
             }
           },
           {
@@ -114186,7 +114330,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 270
+              "line": 294
             }
           },
           {
@@ -114202,7 +114346,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 278
+              "line": 302
             }
           },
           {
@@ -114260,7 +114404,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 289
+              "line": 313
             }
           },
           {
@@ -114306,7 +114450,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 296
+              "line": 320
             }
           },
           {
@@ -114345,7 +114489,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 301
+              "line": 325
             }
           },
           {
@@ -114395,7 +114539,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 307
+              "line": 331
             }
           },
           {
@@ -114484,7 +114628,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 316
+              "line": 340
             }
           },
           {
@@ -114579,7 +114723,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 322
+              "line": 346
             }
           },
           {
@@ -114663,7 +114807,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 327
+              "line": 351
             }
           },
           {
@@ -114740,7 +114884,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 332
+              "line": 356
             }
           }
         ],
@@ -114762,7 +114906,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 181
+        "line": 205
       }
     },
     "graphics_engine::model_instance::ModelInstance::LOD_COUNT_SHIFT": {
@@ -114793,7 +114937,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 189
+        "line": 213
       }
     },
     "graphics_engine::model_instance::ModelInstance::LOD_MASK": {
@@ -114816,7 +114960,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 193
+        "line": 217
       }
     },
     "graphics_engine::model_instance::ModelInstance::LOD_SHIFT": {
@@ -114847,7 +114991,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 191
+        "line": 215
       }
     },
     "graphics_engine::model_instance::ModelInstance::META_INDIRECT": {
@@ -114878,7 +115022,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 185
+        "line": 209
       }
     },
     "graphics_engine::model_instance::ModelInstance::META_INDIRECT_OFFSET": {
@@ -114901,7 +115045,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 187
+        "line": 211
       }
     },
     "graphics_engine::model_instance::ModelInstance::META_TAG_MASK": {
@@ -114932,7 +115076,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 183
+        "line": 207
       }
     },
     "graphics_engine::model_instance::ModelInstanceArray": {
@@ -114972,7 +115116,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 344
+              "line": 368
             }
           },
           {
@@ -114995,7 +115139,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 345
+              "line": 369
             }
           },
           {
@@ -115018,7 +115162,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 346
+              "line": 370
             }
           },
           {
@@ -115035,7 +115179,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 347
+              "line": 371
             }
           },
           {
@@ -115063,7 +115207,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 335
+              "line": 359
             }
           }
         ],
@@ -115081,7 +115225,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 340
+        "line": 364
       }
     },
     "graphics_engine::model_instance::ModelInstanceArray::USER_ALLOCATED": {
@@ -115112,7 +115256,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 342
+        "line": 366
       }
     },
     "graphics_engine::model_instance::ModelInstanceFlags": {
@@ -115187,7 +115331,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 85
+              "line": 109
             }
           },
           {
@@ -115204,7 +115348,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 89
+              "line": 113
             }
           },
           {
@@ -115213,7 +115357,7 @@
             "doc": " `FLAG_UPDATELOD`: the dynamic draw-list build picks the instance's LOD from its distance\n each frame.",
             "source": {
               "file_index": 58,
-              "line": 92
+              "line": 116
             }
           },
           {
@@ -115230,7 +115374,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 95
+              "line": 119
             }
           },
           {
@@ -115247,7 +115391,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 99
+              "line": 123
             }
           },
           {
@@ -115264,7 +115408,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 103
+              "line": 127
             }
           },
           {
@@ -115273,7 +115417,7 @@
             "doc": " `GLINT`: the instance is also drawn into the glint pass.",
             "source": {
               "file_index": 58,
-              "line": 105
+              "line": 129
             }
           },
           {
@@ -115290,7 +115434,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 108
+              "line": 132
             }
           },
           {
@@ -115307,7 +115451,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 111
+              "line": 135
             }
           },
           {
@@ -115316,7 +115460,7 @@
             "doc": " `FINAL_TRANSPARENT`: while the instance is part faded, it is drawn into the two final transparent\n passes instead of the opaque one.",
             "source": {
               "file_index": 58,
-              "line": 114
+              "line": 138
             }
           },
           {
@@ -115339,7 +115483,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 118
+              "line": 142
             }
           },
           {
@@ -115348,7 +115492,7 @@
             "doc": " `CLIP_OUT_LOD`: the instance is not faded by distance.",
             "source": {
               "file_index": 58,
-              "line": 120
+              "line": 144
             }
           },
           {
@@ -115357,7 +115501,7 @@
             "doc": " `PREZ_HIGHLOD`: the instance's most detailed level is drawn into the depth pre-pass.",
             "source": {
               "file_index": 58,
-              "line": 122
+              "line": 146
             }
           },
           {
@@ -115374,7 +115518,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 125
+              "line": 149
             }
           },
           {
@@ -115383,7 +115527,7 @@
             "doc": " `CURRENTLY_FADING`: the manager's fade queue is fading the instance.",
             "source": {
               "file_index": 58,
-              "line": 127
+              "line": 151
             }
           },
           {
@@ -115392,7 +115536,7 @@
             "doc": " `CURRENTLY_LODFADING`: the dynamic draw-list build has the instance part faded for its distance.",
             "source": {
               "file_index": 58,
-              "line": 129
+              "line": 153
             }
           },
           {
@@ -115409,7 +115553,7 @@
             ],
             "source": {
               "file_index": 58,
-              "line": 132
+              "line": 156
             }
           },
           {
@@ -115418,7 +115562,7 @@
             "doc": " `VISIBLE_FOR_DECAL`: set by the draw-list build for every instance it draws.",
             "source": {
               "file_index": 58,
-              "line": 134
+              "line": 158
             }
           },
           {
@@ -115427,7 +115571,7 @@
             "doc": " `GHOST_EFFECT`: the instance is drawn into the ghost effect's passes only.",
             "source": {
               "file_index": 58,
-              "line": 136
+              "line": 160
             }
           }
         ],
@@ -115439,7 +115583,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 82
+        "line": 106
       }
     },
     "graphics_engine::model_instance::ModelInstanceManager": {
@@ -115504,7 +115648,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 424
+              "line": 448
             }
           },
           {
@@ -115532,7 +115676,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 424
+              "line": 448
             }
           },
           {
@@ -115560,7 +115704,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 426
+              "line": 450
             }
           },
           {
@@ -115588,7 +115732,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 430
+              "line": 454
             }
           },
           {
@@ -115616,7 +115760,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 432
+              "line": 456
             }
           },
           {
@@ -115645,7 +115789,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 436
+              "line": 460
             }
           },
           {
@@ -115673,7 +115817,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 436
+              "line": 460
             }
           },
           {
@@ -115714,7 +115858,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 442
+              "line": 466
             }
           },
           {
@@ -115754,7 +115898,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 442
+              "line": 466
             }
           },
           {
@@ -115771,7 +115915,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 446
+              "line": 470
             }
           },
           {
@@ -115818,7 +115962,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 411
+              "line": 435
             }
           }
         ],
@@ -115926,7 +116070,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 457
+              "line": 481
             }
           },
           {
@@ -116009,7 +116153,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 464
+              "line": 488
             }
           },
           {
@@ -116095,7 +116239,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 471
+              "line": 495
             }
           },
           {
@@ -116164,7 +116308,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 478
+              "line": 502
             }
           },
           {
@@ -116245,7 +116389,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 484
+              "line": 508
             }
           },
           {
@@ -116302,7 +116446,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 491
+              "line": 515
             }
           },
           {
@@ -116359,7 +116503,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 498
+              "line": 522
             }
           },
           {
@@ -116427,7 +116571,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 509
+              "line": 533
             }
           },
           {
@@ -116472,7 +116616,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 515
+              "line": 539
             }
           },
           {
@@ -116606,7 +116750,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 532
+              "line": 556
             }
           },
           {
@@ -116637,7 +116781,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 540
+              "line": 564
             }
           }
         ],
@@ -116651,7 +116795,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 421
+        "line": 445
       }
     },
     "graphics_engine::model_instance::ModelLoadFlags": {
@@ -116682,7 +116826,7 @@
             "doc": " `FLAG_LOAD`: for a `.lod` model that is not cached and has no in-memory data, read the LOD\n list from the file system and load each LOD mesh. Without it such a request returns null,\n and a LOD model built from an in-memory list takes only meshes already cached. A `.rbm` is\n read from the file system when not cached either way.",
             "source": {
               "file_index": 58,
-              "line": 550
+              "line": 574
             }
           },
           {
@@ -116691,7 +116835,7 @@
             "doc": " `FLAG_HOLD`: build the LOD model with the policy that holds its meshes by strong\n reference, so they stay loaded while the model lives. The manager forces it on while its\n hold mode is set.",
             "source": {
               "file_index": 58,
-              "line": 554
+              "line": 578
             }
           }
         ],
@@ -116703,7 +116847,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 545
+        "line": 569
       }
     },
     "graphics_engine::model_instance::ModelManager": {
@@ -116760,7 +116904,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 570
+              "line": 594
             }
           },
           {
@@ -116791,7 +116935,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 570
+              "line": 594
             }
           }
         ],
@@ -116888,7 +117032,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 582
+              "line": 606
             }
           },
           {
@@ -116945,7 +117089,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 588
+              "line": 612
             }
           },
           {
@@ -117004,7 +117148,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 597
+              "line": 621
             }
           },
           {
@@ -117046,7 +117190,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 603
+              "line": 627
             }
           },
           {
@@ -117085,7 +117229,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 611
+              "line": 635
             }
           }
         ],
@@ -117099,7 +117243,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 565
+        "line": 589
       }
     },
     "graphics_engine::model_instance::ModelVftable": {
@@ -117139,7 +117283,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117169,7 +117313,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117199,7 +117343,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117232,7 +117376,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 151
+              "line": 175
             }
           },
           {
@@ -117262,7 +117406,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117292,7 +117436,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117348,7 +117492,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 157
+              "line": 181
             }
           },
           {
@@ -117378,7 +117522,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117408,7 +117552,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117438,7 +117582,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117468,7 +117612,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117498,7 +117642,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117528,7 +117672,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117558,7 +117702,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117588,7 +117732,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 147
+              "line": 171
             }
           },
           {
@@ -117636,7 +117780,7 @@
             "is_base": false,
             "source": {
               "file_index": 58,
-              "line": 164
+              "line": 188
             }
           }
         ],
@@ -117651,7 +117795,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 147
+        "line": 171
       }
     },
     "graphics_engine::model_instance::RoadMeshManager": {
@@ -117690,7 +117834,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 58,
-              "line": 632
+              "line": 656
             }
           }
         ],
@@ -117704,7 +117848,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 625
+        "line": 649
       }
     },
     "graphics_engine::model_instance::SplineRoadShaderType": {
@@ -117727,7 +117871,7 @@
             "doc": null,
             "source": {
               "file_index": 58,
-              "line": 619
+              "line": 643
             }
           },
           {
@@ -117736,7 +117880,7 @@
             "doc": null,
             "source": {
               "file_index": 58,
-              "line": 620
+              "line": 644
             }
           },
           {
@@ -117745,7 +117889,7 @@
             "doc": null,
             "source": {
               "file_index": 58,
-              "line": 621
+              "line": 645
             }
           }
         ],
@@ -117758,7 +117902,7 @@
       },
       "source": {
         "file_index": 58,
-        "line": 618
+        "line": 642
       }
     },
     "graphics_engine::model_instance::coarse_pre_z_models_area_threshold": {
@@ -117853,6 +117997,46 @@
       "source": {
         "file_index": 58,
         "line": 14
+      }
+    },
+    "graphics_engine::model_instance::instance_blocks": {
+      "path": "graphics_engine::model_instance::instance_blocks",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 1,
+      "category": "defined",
+      "kind": {
+        "type": "extern_value",
+        "doc": " The batches of the last few frames (`CModelInstance::s_InstanceBlocks`), each an array of\n [`MAX_BATCHES`](InstanceBlockMI::MAX_BATCHES), which\n [`ModelInstance::ProcessInstancing`] fills in turn.",
+        "doc_links": [
+          {
+            "text": "InstanceBlockMI::MAX_BATCHES",
+            "target_kind": "item",
+            "path": "graphics_engine::model_instance::InstanceBlockMI::MAX_BATCHES"
+          },
+          {
+            "text": "ModelInstance::ProcessInstancing",
+            "target_kind": "item",
+            "path": "graphics_engine::model_instance::ModelInstance",
+            "anchor": "func-ProcessInstancing"
+          }
+        ],
+        "value_type": {
+          "type": "array",
+          "inner": {
+            "type": "mut_pointer",
+            "inner": {
+              "type": "raw",
+              "path": "graphics_engine::model_instance::InstanceBlockMI"
+            }
+          },
+          "size": 5
+        },
+        "address": 5417913760
+      },
+      "source": {
+        "file_index": 58,
+        "line": 68
       }
     },
     "graphics_engine::model_instance::lod_distances_sq": {
@@ -254214,6 +254398,7 @@
           "items": [
             "graphics_engine::model_instance::AABox",
             "graphics_engine::model_instance::AddToRenderContext",
+            "graphics_engine::model_instance::InstanceBlockMI",
             "graphics_engine::model_instance::Model",
             "graphics_engine::model_instance::ModelCollection",
             "graphics_engine::model_instance::ModelInstance",
@@ -254229,6 +254414,7 @@
             "graphics_engine::model_instance::coarse_pre_z_models_distance_threshold",
             "graphics_engine::model_instance::enable_coarse_pre_z_models",
             "graphics_engine::model_instance::global_lod_factor",
+            "graphics_engine::model_instance::instance_blocks",
             "graphics_engine::model_instance::lod_distances_sq",
             "graphics_engine::model_instance::static_bfbc",
             "graphics_engine::model_instance::use_bounding_box_model_rb_view"
