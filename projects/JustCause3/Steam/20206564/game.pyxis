@@ -320,7 +320,7 @@ pub type ResourceCacheCreateParams {
 /// without checking it.
 ///
 /// Loading a distant place holds the old place's handles until the new one's are loaded, so the count
-/// peaks there: most of the handles are textures' and models'.
+/// peaks there. More than half of the handles are textures'.
 #[min_size(0x70)]
 pub type ResourceCache {
     /// The most handles out at once, from
