@@ -96617,7 +96617,7 @@
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " The resource cache shared by resource handles and game-object initialization contexts.\n\n Every reference to a resource is a handle of its own from a table of a fixed size\n ([`m_MaxNumHandles`](Self::m_MaxNumHandles)). With the table full, a request for a resource, or for\n one more reference to a loaded one, fails and leaves the caller's handle null, and the texture\n cache's path for a texture that is not loaded\n ([`TextureCacheGetTexture`](graphics_engine::render_engine::TextureCacheGetTexture)) uses that handle\n without checking it.\n\n Loading a distant place holds the old place's handles until the new one's are loaded, so the count\n peaks there: most of the handles are textures' and models'.",
+        "doc": " The resource cache shared by resource handles and game-object initialization contexts.\n\n Every reference to a resource is a handle of its own from a table of a fixed size\n ([`m_MaxNumHandles`](Self::m_MaxNumHandles)). With the table full, a request for a resource, or for\n one more reference to a loaded one, fails and leaves the caller's handle null, and the texture\n cache's path for a texture that is not loaded\n ([`TextureCacheGetTexture`](graphics_engine::render_engine::TextureCacheGetTexture)) uses that handle\n without checking it.\n\n Loading a distant place holds the old place's handles until the new one's are loaded, so the count\n peaks there. More than half of the handles are textures'.",
         "doc_links": [
           {
             "text": "Self::m_MaxNumHandles",
