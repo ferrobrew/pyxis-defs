@@ -959,7 +959,10 @@ impl RenderBlockOccluder {
 /// light world position and colour/scale from [`CRBIInfo`](RBIInfo), projects it through the render
 /// context's translation-bearing view-projection, converts the result to pixel coordinates, and
 /// uploads the screen-space sprite corners and scale to vertex constant buffer `cb1` registers 0..4
-/// and 5 before issuing a non-instanced [`DrawIndexed`].
+/// and 5 before issuing a non-instanced [`DrawIndexed`]. The sprite's height is a share of the screen's,
+/// and its width follows from the render context's display size. Fragment constant `cb1[1]` holds the
+/// light's texture coordinate over the whole viewport in `xy` and its depth in `z`: the pixel shader
+/// compares the depth buffer about that coordinate with it, and dims the glow by how much is hidden.
 pub type RenderBlockLightGlow;
 impl RenderBlockLightGlow {
     /// Issues the screen-space light-glow sprite. The block's own vertex shader applies the
@@ -1107,6 +1110,65 @@ impl RenderBlockFogVolume {
 pub type RenderBlockTypeAddFogVolume {
     #[base]
     pub base: RenderBlockTypeBase,
+}
+
+/// The blur of the outlines' render block *type* (the
+/// `NGraphicsEngine::CRenderBlockOutlineEffectBlur::CRenderBlockTypeOutlineEffectBlur` singleton, type
+/// name `"OutlineEffectBlur"`).
+///
+/// The outline passes draw the outlined models, grown and in one colour, into a target of half the
+/// display's size. This block then blurs that target down and across, back into itself, and adds it to
+/// the scene wherever the stencil lacks the bit the outline mask set, so that the models themselves
+/// stay uncovered. Every one of its draws looks its source up by the place in the viewport times
+/// [`RenderContext::m_UVScale`](graphics_engine::graphics_engine::RenderContext::m_UVScale). It can also
+/// blur with a compute shader, which nothing turns on.
+#[singleton(0x142_ED7_5B0), min_size(0xB0)]
+pub type RenderBlockTypeOutlineEffectBlur {
+    #[base]
+    pub base: RenderBlockTypeBase,
+
+    /// The render setup of the blur down, over the second of the two half-size targets.
+    #[address(0x90)]
+    pub m_BlurV: *mut HRenderSetup_t,
+    /// The render setup of the blur across, over the half-size target the outlines were drawn into.
+    pub m_BlurH: *mut HRenderSetup_t,
+
+    /// Whether the block draws anything.
+    #[address(0xA8)]
+    pub m_Enabled: bool,
+}
+
+/// What a particle render block draws ([`RenderBlockParticle::m_Flags`]). Only some bits are listed.
+#[copyable]
+pub bitflags ParticleBlockFlags: u32 {
+    /// The particles distort what is behind them, and are drawn in
+    /// [`RP_PARTICLE_DISTORT`](graphics_engine::render_engine::RenderPassId::RP_PARTICLE_DISTORT).
+    DISTORTION = 0x2,
+    /// The particles hang on the camera: they are placed in its space, by the projection alone. Drawn
+    /// in [`RP_PARTICLE_ONSCREEN`](graphics_engine::render_engine::RenderPassId::RP_PARTICLE_ONSCREEN).
+    ON_SCREEN = 0x4,
+    /// The particles are a lens flare, such as a headlight's at night: a string of sprites placed on the
+    /// screen by where their source lies on it. Drawn in
+    /// [`RP_PARTICLE_ONSCREEN`](graphics_engine::render_engine::RenderPassId::RP_PARTICLE_ONSCREEN), and
+    /// marked [`ON_SCREEN`](Self::ON_SCREEN) as well, but placed by this bit alone.
+    FLARE = 0x8,
+}
+
+/// A particle render block (`CRenderBlockParticle`): the billboards of one emitter.
+#[min_size(0x1D0)]
+pub type RenderBlockParticle {
+    /// What the block draws, which also decides its pass.
+    #[address(0x1C8)]
+    pub m_Flags: ParticleBlockFlags,
+}
+impl RenderBlockParticle {
+    /// Draws the billboards. For a [`FLARE`](ParticleBlockFlags::FLARE) it first projects the source
+    /// through the render context's view-projection, draws nothing when that lies behind the camera, and
+    /// uploads the place as fragment constant `cb1[0]`: the texture coordinate over the whole viewport in
+    /// `xy`, and the depth in `z`. The pixel shader compares the depth buffer about that coordinate with
+    /// it, and dims the whole flare by how much of its source is hidden.
+    #[address(0x140_491_720)]
+    pub fn Draw(&self, render_context: *mut RenderContext, info: *const RBIInfo);
 }
 
 /// The particle render block *type* (the `CRenderBlockParticle::CRenderBlockTypeParticle` singleton):

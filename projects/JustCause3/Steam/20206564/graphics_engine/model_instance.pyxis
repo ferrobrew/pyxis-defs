@@ -158,6 +158,14 @@ pub bitflags ModelInstanceFlags: u32 {
     VISIBLE_FOR_DECAL = 0x80000,
     /// `GHOST_EFFECT`: the instance is drawn into the ghost effect's passes only.
     GHOST_EFFECT = 0x200000,
+    /// `OUTLINE_NO_DEPTH`: the instance is outlined through whatever stands before it. The draw-list
+    /// build adds it to the outline mask and to
+    /// [`RP_OUTLINE_EFFECT_NO_DEPTH`](graphics_engine::render_engine::RenderPassId::RP_OUTLINE_EFFECT_NO_DEPTH).
+    OUTLINE_NO_DEPTH = 0x400000,
+    /// `OUTLINE`: the instance is outlined where it can be seen. The draw-list build adds it to the
+    /// outline mask and to
+    /// [`RP_OUTLINE_EFFECT`](graphics_engine::render_engine::RenderPassId::RP_OUTLINE_EFFECT).
+    OUTLINE = 0x1000000,
 }
 
 /// A shared model resource (`NModelSystem::CModel`): the render blocks of up to five LODs, the

@@ -450,7 +450,8 @@ impl PlayerDamageEffect {
 }
 
 /// The sun halo. [`PreApply`](Self::PreApply) prepares it and sets the ready flag;
-/// [`Apply`](Self::Apply) composites it.
+/// [`Apply`](Self::Apply) composites it. The post block calls both when
+/// [`PostEffectsManager`] has the effect, but nothing ever makes it, so the game draws no halo.
 #[min_size(0x118)]
 pub type SunHaloEffect {
     /// The ready flag: [`PreApply`](Self::PreApply) sets it when the halo is prepared, and

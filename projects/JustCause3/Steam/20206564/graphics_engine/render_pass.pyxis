@@ -269,6 +269,10 @@ pub type RenderPass {
     #[address(0x9E)]
     pub m_Index: i16,
 
+    /// The render setup [`PreDraw`](Self::PreDraw) binds for the pass, or null for the caller's.
+    #[address(0xA0)]
+    pub m_RenderSetup: *mut HRenderSetup_t,
+
     /// The camera supplied to the pass. [`SaveRenderFrameData`](Self::SaveRenderFrameData) copies
     /// it into [`ExternalRenderCamera`](Self::ExternalRenderCamera) before drawing.
     #[address(0x840)]
