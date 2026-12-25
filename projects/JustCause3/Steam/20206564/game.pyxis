@@ -297,13 +297,50 @@ pub enum GameStateFrontendSubState: u32 {
     QUIT = 0x10,
 }
 
+/// What a [`ResourceCache`] is created with (`SResourceCacheCreateParams`): its allocator, its lock, and
+/// how much it holds. Its tables are allocated once, at these sizes, and never grow.
+#[size(0x48), copyable]
+pub type ResourceCacheCreateParams {
+    /// The most resources the cache holds at once.
+    #[address(0x34)]
+    pub m_MaxNumResources: u16,
+
+    /// The most handles the cache has out at once. The game's cache is created with 512,000.
+    #[address(0x38)]
+    pub m_MaxNumHandles: u32,
+}
+
 /// The resource cache shared by resource handles and game-object initialization contexts.
-#[min_size(0x60)]
+///
+/// Every reference to a resource is a handle of its own from a table of a fixed size
+/// ([`m_MaxNumHandles`](Self::m_MaxNumHandles)). With the table full, a request for a resource, or for
+/// one more reference to a loaded one, fails and leaves the caller's handle null, and the texture
+/// cache's path for a texture that is not loaded
+/// ([`TextureCacheGetTexture`](graphics_engine::render_engine::TextureCacheGetTexture)) uses that handle
+/// without checking it.
+///
+/// Loading a distant place holds the old place's handles until the new one's are loaded, so the count
+/// peaks there: most of the handles are textures' and models'.
+#[min_size(0x70)]
 pub type ResourceCache {
+    /// The most handles out at once, from
+    /// [`ResourceCacheCreateParams::m_MaxNumHandles`].
+    #[address(0x38)]
+    pub m_MaxNumHandles: u32,
+
     /// The resource records indexed by [`ResourceHandle::m_Index`].
     #[address(0x58)]
     pub m_Resources: *mut ResourceInfo,
+
+    /// How many handles are out.
+    #[address(0x68)]
+    pub m_NumHandles: u32,
 }
+
+/// `ResourceCacheCreate`: allocates a cache and its tables as `params` sizes them, or returns null when
+/// `params` has no lock. The game's constructor creates the game's caches through it.
+#[address(0x141_0D0_4E0)]
+pub fn ResourceCacheCreate(params: *const ResourceCacheCreateParams) -> *mut ResourceCache;
 
 /// A handle identifying a resource record in its owning cache.
 #[min_size(0x10)]
