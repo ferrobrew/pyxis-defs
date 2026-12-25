@@ -42476,7 +42476,21 @@
           {
             "visibility": "public",
             "name": "m_GameTimeMicro",
-            "doc": null,
+            "doc": " Smoothed microseconds, scaled by [`m_UpdateSpeed`](Self::m_UpdateSpeed), advanced by every\n [`Update`](Self::Update) regardless of pause. `GetGameTime` returns it in milliseconds, which is\n what the indicators of vehicles blink by.",
+            "doc_links": [
+              {
+                "text": "Self::m_UpdateSpeed",
+                "target_kind": "item",
+                "path": "clock::Clock",
+                "anchor": "field-m_UpdateSpeed"
+              },
+              {
+                "text": "Self::Update",
+                "target_kind": "item",
+                "path": "clock::Clock",
+                "anchor": "func-Update"
+              }
+            ],
             "type_ref": {
               "type": "raw",
               "path": "u64"
@@ -42487,13 +42501,21 @@
             "is_base": false,
             "source": {
               "file_index": 32,
-              "line": 38
+              "line": 41
             }
           },
           {
             "visibility": "public",
             "name": "m_GameRunTimeMicro",
-            "doc": null,
+            "doc": " The counterpart of [`m_GameTimeMicro`](Self::m_GameTimeMicro) that advances only while the clock\n is not stopped.",
+            "doc_links": [
+              {
+                "text": "Self::m_GameTimeMicro",
+                "target_kind": "item",
+                "path": "clock::Clock",
+                "anchor": "field-m_GameTimeMicro"
+              }
+            ],
             "type_ref": {
               "type": "raw",
               "path": "u64"
@@ -42504,7 +42526,7 @@
             "is_base": false,
             "source": {
               "file_index": 32,
-              "line": 39
+              "line": 44
             }
           },
           {
@@ -42521,7 +42543,7 @@
             "is_base": false,
             "source": {
               "file_index": 32,
-              "line": 40
+              "line": 45
             }
           },
           {
@@ -42538,7 +42560,7 @@
             "is_base": false,
             "source": {
               "file_index": 32,
-              "line": 41
+              "line": 46
             }
           },
           {
@@ -42555,7 +42577,7 @@
             "is_base": false,
             "source": {
               "file_index": 32,
-              "line": 42
+              "line": 47
             }
           }
         ],
@@ -42595,7 +42617,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 32,
-              "line": 48
+              "line": 53
             }
           },
           {
@@ -42623,7 +42645,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 32,
-              "line": 53
+              "line": 58
             }
           },
           {
@@ -42643,7 +42665,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 32,
-              "line": 58
+              "line": 63
             }
           },
           {
@@ -42666,7 +42688,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 32,
-              "line": 61
+              "line": 66
             }
           },
           {
@@ -42697,7 +42719,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 32,
-              "line": 64
+              "line": 69
             }
           },
           {
@@ -42717,7 +42739,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 32,
-              "line": 67
+              "line": 72
             }
           }
         ],
@@ -123069,7 +123091,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1454
+              "line": 1490
             }
           }
         ],
@@ -123083,7 +123105,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1450
+        "line": 1486
       }
     },
     "graphics_engine::render_block::Matrix3x4": {
@@ -123188,7 +123210,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1635
+              "line": 1671
             }
           },
           {
@@ -123225,7 +123247,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1635
+              "line": 1671
             }
           },
           {
@@ -123260,7 +123282,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1642
+              "line": 1678
             }
           },
           {
@@ -123291,7 +123313,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1642
+              "line": 1678
             }
           },
           {
@@ -123332,7 +123354,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1650
+              "line": 1686
             }
           },
           {
@@ -123369,7 +123391,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1650
+              "line": 1686
             }
           }
         ],
@@ -123467,7 +123489,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1681
+              "line": 1717
             }
           },
           {
@@ -123541,7 +123563,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1703
+              "line": 1739
             }
           }
         ],
@@ -123555,7 +123577,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1629
+        "line": 1665
       }
     },
     "graphics_engine::render_block::NvWaterHighEndRenderBlockType": {
@@ -123605,7 +123627,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1728
+              "line": 1764
             }
           },
           {
@@ -123622,7 +123644,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1728
+              "line": 1764
             }
           },
           {
@@ -123651,7 +123673,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1733
+              "line": 1769
             }
           },
           {
@@ -123679,7 +123701,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1733
+              "line": 1769
             }
           },
           {
@@ -123707,7 +123729,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1738
+              "line": 1774
             }
           },
           {
@@ -123735,7 +123757,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1743
+              "line": 1779
             }
           },
           {
@@ -123769,7 +123791,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1750
+              "line": 1786
             }
           },
           {
@@ -123797,7 +123819,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1755
+              "line": 1791
             }
           }
         ],
@@ -123812,7 +123834,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1724
+        "line": 1760
       }
     },
     "graphics_engine::render_block::ParticleBlockFlags": {
@@ -123851,7 +123873,7 @@
             ],
             "source": {
               "file_index": 60,
-              "line": 1146
+              "line": 1182
             }
           },
           {
@@ -123868,7 +123890,7 @@
             ],
             "source": {
               "file_index": 60,
-              "line": 1149
+              "line": 1185
             }
           },
           {
@@ -123891,7 +123913,7 @@
             ],
             "source": {
               "file_index": 60,
-              "line": 1154
+              "line": 1190
             }
           }
         ],
@@ -123903,7 +123925,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1143
+        "line": 1179
       }
     },
     "graphics_engine::render_block::RBIInfo": {
@@ -124497,7 +124519,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1856
+              "line": 1892
             }
           }
         ],
@@ -124511,7 +124533,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1838
+        "line": 1874
       }
     },
     "graphics_engine::render_block::RenderBlockAtmosphericScattering": {
@@ -125609,7 +125631,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1229
+              "line": 1265
             }
           },
           {
@@ -125629,7 +125651,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1229
+              "line": 1265
             }
           },
           {
@@ -125649,7 +125671,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1231
+              "line": 1267
             }
           }
         ],
@@ -125706,7 +125728,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1237
+              "line": 1273
             }
           },
           {
@@ -125756,7 +125778,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1241
+              "line": 1277
             }
           },
           {
@@ -125798,7 +125820,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1245
+              "line": 1281
             }
           },
           {
@@ -125867,7 +125889,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1249
+              "line": 1285
             }
           }
         ],
@@ -125881,7 +125903,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1226
+        "line": 1262
       }
     },
     "graphics_engine::render_block::RenderBlockDeferredLighting": {
@@ -125953,7 +125975,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1262
+              "line": 1298
             }
           },
           {
@@ -126006,7 +126028,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1268
+              "line": 1304
             }
           },
           {
@@ -126055,7 +126077,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1275
+              "line": 1311
             }
           }
         ],
@@ -126069,7 +126091,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1254
+        "line": 1290
       }
     },
     "graphics_engine::render_block::RenderBlockFogVolume": {
@@ -126192,7 +126214,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1093
+              "line": 1129
             }
           }
         ],
@@ -126206,7 +126228,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1050
+        "line": 1086
       }
     },
     "graphics_engine::render_block::RenderBlockFoliage": {
@@ -127210,7 +127232,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1162
+              "line": 1198
             }
           },
           {
@@ -127227,7 +127249,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1162
+              "line": 1198
             }
           },
           {
@@ -127248,7 +127270,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1157
+              "line": 1193
             }
           }
         ],
@@ -127300,7 +127322,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1171
+              "line": 1207
             }
           }
         ],
@@ -127314,7 +127336,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1159
+        "line": 1195
       }
     },
     "graphics_engine::render_block::RenderBlockRoadJunction": {
@@ -127380,7 +127402,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2075
+              "line": 2111
             }
           }
         ],
@@ -127394,7 +127416,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2070
+        "line": 2106
       }
     },
     "graphics_engine::render_block::RenderBlockSSAO": {
@@ -127466,7 +127488,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1311
+              "line": 1347
             }
           }
         ],
@@ -127480,7 +127502,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1281
+        "line": 1317
       }
     },
     "graphics_engine::render_block::RenderBlockSSDecal": {
@@ -127554,7 +127576,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1833
+              "line": 1869
             }
           }
         ],
@@ -127568,7 +127590,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1817
+        "line": 1853
       }
     },
     "graphics_engine::render_block::RenderBlockScreenSpaceReflection": {
@@ -127664,7 +127686,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1364
+              "line": 1400
             }
           }
         ],
@@ -127678,7 +127700,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1330
+        "line": 1366
       }
     },
     "graphics_engine::render_block::RenderBlockScreenSpaceSubSurfaceSkin": {
@@ -127716,7 +127738,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1374
+              "line": 1410
             }
           },
           {
@@ -127733,7 +127755,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1374
+              "line": 1410
             }
           },
           {
@@ -127761,7 +127783,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1367
+              "line": 1403
             }
           }
         ],
@@ -127818,7 +127840,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1384
+              "line": 1420
             }
           }
         ],
@@ -127832,7 +127854,107 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1371
+        "line": 1407
+      }
+    },
+    "graphics_engine::render_block::RenderBlockSpotLightCone": {
+      "path": "graphics_engine::render_block::RenderBlockSpotLightCone",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The light-beam render block (`NGraphicsEngine::CRenderBlockSpotLightCone`): the visible cone of a spot\n light, drawn in\n [`RP_SPOTLIGHT_VOLUMETRICS`](graphics_engine::render_engine::RenderPassId::RP_SPOTLIGHT_VOLUMETRICS)\n at half the scene's size while\n [`enable_low_res_spot_light_volume`](graphics_engine::light_manager::enable_low_res_spot_light_volume)\n is set.",
+        "doc_links": [
+          {
+            "text": "graphics_engine::render_engine::RenderPassId::RP_SPOTLIGHT_VOLUMETRICS",
+            "target_kind": "item",
+            "path": "graphics_engine::render_engine::RenderPassId",
+            "anchor": "variant-RP_SPOTLIGHT_VOLUMETRICS"
+          },
+          {
+            "text": "graphics_engine::light_manager::enable_low_res_spot_light_volume",
+            "target_kind": "item",
+            "path": "graphics_engine::light_manager::enable_low_res_spot_light_volume"
+          }
+        ],
+        "fields": [],
+        "associated_functions": [
+          {
+            "visibility": "public",
+            "name": "Draw",
+            "doc": " Draws the cone, with everything it needs of the camera taken from the render context:\n [`m_ViewProjectionF`](graphics_engine::graphics_engine::RenderContext::m_ViewProjectionF) places its\n vertices through vertex `cb1` registers 0..3,\n [`m_RenderCameraPosition`](graphics_engine::graphics_engine::RenderContext::m_RenderCameraPosition)\n in the cone's own space goes to fragment `cb1[4]`, and the cone's transform through\n [`m_View`](graphics_engine::graphics_engine::RenderContext::m_View) to fragment `cb1` registers\n 6..9. The pixel shader follows the ray from the camera through the cone, and ends it at the depth\n buffer. A camera inside the cone draws its far side without a depth test, and one outside its near\n side with one.",
+            "doc_links": [
+              {
+                "text": "graphics_engine::graphics_engine::RenderContext::m_ViewProjectionF",
+                "target_kind": "item",
+                "path": "graphics_engine::graphics_engine::RenderContext",
+                "anchor": "field-m_ViewProjectionF"
+              },
+              {
+                "text": "graphics_engine::graphics_engine::RenderContext::m_RenderCameraPosition",
+                "target_kind": "item",
+                "path": "graphics_engine::graphics_engine::RenderContext",
+                "anchor": "field-m_RenderCameraPosition"
+              },
+              {
+                "text": "graphics_engine::graphics_engine::RenderContext::m_View",
+                "target_kind": "item",
+                "path": "graphics_engine::graphics_engine::RenderContext",
+                "anchor": "field-m_View"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5370292176
+            },
+            "arguments": [
+              {
+                "type": "const_self"
+              },
+              {
+                "type": "field",
+                "name": "render_context",
+                "type_ref": {
+                  "type": "mut_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::graphics_engine::RenderContext"
+                  }
+                }
+              },
+              {
+                "type": "field",
+                "name": "info",
+                "type_ref": {
+                  "type": "const_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::render_block::RBIInfo"
+                  }
+                }
+              }
+            ],
+            "return_type": null,
+            "calling_convention": "system",
+            "source": {
+              "file_index": 60,
+              "line": 993
+            }
+          }
+        ],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 60,
+        "line": 981
       }
     },
     "graphics_engine::render_block::RenderBlockTerrain": {
@@ -128293,7 +128415,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1434
+              "line": 1470
             }
           },
           {
@@ -128310,7 +128432,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1434
+              "line": 1470
             }
           },
           {
@@ -128327,7 +128449,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1438
+              "line": 1474
             }
           },
           {
@@ -128348,7 +128470,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1442
+              "line": 1478
             }
           },
           {
@@ -128365,7 +128487,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1442
+              "line": 1478
             }
           },
           {
@@ -128382,7 +128504,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1446
+              "line": 1482
             }
           }
         ],
@@ -128440,7 +128562,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1474
+              "line": 1510
             }
           }
         ],
@@ -128454,7 +128576,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1430
+        "line": 1466
       }
     },
     "graphics_engine::render_block::RenderBlockTerrainPatch": {
@@ -128895,7 +129017,7 @@
             "is_base": true,
             "source": {
               "file_index": 60,
-              "line": 1112
+              "line": 1148
             }
           },
           {
@@ -128928,7 +129050,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1096
+              "line": 1132
             }
           }
         ],
@@ -129441,7 +129563,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1110
+        "line": 1146
       }
     },
     "graphics_engine::render_block::RenderBlockTypeAtmosphericScattering": {
@@ -129720,7 +129842,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1866
+              "line": 1902
             }
           }
         ],
@@ -129734,7 +129856,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1860
+        "line": 1896
       }
     },
     "graphics_engine::render_block::RenderBlockTypeBuildingJC3": {
@@ -129784,7 +129906,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1876
+              "line": 1912
             }
           }
         ],
@@ -129798,7 +129920,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1870
+        "line": 1906
       }
     },
     "graphics_engine::render_block::RenderBlockTypeCarLight": {
@@ -129848,7 +129970,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1886
+              "line": 1922
             }
           }
         ],
@@ -129862,7 +129984,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1880
+        "line": 1916
       }
     },
     "graphics_engine::render_block::RenderBlockTypeCarPaintMM": {
@@ -129912,7 +130034,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1896
+              "line": 1932
             }
           }
         ],
@@ -129926,7 +130048,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1890
+        "line": 1926
       }
     },
     "graphics_engine::render_block::RenderBlockTypeFogVolume": {
@@ -129985,7 +130107,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1012
+              "line": 1048
             }
           },
           {
@@ -130025,7 +130147,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1012
+              "line": 1048
             }
           },
           {
@@ -130045,7 +130167,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1016
+              "line": 1052
             }
           },
           {
@@ -130074,7 +130196,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1021
+              "line": 1057
             }
           },
           {
@@ -130099,7 +130221,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1021
+              "line": 1057
             }
           },
           {
@@ -130124,7 +130246,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1026
+              "line": 1062
             }
           },
           {
@@ -130141,7 +130263,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1031
+              "line": 1067
             }
           },
           {
@@ -130158,7 +130280,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1035
+              "line": 1071
             }
           },
           {
@@ -130187,7 +130309,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1000
+              "line": 1036
             }
           }
         ],
@@ -130228,7 +130350,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1044
+              "line": 1080
             }
           }
         ],
@@ -130242,7 +130364,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1006
+        "line": 1042
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneral": {
@@ -130292,7 +130414,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1906
+              "line": 1942
             }
           }
         ],
@@ -130306,7 +130428,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1900
+        "line": 1936
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneralJC3": {
@@ -130356,7 +130478,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1916
+              "line": 1952
             }
           }
         ],
@@ -130370,7 +130492,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1910
+        "line": 1946
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneralMaskedJC3": {
@@ -130420,7 +130542,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1926
+              "line": 1962
             }
           }
         ],
@@ -130434,7 +130556,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1920
+        "line": 1956
       }
     },
     "graphics_engine::render_block::RenderBlockTypeGeneralMkIII": {
@@ -130484,7 +130606,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1954
+              "line": 1990
             }
           },
           {
@@ -130508,7 +130630,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1954
+              "line": 1990
             }
           },
           {
@@ -130536,7 +130658,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1956
+              "line": 1992
             }
           },
           {
@@ -130560,7 +130682,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1958
+              "line": 1994
             }
           },
           {
@@ -130584,7 +130706,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1960
+              "line": 1996
             }
           },
           {
@@ -130624,7 +130746,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1939
+              "line": 1975
             }
           }
         ],
@@ -130701,7 +130823,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1976
+              "line": 2012
             }
           },
           {
@@ -130732,7 +130854,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1981
+              "line": 2017
             }
           },
           {
@@ -130763,7 +130885,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1987
+              "line": 2023
             }
           },
           {
@@ -130802,7 +130924,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1993
+              "line": 2029
             }
           }
         ],
@@ -130816,7 +130938,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1951
+        "line": 1987
       }
     },
     "graphics_engine::render_block::RenderBlockTypeLayered": {
@@ -130866,7 +130988,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1936
+              "line": 1972
             }
           }
         ],
@@ -130880,7 +131002,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1930
+        "line": 1966
       }
     },
     "graphics_engine::render_block::RenderBlockTypeLights": {
@@ -130944,7 +131066,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 997
+              "line": 1018
             }
           }
         ],
@@ -130958,7 +131080,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 985
+        "line": 1006
       }
     },
     "graphics_engine::render_block::RenderBlockTypeMaterialTune": {
@@ -131008,7 +131130,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2003
+              "line": 2039
             }
           }
         ],
@@ -131022,7 +131144,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1997
+        "line": 2033
       }
     },
     "graphics_engine::render_block::RenderBlockTypeMeshParticle": {
@@ -131072,7 +131194,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2013
+              "line": 2049
             }
           }
         ],
@@ -131086,7 +131208,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2007
+        "line": 2043
       }
     },
     "graphics_engine::render_block::RenderBlockTypeOutlineEffectBlur": {
@@ -131121,7 +131243,7 @@
             "is_base": true,
             "source": {
               "file_index": 60,
-              "line": 1128
+              "line": 1164
             }
           },
           {
@@ -131142,7 +131264,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1132
+              "line": 1168
             }
           },
           {
@@ -131162,7 +131284,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1132
+              "line": 1168
             }
           },
           {
@@ -131182,7 +131304,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1134
+              "line": 1170
             }
           },
           {
@@ -131203,7 +131325,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1138
+              "line": 1174
             }
           },
           {
@@ -131220,7 +131342,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1138
+              "line": 1174
             }
           },
           {
@@ -131249,7 +131371,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1115
+              "line": 1151
             }
           }
         ],
@@ -131762,7 +131884,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1126
+        "line": 1162
       }
     },
     "graphics_engine::render_block::RenderBlockTypeParticle": {
@@ -131806,7 +131928,7 @@
             "is_base": true,
             "source": {
               "file_index": 60,
-              "line": 1195
+              "line": 1231
             }
           },
           {
@@ -131841,7 +131963,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1201
+              "line": 1237
             }
           },
           {
@@ -131875,7 +131997,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1201
+              "line": 1237
             }
           },
           {
@@ -131904,7 +132026,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1210
+              "line": 1246
             }
           },
           {
@@ -131929,7 +132051,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1210
+              "line": 1246
             }
           },
           {
@@ -131954,7 +132076,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1216
+              "line": 1252
             }
           },
           {
@@ -131975,7 +132097,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1220
+              "line": 1256
             }
           },
           {
@@ -131995,7 +132117,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1220
+              "line": 1256
             }
           }
         ],
@@ -132036,7 +132158,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2051
+              "line": 2087
             }
           },
           {
@@ -132070,7 +132192,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2057
+              "line": 2093
             }
           },
           {
@@ -132121,7 +132243,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2066
+              "line": 2102
             }
           }
         ],
@@ -132633,7 +132755,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1193
+        "line": 1229
       }
     },
     "graphics_engine::render_block::RenderBlockTypeProp": {
@@ -132683,7 +132805,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2023
+              "line": 2059
             }
           }
         ],
@@ -132697,7 +132819,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2017
+        "line": 2053
       }
     },
     "graphics_engine::render_block::RenderBlockTypeSSAO": {
@@ -132724,7 +132846,7 @@
             "is_base": true,
             "source": {
               "file_index": 60,
-              "line": 1318
+              "line": 1354
             }
           },
           {
@@ -132745,7 +132867,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1322
+              "line": 1358
             }
           },
           {
@@ -132765,7 +132887,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1322
+              "line": 1358
             }
           }
         ],
@@ -133278,7 +133400,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1316
+        "line": 1352
       }
     },
     "graphics_engine::render_block::RenderBlockTypeSSDecal": {
@@ -133340,7 +133462,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1799
+              "line": 1835
             }
           },
           {
@@ -133385,7 +133507,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1812
+              "line": 1848
             }
           }
         ],
@@ -133399,7 +133521,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1778
+        "line": 1814
       }
     },
     "graphics_engine::render_block::RenderBlockTypeSkidmarks": {
@@ -133449,7 +133571,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2033
+              "line": 2069
             }
           }
         ],
@@ -133463,7 +133585,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2027
+        "line": 2063
       }
     },
     "graphics_engine::render_block::RenderBlockTypeTerrain": {
@@ -134703,7 +134825,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1465
+              "line": 1501
             }
           },
           {
@@ -134731,7 +134853,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1465
+              "line": 1501
             }
           }
         ],
@@ -134746,7 +134868,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1461
+        "line": 1497
       }
     },
     "graphics_engine::render_block::RenderBlockTypeVegUpdate": {
@@ -134792,7 +134914,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2088
+              "line": 2124
             }
           },
           {
@@ -134819,7 +134941,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2088
+              "line": 2124
             }
           },
           {
@@ -134847,7 +134969,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2092
+              "line": 2128
             }
           },
           {
@@ -134874,7 +134996,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2092
+              "line": 2128
             }
           },
           {
@@ -134903,7 +135025,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2078
+              "line": 2114
             }
           }
         ],
@@ -134952,7 +135074,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2099
+              "line": 2135
             }
           }
         ],
@@ -134966,7 +135088,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2085
+        "line": 2121
       }
     },
     "graphics_engine::render_block::RenderBlockTypeWeather": {
@@ -135016,7 +135138,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 2043
+              "line": 2079
             }
           }
         ],
@@ -135030,7 +135152,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2037
+        "line": 2073
       }
     },
     "graphics_engine::render_block::RenderBlockTypeWindow": {
@@ -135156,7 +135278,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1527
+              "line": 1563
             }
           },
           {
@@ -135173,7 +135295,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1527
+              "line": 1563
             }
           }
         ],
@@ -135217,7 +135339,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1532
+              "line": 1568
             }
           }
         ],
@@ -135231,7 +135353,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1524
+        "line": 1560
       }
     },
     "graphics_engine::render_block::RenderBlockWindow": {
@@ -135394,7 +135516,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1397
+              "line": 1433
             }
           },
           {
@@ -135414,7 +135536,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1397
+              "line": 1433
             }
           },
           {
@@ -135443,7 +135565,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1402
+              "line": 1438
             }
           },
           {
@@ -135471,7 +135593,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1402
+              "line": 1438
             }
           },
           {
@@ -135500,7 +135622,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1408
+              "line": 1444
             }
           },
           {
@@ -135532,7 +135654,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1408
+              "line": 1444
             }
           },
           {
@@ -135561,7 +135683,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1415
+              "line": 1451
             }
           },
           {
@@ -135586,7 +135708,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1415
+              "line": 1451
             }
           },
           {
@@ -135631,7 +135753,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 1387
+              "line": 1423
             }
           }
         ],
@@ -135646,7 +135768,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1393
+        "line": 1429
       }
     },
     "graphics_engine::render_block::SkinBatch": {
@@ -135766,6 +135888,78 @@
         "line": 26
       }
     },
+    "graphics_engine::render_block::StarsRenderBlockType": {
+      "path": "graphics_engine::render_block::StarsRenderBlockType",
+      "visibility": "public",
+      "size": 0,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " The stars' render block *type* (`NGraphicsEngine::CStarsRenderBlock::CStarsRenderBlockType`): the\n night sky's stars, drawn in\n [`RP_STARS`](graphics_engine::render_engine::RenderPassId::RP_STARS) as one non-indexed draw of a quad\n per star at the far plane.",
+        "doc_links": [
+          {
+            "text": "graphics_engine::render_engine::RenderPassId::RP_STARS",
+            "target_kind": "item",
+            "path": "graphics_engine::render_engine::RenderPassId",
+            "anchor": "variant-RP_STARS"
+          }
+        ],
+        "fields": [],
+        "associated_functions": [
+          {
+            "visibility": "public",
+            "name": "Setup",
+            "doc": " Binds the state and the programs the stars draw with, and stages the extent of a star's quad in\n clip units in vertex `cb1[4]` and their brightness and alpha in fragment `cb1[0]`. The vertical extent\n is one over 720 whatever the display, and the horizontal one is that times the display's height\n over its width, from [`GetDeviceInfo`](graphics_engine::device::GetDeviceInfo). The vertex program\n scales both by the star's own size.",
+            "doc_links": [
+              {
+                "text": "graphics_engine::device::GetDeviceInfo",
+                "target_kind": "module",
+                "path": "graphics_engine::device",
+                "anchor": "func-GetDeviceInfo"
+              }
+            ],
+            "body": {
+              "type": "address",
+              "address": 5372516032
+            },
+            "arguments": [
+              {
+                "type": "const_self"
+              },
+              {
+                "type": "field",
+                "name": "render_context",
+                "type_ref": {
+                  "type": "mut_pointer",
+                  "inner": {
+                    "type": "raw",
+                    "path": "graphics_engine::graphics_engine::RenderContext"
+                  }
+                }
+              }
+            ],
+            "return_type": null,
+            "calling_convention": "system",
+            "source": {
+              "file_index": 60,
+              "line": 1033
+            }
+          }
+        ],
+        "vftable": null,
+        "singleton": null,
+        "copyable": false,
+        "cloneable": false,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 60,
+        "line": 1025
+      }
+    },
     "graphics_engine::render_block::TerrainHullClipType": {
       "path": "graphics_engine::render_block::TerrainHullClipType",
       "visibility": "public",
@@ -135879,7 +136073,7 @@
             "doc": " The untessellated permutations.",
             "source": {
               "file_index": 60,
-              "line": 1712
+              "line": 1748
             }
           },
           {
@@ -135888,7 +136082,7 @@
             "doc": " The tessellated (`_tess`) permutations.",
             "source": {
               "file_index": 60,
-              "line": 1714
+              "line": 1750
             }
           },
           {
@@ -135897,7 +136091,7 @@
             "doc": null,
             "source": {
               "file_index": 60,
-              "line": 1715
+              "line": 1751
             }
           }
         ],
@@ -135910,7 +136104,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1710
+        "line": 1746
       }
     },
     "graphics_engine::render_block::TreeImpostorRB": {
@@ -136159,7 +136353,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2108
+              "line": 2144
             }
           },
           {
@@ -136176,7 +136370,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2109
+              "line": 2145
             }
           },
           {
@@ -136193,7 +136387,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2110
+              "line": 2146
             }
           }
         ],
@@ -136208,7 +136402,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2107
+        "line": 2143
       }
     },
     "graphics_engine::render_block::VegUpdateConstants": {
@@ -136242,7 +136436,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2117
+              "line": 2153
             }
           },
           {
@@ -136277,7 +136471,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2123
+              "line": 2159
             }
           },
           {
@@ -136312,7 +136506,7 @@
             "is_base": false,
             "source": {
               "file_index": 60,
-              "line": 2123
+              "line": 2159
             }
           }
         ],
@@ -136327,7 +136521,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 2115
+        "line": 2151
       }
     },
     "graphics_engine::render_block::WaterBoxRenderBlock": {
@@ -136394,7 +136588,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1575
+              "line": 1611
             }
           },
           {
@@ -136451,7 +136645,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1595
+              "line": 1631
             }
           }
         ],
@@ -136465,7 +136659,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1567
+        "line": 1603
       }
     },
     "graphics_engine::render_block::WaterBoxRenderBlockType": {
@@ -136538,7 +136732,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1556
+              "line": 1592
             }
           },
           {
@@ -136580,7 +136774,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1563
+              "line": 1599
             }
           }
         ],
@@ -136594,7 +136788,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1539
+        "line": 1575
       }
     },
     "graphics_engine::render_block::WaterHighEndRenderBlock": {
@@ -136668,7 +136862,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1519
+              "line": 1555
             }
           }
         ],
@@ -136682,7 +136876,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1509
+        "line": 1545
       }
     },
     "graphics_engine::render_block::WaterHighEndRenderBlockType": {
@@ -136743,7 +136937,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 60,
-              "line": 1503
+              "line": 1539
             }
           }
         ],
@@ -136757,7 +136951,7 @@
       },
       "source": {
         "file_index": 60,
-        "line": 1481
+        "line": 1517
       }
     },
     "graphics_engine::render_block::g_RenderBlockTypeAtmosphericScattering": {
@@ -259893,6 +260087,7 @@
             "graphics_engine::render_block::RenderBlockSSDecal",
             "graphics_engine::render_block::RenderBlockScreenSpaceReflection",
             "graphics_engine::render_block::RenderBlockScreenSpaceSubSurfaceSkin",
+            "graphics_engine::render_block::RenderBlockSpotLightCone",
             "graphics_engine::render_block::RenderBlockTerrain",
             "graphics_engine::render_block::RenderBlockTerrainDetail",
             "graphics_engine::render_block::RenderBlockTerrainPatch",
@@ -259927,6 +260122,7 @@
             "graphics_engine::render_block::RenderBlockWindow",
             "graphics_engine::render_block::ScreenSpaceSubSurfaceSkinPass",
             "graphics_engine::render_block::SkinBatch",
+            "graphics_engine::render_block::StarsRenderBlockType",
             "graphics_engine::render_block::TerrainHullClipType",
             "graphics_engine::render_block::TessellationOptions",
             "graphics_engine::render_block::TreeImpostorRB",
@@ -259986,7 +260182,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 60,
-                "line": 1609
+                "line": 1645
               }
             },
             {
@@ -260033,7 +260229,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 60,
-                "line": 1616
+                "line": 1652
               }
             },
             {
@@ -260110,7 +260306,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 60,
-                "line": 1772
+                "line": 1808
               }
             }
           ],
