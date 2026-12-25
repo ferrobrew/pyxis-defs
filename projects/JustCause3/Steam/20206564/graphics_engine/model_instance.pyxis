@@ -164,7 +164,9 @@ pub bitflags ModelInstanceFlags: u32 {
     OUTLINE_NO_DEPTH = 0x400000,
     /// `OUTLINE`: the instance is outlined where it can be seen. The draw-list build adds it to the
     /// outline mask and to
-    /// [`RP_OUTLINE_EFFECT`](graphics_engine::render_engine::RenderPassId::RP_OUTLINE_EFFECT).
+    /// [`RP_OUTLINE_EFFECT`](graphics_engine::render_engine::RenderPassId::RP_OUTLINE_EFFECT). The
+    /// outline's colour and thickness are among the colours of its render info
+    /// ([`RBIInfo::OUTLINE_COLOR`](graphics_engine::render_block::RBIInfo::OUTLINE_COLOR)).
     OUTLINE = 0x1000000,
 }
 

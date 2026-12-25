@@ -1,3 +1,4 @@
+use graphics_engine::model_instance::ModelInstance;
 use types::math::Matrix4;
 use types::shared_ptr::{SharedPtr, WeakPtrGameObject};
 use types::std_vector::Vector;
@@ -557,6 +558,19 @@ pub type GameObject {
         /// const overload.
         #[index(21)]
         pub fn GetTransform(&self, out: *mut Matrix4) -> bool;
+
+        /// `GetModel(unsigned long long)`: the object's model instance at `index`, or null past the last
+        /// ([`GetNumModels`](Self::GetNumModels)). A character's first is its body.
+        #[index(29)]
+        pub fn GetModelByIndex(&self, index: u64) -> *mut ModelInstance;
+
+        /// `GetModel()`: the object's model instance, or null for an object without one.
+        #[index(30)]
+        pub fn GetModel(&self) -> *mut ModelInstance;
+
+        /// How many model instances the object has.
+        #[index(31)]
+        pub fn GetNumModels(&self) -> u64;
 
         /// Enables or disables the object. A rigid object's override
         /// ([`RigidObject`](physics::RigidObject)) records the state and, when it changes, adds its
