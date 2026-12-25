@@ -2534,7 +2534,7 @@
             "is_base": true,
             "source": {
               "file_index": 3,
-              "line": 371
+              "line": 373
             }
           },
           {
@@ -2559,7 +2559,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 376
+              "line": 378
             }
           },
           {
@@ -2580,7 +2580,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 380
+              "line": 382
             }
           },
           {
@@ -2600,7 +2600,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 380
+              "line": 382
             }
           },
           {
@@ -2617,7 +2617,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 384
+              "line": 386
             }
           },
           {
@@ -2634,7 +2634,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 387
+              "line": 389
             }
           },
           {
@@ -2651,7 +2651,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 391
+              "line": 393
             }
           },
           {
@@ -2672,7 +2672,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 394
+              "line": 396
             }
           },
           {
@@ -2692,7 +2692,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 394
+              "line": 396
             }
           },
           {
@@ -2713,7 +2713,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 397
+              "line": 399
             }
           },
           {
@@ -2730,7 +2730,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 397
+              "line": 399
             }
           },
           {
@@ -2747,7 +2747,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 400
+              "line": 402
             }
           },
           {
@@ -2792,7 +2792,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 360
+              "line": 362
             }
           }
         ],
@@ -3046,7 +3046,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 3,
-              "line": 357
+              "line": 359
             }
           }
         ],
@@ -3063,7 +3063,7 @@
       },
       "source": {
         "file_index": 3,
-        "line": 366
+        "line": 368
       }
     },
     "aim::aim::PlayerAimRaycastCollector::VFTABLE": {
@@ -3086,7 +3086,7 @@
       },
       "source": {
         "file_index": 3,
-        "line": 368
+        "line": 370
       }
     },
     "aim::aim::PlayerAimRaycastFilter": {
@@ -3097,7 +3097,7 @@
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " The player aim's ray filter (`CPlayerAimRaycastFilter`): an [`IgnoreMaterialFlagFilter`] that\n also rejects two ignored objects. A hit is rejected when the hit instance's owning game object is\n either ignored object or shares its object id; when, for the first ignored object, the hit is a\n weapon that character is using; or when the hit is a character with an unidentified exclusion flag set.\n Hits on vehicles are accepted once the first ignored object has been tested. Only the physics\n instance kinds of characters, rigid and static bodies, and a few others are accepted.",
+        "doc": " The player aim's ray filter (`CPlayerAimRaycastFilter`): an [`IgnoreMaterialFlagFilter`] that\n also rejects two ignored objects. A hit is rejected when the hit instance's owning game object is\n either ignored object or shares its object id; when the hit is a weapon that an ignored character is\n using; or when the hit is a character with an unidentified exclusion flag set. Hits on vehicles are\n accepted once the first ignored object has been tested, so a vehicle is ignored only as the first,\n and a vehicle named second is hit all the same. Only the physics instance kinds of characters, rigid\n and static bodies, and a few others are accepted.",
         "doc_links": [
           {
             "text": "IgnoreMaterialFlagFilter",
@@ -3120,13 +3120,13 @@
             "is_base": true,
             "source": {
               "file_index": 3,
-              "line": 345
+              "line": 346
             }
           },
           {
             "visibility": "public",
             "name": "m_IgnoreObject",
-            "doc": " The objects the filter never hits (primary game-object pointers, such as a `CCharacter`), or\n null. The player aim sets the character and, outside the stunt position, its vehicle.",
+            "doc": " The objects the filter never hits (primary game-object pointers, such as a `CCharacter`), or\n null, tested in order. The player aim's direct ray sets the character first and, outside the stunt\n position, its vehicle second, which does not keep the ray from hitting that vehicle.",
             "type_ref": {
               "type": "array",
               "inner": {
@@ -3144,7 +3144,7 @@
             "is_base": false,
             "source": {
               "file_index": 3,
-              "line": 350
+              "line": 352
             }
           }
         ],
@@ -3397,7 +3397,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 3,
-              "line": 357
+              "line": 359
             }
           }
         ],
@@ -3411,7 +3411,7 @@
       },
       "source": {
         "file_index": 3,
-        "line": 343
+        "line": 344
       }
     },
     "aim::aim::PlayerIsAutoAimingCondition": {
@@ -3456,7 +3456,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 3,
-              "line": 411
+              "line": 413
             }
           }
         ],
@@ -3470,7 +3470,7 @@
       },
       "source": {
         "file_index": 3,
-        "line": 405
+        "line": 407
       }
     },
     "aim::aim::RayType": {
@@ -3618,7 +3618,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 3,
-              "line": 433
+              "line": 435
             }
           }
         ],
@@ -3632,7 +3632,7 @@
       },
       "source": {
         "file_index": 3,
-        "line": 420
+        "line": 422
       }
     },
     "aim::aim::VerticalAimBlendState": {
@@ -3713,7 +3713,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 3,
-              "line": 453
+              "line": 455
             }
           }
         ],
@@ -3727,7 +3727,7 @@
       },
       "source": {
         "file_index": 3,
-        "line": 438
+        "line": 440
       }
     },
     "aim::target::FactionRelation": {
@@ -54745,7 +54745,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 568
+              "line": 605
             }
           },
           {
@@ -54783,7 +54783,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 577
+              "line": 614
             }
           },
           {
@@ -56527,7 +56527,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56547,7 +56547,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56589,7 +56589,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 515
+                "line": 552
               }
             },
             {
@@ -56609,7 +56609,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56629,7 +56629,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56649,7 +56649,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56669,7 +56669,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56689,7 +56689,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56709,7 +56709,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56729,7 +56729,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56749,7 +56749,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56769,7 +56769,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56789,7 +56789,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56809,7 +56809,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56829,7 +56829,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56849,7 +56849,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56869,7 +56869,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56889,7 +56889,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56909,7 +56909,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56929,7 +56929,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56949,7 +56949,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -56983,7 +56983,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 522
+                "line": 559
               }
             },
             {
@@ -57003,7 +57003,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57023,7 +57023,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57043,7 +57043,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57063,7 +57063,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57083,7 +57083,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57103,7 +57103,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57123,7 +57123,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57143,7 +57143,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57163,7 +57163,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57183,7 +57183,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57203,7 +57203,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57223,7 +57223,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57243,7 +57243,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57263,7 +57263,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57283,7 +57283,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57303,7 +57303,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57350,7 +57350,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 532
+                "line": 569
               }
             },
             {
@@ -57370,7 +57370,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57390,7 +57390,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57410,7 +57410,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -57430,7 +57430,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 540
+                "line": 577
               }
             }
           ]
@@ -92614,7 +92614,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -92649,7 +92649,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 549
+              "line": 586
             }
           },
           {
@@ -92680,7 +92680,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 549
+              "line": 586
             }
           },
           {
@@ -92705,7 +92705,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 554
+              "line": 591
             }
           },
           {
@@ -92748,7 +92748,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 561
+              "line": 598
             }
           }
         ],
@@ -92798,7 +92798,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 568
+              "line": 605
             }
           },
           {
@@ -92835,7 +92835,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 577
+              "line": 614
             }
           }
         ],
@@ -92858,7 +92858,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -92878,7 +92878,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -92920,7 +92920,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 515
+                "line": 552
               }
             },
             {
@@ -92940,7 +92940,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -92960,7 +92960,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -92980,7 +92980,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93000,7 +93000,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93020,7 +93020,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93040,7 +93040,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93060,7 +93060,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93080,7 +93080,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93100,7 +93100,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93120,7 +93120,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93140,7 +93140,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93160,7 +93160,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93180,7 +93180,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93200,7 +93200,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93220,7 +93220,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93240,7 +93240,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93260,7 +93260,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93280,7 +93280,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93314,7 +93314,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 522
+                "line": 559
               }
             },
             {
@@ -93334,7 +93334,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93354,7 +93354,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93374,7 +93374,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93394,7 +93394,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93414,7 +93414,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93434,7 +93434,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93454,7 +93454,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93474,7 +93474,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93494,7 +93494,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93514,7 +93514,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93534,7 +93534,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93554,7 +93554,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93574,7 +93574,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93594,7 +93594,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93614,7 +93614,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93634,7 +93634,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93681,7 +93681,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 532
+                "line": 569
               }
             },
             {
@@ -93701,7 +93701,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93721,7 +93721,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93741,7 +93741,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 510
+                "line": 547
               }
             },
             {
@@ -93761,7 +93761,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 47,
-                "line": 540
+                "line": 577
               }
             }
           ]
@@ -93775,7 +93775,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 509
+        "line": 546
       }
     },
     "game::GameObjectInitContext": {
@@ -93802,7 +93802,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 341
+              "line": 378
             }
           },
           {
@@ -93819,7 +93819,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 342
+              "line": 379
             }
           },
           {
@@ -93836,7 +93836,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 343
+              "line": 380
             }
           },
           {
@@ -93857,7 +93857,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 346
+              "line": 383
             }
           },
           {
@@ -93877,7 +93877,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 346
+              "line": 383
             }
           },
           {
@@ -93897,7 +93897,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 347
+              "line": 384
             }
           }
         ],
@@ -93912,7 +93912,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 340
+        "line": 377
       }
     },
     "game::GameObjectRenderContext": {
@@ -93939,7 +93939,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 365
+              "line": 402
             }
           },
           {
@@ -93956,7 +93956,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 366
+              "line": 403
             }
           },
           {
@@ -93973,7 +93973,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 367
+              "line": 404
             }
           },
           {
@@ -93990,7 +93990,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 368
+              "line": 405
             }
           },
           {
@@ -94007,7 +94007,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 369
+              "line": 406
             }
           },
           {
@@ -94028,7 +94028,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 372
+              "line": 409
             }
           },
           {
@@ -94048,7 +94048,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 372
+              "line": 409
             }
           }
         ],
@@ -94063,7 +94063,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 364
+        "line": 401
       }
     },
     "game::GameObjectUpdateContext": {
@@ -94090,7 +94090,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 352
+              "line": 389
             }
           },
           {
@@ -94107,7 +94107,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 353
+              "line": 390
             }
           },
           {
@@ -94124,7 +94124,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 354
+              "line": 391
             }
           },
           {
@@ -94141,7 +94141,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 355
+              "line": 392
             }
           },
           {
@@ -94158,7 +94158,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 356
+              "line": 393
             }
           },
           {
@@ -94175,7 +94175,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 357
+              "line": 394
             }
           },
           {
@@ -94196,7 +94196,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 360
+              "line": 397
             }
           },
           {
@@ -94216,7 +94216,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 360
+              "line": 397
             }
           }
         ],
@@ -94231,7 +94231,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 351
+        "line": 388
       }
     },
     "game::GameObjectVftable": {
@@ -94271,7 +94271,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94301,7 +94301,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94352,7 +94352,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 515
+              "line": 552
             }
           },
           {
@@ -94382,7 +94382,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94412,7 +94412,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94442,7 +94442,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94472,7 +94472,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94502,7 +94502,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94532,7 +94532,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94562,7 +94562,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94592,7 +94592,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94622,7 +94622,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94652,7 +94652,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94682,7 +94682,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94712,7 +94712,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94742,7 +94742,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94772,7 +94772,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94802,7 +94802,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94832,7 +94832,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94862,7 +94862,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94892,7 +94892,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94935,7 +94935,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 522
+              "line": 559
             }
           },
           {
@@ -94965,7 +94965,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -94995,7 +94995,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95025,7 +95025,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95055,7 +95055,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95085,7 +95085,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95115,7 +95115,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95145,7 +95145,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95175,7 +95175,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95205,7 +95205,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95235,7 +95235,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95265,7 +95265,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95295,7 +95295,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95325,7 +95325,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95355,7 +95355,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95385,7 +95385,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95415,7 +95415,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95471,7 +95471,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 532
+              "line": 569
             }
           },
           {
@@ -95501,7 +95501,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95531,7 +95531,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95561,7 +95561,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 510
+              "line": 547
             }
           },
           {
@@ -95591,7 +95591,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 540
+              "line": 577
             }
           }
         ],
@@ -95606,7 +95606,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 510
+        "line": 547
       }
     },
     "game::GameState": {
@@ -95629,7 +95629,7 @@
             "doc": null,
             "source": {
               "file_index": 47,
-              "line": 384
+              "line": 421
             }
           },
           {
@@ -95638,7 +95638,7 @@
             "doc": null,
             "source": {
               "file_index": 47,
-              "line": 385
+              "line": 422
             }
           },
           {
@@ -95647,7 +95647,7 @@
             "doc": null,
             "source": {
               "file_index": 47,
-              "line": 386
+              "line": 423
             }
           },
           {
@@ -95656,7 +95656,7 @@
             "doc": null,
             "source": {
               "file_index": 47,
-              "line": 387
+              "line": 424
             }
           },
           {
@@ -95665,7 +95665,7 @@
             "doc": null,
             "source": {
               "file_index": 47,
-              "line": 388
+              "line": 425
             }
           },
           {
@@ -95674,7 +95674,7 @@
             "doc": null,
             "source": {
               "file_index": 47,
-              "line": 389
+              "line": 426
             }
           },
           {
@@ -95683,7 +95683,7 @@
             "doc": null,
             "source": {
               "file_index": 47,
-              "line": 390
+              "line": 427
             }
           }
         ],
@@ -95745,7 +95745,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 409
+              "line": 446
             }
           },
           {
@@ -95773,7 +95773,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 412
+              "line": 449
             }
           },
           {
@@ -95818,7 +95818,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 423
+              "line": 460
             }
           },
           {
@@ -95857,7 +95857,7 @@
             "calling_convention": "system",
             "source": {
               "file_index": 47,
-              "line": 430
+              "line": 467
             }
           }
         ],
@@ -95869,7 +95869,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 383
+        "line": 420
       }
     },
     "game::GameStateFrontend": {
@@ -96606,22 +96606,90 @@
       },
       "source": {
         "file_index": 47,
-        "line": 337
+        "line": 374
       }
     },
     "game::ResourceCache": {
       "path": "game::ResourceCache",
       "visibility": "public",
-      "size": 96,
+      "size": 112,
       "alignment": 8,
       "category": "defined",
       "kind": {
         "type": "type",
-        "doc": " The resource cache shared by resource handles and game-object initialization contexts.",
+        "doc": " The resource cache shared by resource handles and game-object initialization contexts.\n\n Every reference to a resource is a handle of its own from a table of a fixed size\n ([`m_MaxNumHandles`](Self::m_MaxNumHandles)). With the table full, a request for a resource, or for\n one more reference to a loaded one, fails and leaves the caller's handle null, and the texture\n cache's path for a texture that is not loaded\n ([`TextureCacheGetTexture`](graphics_engine::render_engine::TextureCacheGetTexture)) uses that handle\n without checking it.\n\n Loading a distant place holds the old place's handles until the new one's are loaded, so the count\n peaks there: most of the handles are textures' and models'.",
+        "doc_links": [
+          {
+            "text": "Self::m_MaxNumHandles",
+            "target_kind": "item",
+            "path": "game::ResourceCache",
+            "anchor": "field-m_MaxNumHandles"
+          },
+          {
+            "text": "graphics_engine::render_engine::TextureCacheGetTexture",
+            "target_kind": "module",
+            "path": "graphics_engine::render_engine",
+            "anchor": "func-TextureCacheGetTexture"
+          }
+        ],
         "fields": [
           {
             "visibility": "private",
             "name": "_field_0",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "ResourceCacheCreateParams::m_MaxNumHandles",
+                "target_kind": "item",
+                "path": "game::ResourceCacheCreateParams",
+                "anchor": "field-m_MaxNumHandles"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 56
+            },
+            "offset": 0,
+            "size": 56,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 329
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_MaxNumHandles",
+            "doc": " The most handles out at once, from\n [`ResourceCacheCreateParams::m_MaxNumHandles`].",
+            "doc_links": [
+              {
+                "text": "ResourceCacheCreateParams::m_MaxNumHandles",
+                "target_kind": "item",
+                "path": "game::ResourceCacheCreateParams",
+                "anchor": "field-m_MaxNumHandles"
+              }
+            ],
+            "type_ref": {
+              "type": "raw",
+              "path": "u32"
+            },
+            "offset": 56,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 329
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_3c",
             "doc": null,
             "doc_links": [
               {
@@ -96637,15 +96705,15 @@
                 "type": "raw",
                 "path": "u8"
               },
-              "size": 88
+              "size": 28
             },
-            "offset": 0,
-            "size": 88,
+            "offset": 60,
+            "size": 28,
             "alignment": 1,
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 305
+              "line": 333
             }
           },
           {
@@ -96673,7 +96741,80 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 305
+              "line": 333
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_60",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 8
+            },
+            "offset": 96,
+            "size": 8,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 337
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_NumHandles",
+            "doc": " How many handles are out.",
+            "type_ref": {
+              "type": "raw",
+              "path": "u32"
+            },
+            "offset": 104,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 337
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_6c",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "Self::m_MaxNumHandles",
+                "target_kind": "item",
+                "path": "game::ResourceCache",
+                "anchor": "field-m_MaxNumHandles"
+              },
+              {
+                "text": "graphics_engine::render_engine::TextureCacheGetTexture",
+                "target_kind": "module",
+                "path": "graphics_engine::render_engine",
+                "anchor": "func-TextureCacheGetTexture"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 4
+            },
+            "offset": 108,
+            "size": 4,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 313
             }
           }
         ],
@@ -96688,7 +96829,143 @@
       },
       "source": {
         "file_index": 47,
-        "line": 302
+        "line": 325
+      }
+    },
+    "game::ResourceCacheCreateParams": {
+      "path": "game::ResourceCacheCreateParams",
+      "visibility": "public",
+      "size": 72,
+      "alignment": 8,
+      "category": "defined",
+      "kind": {
+        "type": "type",
+        "doc": " What a [`ResourceCache`] is created with (`SResourceCacheCreateParams`): its allocator, its lock, and\n how much it holds. Its tables are allocated once, at these sizes, and never grow.",
+        "doc_links": [
+          {
+            "text": "ResourceCache",
+            "target_kind": "item",
+            "path": "game::ResourceCache"
+          }
+        ],
+        "fields": [
+          {
+            "visibility": "private",
+            "name": "_field_0",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 52
+            },
+            "offset": 0,
+            "size": 52,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 306
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_MaxNumResources",
+            "doc": " The most resources the cache holds at once.",
+            "type_ref": {
+              "type": "raw",
+              "path": "u16"
+            },
+            "offset": 52,
+            "size": 2,
+            "alignment": 2,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 306
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_36",
+            "doc": null,
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 2
+            },
+            "offset": 54,
+            "size": 2,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 310
+            }
+          },
+          {
+            "visibility": "public",
+            "name": "m_MaxNumHandles",
+            "doc": " The most handles the cache has out at once. The game's cache is created with 512,000.",
+            "type_ref": {
+              "type": "raw",
+              "path": "u32"
+            },
+            "offset": 56,
+            "size": 4,
+            "alignment": 4,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 310
+            }
+          },
+          {
+            "visibility": "private",
+            "name": "_field_3c",
+            "doc": null,
+            "doc_links": [
+              {
+                "text": "ResourceCache",
+                "target_kind": "item",
+                "path": "game::ResourceCache"
+              }
+            ],
+            "type_ref": {
+              "type": "array",
+              "inner": {
+                "type": "raw",
+                "path": "u8"
+              },
+              "size": 12
+            },
+            "offset": 60,
+            "size": 12,
+            "alignment": 1,
+            "is_base": false,
+            "source": {
+              "file_index": 47,
+              "line": 300
+            }
+          }
+        ],
+        "associated_functions": [],
+        "vftable": null,
+        "singleton": null,
+        "copyable": true,
+        "cloneable": true,
+        "defaultable": false,
+        "packed": false,
+        "pinned": false
+      },
+      "source": {
+        "file_index": 47,
+        "line": 303
       }
     },
     "game::ResourceHandle": {
@@ -96723,7 +97000,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 313
+              "line": 350
             }
           },
           {
@@ -96744,7 +97021,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 317
+              "line": 354
             }
           },
           {
@@ -96764,7 +97041,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 317
+              "line": 354
             }
           }
         ],
@@ -96779,7 +97056,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 310
+        "line": 347
       }
     },
     "game::ResourceInfo": {
@@ -96809,7 +97086,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 325
+              "line": 362
             }
           },
           {
@@ -96830,7 +97107,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 320
+              "line": 357
             }
           }
         ],
@@ -96845,7 +97122,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 322
+        "line": 359
       }
     },
     "game::UpdateContexts": {
@@ -96872,7 +97149,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 377
+              "line": 414
             }
           },
           {
@@ -96889,7 +97166,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 378
+              "line": 415
             }
           },
           {
@@ -96906,7 +97183,7 @@
             "is_base": false,
             "source": {
               "file_index": 47,
-              "line": 379
+              "line": 416
             }
           }
         ],
@@ -96921,7 +97198,7 @@
       },
       "source": {
         "file_index": 47,
-        "line": 376
+        "line": 413
       }
     },
     "game_world::GameWorld": {
@@ -249213,7 +249490,7 @@
               "calling_convention": "system",
               "source": {
                 "file_index": 3,
-                "line": 416
+                "line": 418
               }
             }
           ],
@@ -252621,12 +252898,47 @@
         "game::Game_MaxGameUpdatesPerRender",
         "game::ProjectContext",
         "game::ResourceCache",
+        "game::ResourceCacheCreateParams",
         "game::ResourceHandle",
         "game::ResourceInfo",
         "game::UpdateContexts"
       ],
       "submodules": {},
       "functions": [
+        {
+          "visibility": "public",
+          "name": "ResourceCacheCreate",
+          "doc": " `ResourceCacheCreate`: allocates a cache and its tables as `params` sizes them, or returns null when\n `params` has no lock. The game's constructor creates the game's caches through it.",
+          "body": {
+            "type": "address",
+            "address": 5386339552
+          },
+          "arguments": [
+            {
+              "type": "field",
+              "name": "params",
+              "type_ref": {
+                "type": "const_pointer",
+                "inner": {
+                  "type": "raw",
+                  "path": "game::ResourceCacheCreateParams"
+                }
+              }
+            }
+          ],
+          "return_type": {
+            "type": "mut_pointer",
+            "inner": {
+              "type": "raw",
+              "path": "game::ResourceCache"
+            }
+          },
+          "calling_convention": "system",
+          "source": {
+            "file_index": 47,
+            "line": 343
+          }
+        },
         {
           "visibility": "public",
           "name": "ResourceCacheGetPointer",
@@ -252689,7 +253001,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 334
+            "line": 371
           }
         },
         {
@@ -252742,7 +253054,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 440
+            "line": 477
           }
         },
         {
@@ -252770,7 +253082,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 448
+            "line": 485
           }
         },
         {
@@ -252803,7 +253115,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 454
+            "line": 491
           }
         },
         {
@@ -252828,7 +253140,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 460
+            "line": 497
           }
         },
         {
@@ -252870,7 +253182,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 467
+            "line": 504
           }
         },
         {
@@ -252915,7 +253227,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 476
+            "line": 513
           }
         },
         {
@@ -252948,7 +253260,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 482
+            "line": 519
           }
         },
         {
@@ -252979,7 +253291,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 489
+            "line": 526
           }
         },
         {
@@ -253012,7 +253324,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 497
+            "line": 534
           }
         },
         {
@@ -253043,7 +253355,7 @@
           "calling_convention": "system",
           "source": {
             "file_index": 47,
-            "line": 503
+            "line": 540
           }
         }
       ],
