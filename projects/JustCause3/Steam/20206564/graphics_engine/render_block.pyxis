@@ -1,7 +1,8 @@
 use camera::camera::Camera;
 use graphics_engine::bfbc::BFBCContext;
 use graphics_engine::device::{Context, Device};
-use graphics_engine::graphics_engine::{HConstantBuffer_t, HContext_t, HDevice_t, HRenderSetup_t, HTextureBuffer_t, HTexture_t, HVertexDeclaration_t, RenderContext};
+use graphics_engine::graphics_engine::{HConstantBuffer_t, HContext_t, HDevice_t, HRenderSetup_t, HTextureBuffer_t, HTexture_t, HVertexDeclaration_t, HVertexProgram_t, RenderContext};
+use graphics_engine::draw::HFragmentProgram_t;
 use graphics_engine::render_pass::RenderPass;
 use graphics_engine::render_engine::{RenderBlockTypeBase, ResourceContext};
 use graphics_engine::texture::Texture;
@@ -1948,7 +1949,31 @@ impl RenderBlockTypeCarPaintMM {
 }
 
 /// The `RenderBlockGeneral` render block *type* (`NGraphicsEngine::CRenderBlockGeneral::CRenderBlockTypeGeneral`).
-pub type RenderBlockTypeGeneral;
+///
+/// Its outline program draws a model grown along its normals and in one colour, for
+/// [`RP_OUTLINE_EFFECT`](graphics_engine::render_engine::RenderPassId::RP_OUTLINE_EFFECT) and
+/// [`RP_OUTLINE_EFFECT_NO_DEPTH`](graphics_engine::render_engine::RenderPassId::RP_OUTLINE_EFFECT_NO_DEPTH).
+/// Of the vertex it reads the position and the packed normal, which a [`RenderBlockProp`] lays out
+/// alike. Its constants are, in the second vertex buffer, the world matrix and then a row whose second
+/// component is the thickness, as a share of the distance from the centre of the view to its edge, and
+/// in the second fragment buffer the colour.
+#[singleton(0x142_ED7_4B0), min_size(0x3F9)]
+pub type RenderBlockTypeGeneral {
+    /// How far an outline reaches at the full
+    /// [`OUTLINE_THICKNESS_COLOR`](RBIInfo::OUTLINE_THICKNESS_COLOR), by the measure of its program.
+    pub const OUTLINE_REACH: f32 = 0.75,
+
+    #[base]
+    pub base: RenderBlockTypeBase,
+
+    /// The vertex shader of an outline (`GeneralOutline`).
+    #[address(0x2D8)]
+    pub m_VertexShaderOutline: *mut HVertexProgram_t,
+
+    /// The pixel shader of an outline (`Outline`).
+    #[address(0x368)]
+    pub m_FragmentShaderOutline: *mut HFragmentProgram_t,
+}
 impl RenderBlockTypeGeneral {
     /// The type-level per-pass setup (the `IRenderBlockType::Setup` override). Binds the forward lighting
     /// resources through
@@ -2062,6 +2087,32 @@ impl RenderBlockTypeMeshParticle {
     /// [`LightManager::SetupForwardLightingResources`](graphics_engine::light_manager::LightManager::SetupForwardLightingResources).
     #[address(0x140_168_A60)]
     pub fn Setup(&self, render_context: *mut RenderContext);
+}
+
+/// A prop's render block (`CRenderBlockProp`, type name `"Prop"`, a
+/// [`RenderBlock`](graphics_engine::render_pass::RenderBlock)), such as the red fuel barrel's and those
+/// of the large cargo boxes. Its type has no outline program, so in the two outline-effect passes it is
+/// drawn as in any other, neither grown nor in the outline's colour.
+#[min_size(0x248)]
+pub type RenderBlockProp {
+    #[address(0x8)]
+    pub m_Vertices: *mut void,
+    /// Null for a block drawn without indices.
+    pub m_Indices: *mut void,
+
+    /// The scale of the packed vertex positions, which every draw multiplies the instance's transform by.
+    #[address(0x214)]
+    pub m_Scale: f32,
+
+    /// The most triangles a draw issues.
+    #[address(0x240)]
+    pub m_DrawPrimitiveRange: u32,
+}
+impl RenderBlockProp {
+    /// Draws the block with what its `Setup` bound: sets the constants of the pass, the world matrix among
+    /// them, and issues one draw.
+    #[address(0x140_190_9C0)]
+    pub fn Draw(&self, rc: *mut RenderContext, info: *const RBIInfo);
 }
 
 /// The `RenderBlockProp` render block *type* (`NGraphicsEngine::CRenderBlockProp::CRenderBlockTypeProp`).

@@ -1,5 +1,6 @@
 use graphics_engine::graphics_engine::HContext_t;
 use graphics_engine::graphics_engine::HDevice_t;
+use graphics_engine::graphics_engine::HVertexProgram_t;
 
 /// The primitive topology passed to the draw wrappers. The patchlist variants are tessellation
 /// control-point counts.
@@ -390,6 +391,11 @@ pub fn SetFragmentProgramConstantBufferSize(ctx: *mut HContext_t, cb_index: i32,
 /// until the next call names another.
 #[address(0x141_963_880)]
 pub fn SetFragmentProgram(ctx: *mut HContext_t, program: *mut HFragmentProgram_t);
+
+/// The vertex analogue of [`SetFragmentProgram`]: binds `program`'s vertex shader for the draws that
+/// follow. The render blocks and their types bind theirs through it in their `Setup`.
+#[address(0x141_963_760)]
+pub fn SetVertexProgram(ctx: *mut HContext_t, program: *mut HVertexProgram_t);
 
 /// The vertex analogue of [`SetFragmentProgramConstantBufferSize`], over the vertex staging array and
 /// the vertex slots' pooled buffers.
