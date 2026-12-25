@@ -972,6 +972,27 @@ impl RenderBlockLightGlow {
     pub fn Draw(&self, render_context: *mut RenderContext, info: *const RBIInfo);
 }
 
+/// The light-beam render block (`NGraphicsEngine::CRenderBlockSpotLightCone`): the visible cone of a spot
+/// light, drawn in
+/// [`RP_SPOTLIGHT_VOLUMETRICS`](graphics_engine::render_engine::RenderPassId::RP_SPOTLIGHT_VOLUMETRICS)
+/// at half the scene's size while
+/// [`enable_low_res_spot_light_volume`](graphics_engine::light_manager::enable_low_res_spot_light_volume)
+/// is set.
+pub type RenderBlockSpotLightCone;
+impl RenderBlockSpotLightCone {
+    /// Draws the cone, with everything it needs of the camera taken from the render context:
+    /// [`m_ViewProjectionF`](graphics_engine::graphics_engine::RenderContext::m_ViewProjectionF) places its
+    /// vertices through vertex `cb1` registers 0..3,
+    /// [`m_RenderCameraPosition`](graphics_engine::graphics_engine::RenderContext::m_RenderCameraPosition)
+    /// in the cone's own space goes to fragment `cb1[4]`, and the cone's transform through
+    /// [`m_View`](graphics_engine::graphics_engine::RenderContext::m_View) to fragment `cb1` registers
+    /// 6..9. The pixel shader follows the ray from the camera through the cone, and ends it at the depth
+    /// buffer. A camera inside the cone draws its far side without a depth test, and one outside its near
+    /// side with one.
+    #[address(0x140_182_7D0)]
+    pub fn Draw(&self, render_context: *mut RenderContext, info: *const RBIInfo);
+}
+
 /// The static light-sprite render block *type* (`NGraphicsEngine::CRenderBlockLights::CRenderBlockTypeLights`,
 /// registered name `"StaticLights"`): the point-light sprites `CLightManager` builds for the world's
 /// static lights, drawn as additive camera-facing quads. Each block draws its lights with one
@@ -994,6 +1015,21 @@ impl RenderBlockTypeLights {
     /// that texture's width and height. The constants also carry the intensity, the distance fade, the
     /// size-distance curve, and an animation time from the render context's accumulated frame time.
     #[address(0x140_17C_E90)]
+    pub fn Setup(&self, render_context: *mut RenderContext);
+}
+
+/// The stars' render block *type* (`NGraphicsEngine::CStarsRenderBlock::CStarsRenderBlockType`): the
+/// night sky's stars, drawn in
+/// [`RP_STARS`](graphics_engine::render_engine::RenderPassId::RP_STARS) as one non-indexed draw of a quad
+/// per star at the far plane.
+pub type StarsRenderBlockType;
+impl StarsRenderBlockType {
+    /// Binds the state and the programs the stars draw with, and stages the extent of a star's quad in
+    /// clip units in vertex `cb1[4]` and their brightness and alpha in fragment `cb1[0]`. The vertical extent
+    /// is one over 720 whatever the display, and the horizontal one is that times the display's height
+    /// over its width, from [`GetDeviceInfo`](graphics_engine::device::GetDeviceInfo). The vertex program
+    /// scales both by the star's own size.
+    #[address(0x140_3A1_6C0)]
     pub fn Setup(&self, render_context: *mut RenderContext);
 }
 
