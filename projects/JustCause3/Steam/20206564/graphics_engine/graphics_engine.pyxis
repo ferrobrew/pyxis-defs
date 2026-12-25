@@ -1,6 +1,6 @@
 use camera::camera::Camera;
 use graphics_engine::bfbc::{BFBCFrustumCullParameters, BFBCProcessState};
-use graphics_engine::device::{Device, DeviceInfo, ID3D11InputLayout};
+use graphics_engine::device::{Device, DeviceInfo, ID3D11Buffer, ID3D11InputLayout};
 use graphics_engine::draw::HFragmentProgram_t;
 use graphics_engine::render_pass::RenderStatus;
 use graphics_engine::shadow_manager::ShadowManager;
@@ -484,7 +484,16 @@ pub fn CreateDepthStencilState(context: *mut HContext_t, index: u64) -> u64;
 pub type HDevice_t;
 
 /// A constant buffer handle.
-pub type HConstantBuffer_t;
+#[min_size(0x8)]
+pub type HConstantBuffer_t {
+    pub m_Buffer: ID3D11Buffer,
+}
+
+/// A handle of a buffer that shaders read as a texture.
+#[min_size(0x8)]
+pub type HTextureBuffer_t {
+    pub m_Buffer: ID3D11Buffer,
+}
 
 /// A D3D11 rasterizer viewport (`D3D11_VIEWPORT`): the screen-space output rectangle the rasterizer
 /// maps NDC into and clips to, plus its depth range.

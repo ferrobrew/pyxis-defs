@@ -2,7 +2,7 @@ use camera::camera::Camera;
 use graphics_engine::graphics_engine::{HRenderSetup_t, RenderContext, ShadowCascades};
 use graphics_engine::render_pass::RenderPass;
 use graphics_engine::texture::Texture;
-use types::math::Matrix4;
+use types::math::{Matrix4, Vector3};
 
 /// The per-parity render-pass settings of one shadow frustum (`SShadowRenderPassSettings`): which
 /// atlas slices its dynamic and static passes draw into.
@@ -222,4 +222,24 @@ impl ShadowManager {
     /// delays after it). Returns whether a staggering fit the atlas's slices.
     #[address(0x140_18A_3E0)]
     pub fn PickUpdatePattern(&self, cascade_count: i32, spot_count: i32, levels: *mut i32, delays: *mut i32) -> bool;
+}
+
+/// The planes that the casters of each shadow pass are culled with (`NGraphicsEngine::CCullGeometry`). The shadow
+/// manager holds one for each frame parity, and the culls of the models, the terrain, and the plants take a pass's
+/// planes from it. Only the counts are mapped.
+#[min_size(0x20)]
+pub type CullGeometry {
+    /// How many planes a sun cascade has of its own box: the first of each pass, the four sides.
+    pub const CASCADE_SIDES: i32 = 4,
+
+    /// How many planes each shadow pass has.
+    pub m_NumberOfCullPlanes: [i32; 8],
+}
+impl CullGeometry {
+    /// Writes the planes of shadow pass `pass`. The first four are the sides of `shadow_camera`, which draws it. A
+    /// spot's pass (`spot`) gets its two ends besides. For a sun cascade, planes follow that `camera`'s
+    /// field makes when it is drawn out along `light`: they drop the casters whose shadows that camera cannot see.
+    /// `corners` is a table for the box tests. What `cascade` is for is not traced.
+    #[address(0x140_178_180)]
+    pub fn GeneratePlanes(&mut self, pass: u32, spot: bool, light: *const Vector3, camera: *const Camera, shadow_camera: *const Camera, corners: *const void, cascade: *mut i32);
 }

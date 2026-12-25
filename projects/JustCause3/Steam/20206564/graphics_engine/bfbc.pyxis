@@ -105,6 +105,29 @@ pub type BFBCCallback = fn(bfbc: *mut BFBCContext, count: i32, user: *mut void, 
 #[address(0x141_E47_E40)]
 pub fn BFBCProcess(bfbc: *mut BFBCContext, count: u32, process_functions: *const BFBCProcessFunction, parameters: *const BFBCProcessParameter, states: *mut *mut BFBCProcessState, occluder_mask: u16, user: *mut void, callback: BFBCCallback, stats: *mut BFBCStat);
 
+/// One box of a cull world (`SBFBCAABB`), as [`BFBCProcess`] tests it.
+#[size(0x20), align(16), copyable]
+pub type BFBCAABB {
+    /// The lowest corner.
+    pub m_Min: Vector3,
+    /// What the box's word starts from in every cull.
+    pub m_Flags: u32,
+    /// The highest corner.
+    pub m_Max: Vector3,
+}
+
+/// The most boxes [`BFBCProcess`] tests in one batch.
+pub const BFBC_BATCH_BOXES: u32 = 512;
+/// The bit a test sets in the word of a box it culls.
+pub const BFBC_CULLED: u32 = 1;
+
+/// The frustum test ([`E_BFBC_PROCESSFUNCTION_FRUSTUM_CULL`](BFBCProcessFunction::E_BFBC_PROCESSFUNCTION_FRUSTUM_CULL))
+/// of one batch of at most [`BFBC_BATCH_BOXES`] boxes: tests each of the `count` boxes against every frustum of
+/// `parameters` and sets [`BFBC_CULLED`] in the word in `flags` of one that a frustum culls. A box whose
+/// word has the bit already is not tested. `state` may be null. Several threads can run it at once.
+#[address(0x141_E45_E30)]
+pub fn BFBCProcessFrustumCull(parameters: *const BFBCFrustumCullParameters, boxes: *const BFBCAABB, count: i32, state: *mut BFBCProcessState, flags: *mut u32);
+
 /// Builds a six-plane camera cull frustum into `out` from a row-major view matrix and projection
 /// matrix: it multiplies them and extracts the planes from the product (Gribb–Hartmann), so the
 /// result is independent of the projection's handedness and depth convention.

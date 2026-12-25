@@ -274,6 +274,13 @@ pub type RenderPass {
     #[address(0x840)]
     pub ExternalCamera: *mut Camera,
 
+    /// The camera whose frustum planes the pass puts in its context's global constants when it has no
+    /// [`ExternalCamera`](Self::ExternalCamera), or null for the render camera's. It draws with the render
+    /// camera all the same. The terrain passes have the terrain system's
+    /// ([`STerrainPatchSystem::m_TerrainCamera`](graphics_engine::render_engine::STerrainPatchSystem::m_TerrainCamera)).
+    #[address(0x848)]
+    pub m_FrustumCamera: *const Camera,
+
     /// The spinlock serializing [`SortList`](Self::SortList) against concurrent callers
     /// (the render-engine sort task and the lazy sort in [`DoDraw`](Self::DoDraw)).
     #[address(0x858)]
@@ -335,6 +342,13 @@ impl RenderPass {
     /// position, and the parity-buffered shadow matrices. Static.
     #[address(0x140_187_430)]
     pub fn SetRenderContextCamera(ctx: *mut RenderContext, camera: *const Camera) -> u64;
+
+    /// Replaces the frustum planes in the render context
+    /// ([`RenderContext::m_FrustumPlanes`](graphics_engine::graphics_engine::RenderContext::m_FrustumPlanes)) with
+    /// those of `camera`. [`Draw`](Self::Draw) calls it after [`SetRenderContextCamera`](Self::SetRenderContextCamera)
+    /// with [`m_FrustumCamera`](Self::m_FrustumCamera), or the render camera for a pass without one. Static.
+    #[address(0x140_173_BC0)]
+    pub fn SetRenderContextFrustum(ctx: *mut RenderContext, camera: *const Camera);
 
     /// The per-pass half of the list rotation, driven by the per-frame `CKeep1000Frames` call in the
     /// `CGraphicsEngine::Draw` prologue: points `m_CurrentAddList` at the new parity's list, the draw

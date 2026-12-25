@@ -1,4 +1,5 @@
 use camera::camera::Camera;
+use graphics_engine::bfbc::{BFBCContext, BFBCResult};
 
 /// The water patch manager (`CWaterPatchManager`, a `Base::CSingle` singleton): owns the water
 /// reflection pipeline (the distant backdrop, atmosphere, cloud, mesh, and distant-light
@@ -30,3 +31,20 @@ impl WaterPatchManager {
     #[address(0x140_33C_D00)]
     pub fn UpdateReflectionCamera(&mut self);
 }
+
+/// The cull world of the water boxes, the still water that is not the sea: one box for each, whose user data is the
+/// water box. Null until the first is made.
+#[address(0x142_EF5_2B8)]
+pub extern water_box_bfbc: *mut BFBCContext;
+
+/// Culls the water boxes with `camera` (`NWater::WaterBoxAddToRenderBFBC`): builds a frustum from its view and
+/// projection, runs [`BFBCProcess`](graphics_engine::bfbc::BFBCProcess) over [`water_box_bfbc`] with the frustum
+/// test alone, and has [`BFBCCallbackWaterBox`] add the ones that pass. The landscape manager calls it once a
+/// frame with the camera manager's active camera.
+#[address(0x140_368_B80)]
+pub fn WaterBoxAddToRenderBFBC(camera: *const Camera);
+
+/// Adds the water boxes in `results` to the water's render passes (`NWater::BFBCCallbackWaterBox`). A
+/// [`BFBCCallback`](graphics_engine::bfbc::BFBCCallback) that ignores `user`.
+#[address(0x140_354_E40)]
+pub fn BFBCCallbackWaterBox(bfbc: *mut BFBCContext, count: i32, user: *mut void, results: *const BFBCResult);

@@ -1,11 +1,11 @@
 use camera::camera::Camera;
 use graphics_engine::bfbc::BFBCContext;
 use graphics_engine::device::{Context, Device};
-use graphics_engine::graphics_engine::{HConstantBuffer_t, HContext_t, HDevice_t, HRenderSetup_t, HTexture_t, HVertexDeclaration_t, RenderContext};
+use graphics_engine::graphics_engine::{HConstantBuffer_t, HContext_t, HDevice_t, HRenderSetup_t, HTextureBuffer_t, HTexture_t, HVertexDeclaration_t, RenderContext};
 use graphics_engine::render_pass::RenderPass;
 use graphics_engine::render_engine::{RenderBlockTypeBase, ResourceContext};
 use graphics_engine::texture::Texture;
-use types::math::{Matrix4, Vector3};
+use types::math::{Matrix4, Vector3, Vector4};
 
 /// A 3x4 skinning-palette bone matrix. The layout differs per render block (empirically, by the
 /// block's vertex format/shader variant): some blocks store four 3-float columns with the
@@ -2011,4 +2011,52 @@ impl RenderBlockRoadJunction {
     /// [`LightManager::SetupForwardLightingResources`](graphics_engine::light_manager::LightManager::SetupForwardLightingResources).
     #[address(0x140_16C_420)]
     pub fn Setup(&self, render_context: *mut RenderContext, sort_id: u64, change: u64);
+}
+
+/// The render block type that picks the plants a frame draws on the GPU
+/// (`NGraphicsEngine::CRenderBlockVegUpdate::CRenderBlockVegUpdateType`). Its one block draws in
+/// [`PRE_RP_VEGETATION_UPDATE`](graphics_engine::render_engine::RenderPassId::PRE_RP_VEGETATION_UPDATE): from the
+/// patches the vegetation system added for the frame, it tests every plant against the frusta of the camera, the
+/// sun-shadow passes, and the reflective-shadow passes, and writes the ones that pass, with their draw
+/// arguments, to buffers that the vegetation passes draw from. Only what the frusta come from is mapped.
+#[singleton(0x142_EF5_268), min_size(0x280)]
+pub type RenderBlockTypeVegUpdate {
+    /// The planes of the frusta, uploaded each frame: [`VegCullPlane`]s, the camera's six first.
+    #[address(0x160)]
+    pub m_CullPlanes: *mut HTextureBuffer_t,
+
+    /// The constants of the update, uploaded each frame: they start as [`VegUpdateConstants`] does.
+    #[address(0x248)]
+    pub m_Constants: *mut HConstantBuffer_t,
+}
+impl RenderBlockTypeVegUpdate {
+    /// Uploads the frame's constants and planes, just before the update is dispatched: the camera's from the
+    /// camera manager's active camera, the shadow passes' from the shadow managers. `instances` is how many
+    /// plants the patches hold.
+    #[address(0x140_34D_960)]
+    pub fn SetupPerFrameData(&self, ctx: *mut HContext_t, instances: u32, frame: u32);
+}
+
+/// A plane of a frustum as the plants are tested against it: a box is outside when the dot products of its
+/// lowest and highest corners with the two normals add up to more than the distance.
+/// [`Camera::m_AABNormal`](camera::camera::Camera::m_AABNormal) holds the two of plane `i` at `2 * i`, and
+/// [`Camera::m_Distance`](camera::camera::Camera::m_Distance) its distance.
+#[size(0x1C), align(4), copyable]
+pub type VegCullPlane {
+    pub m_Distance: f32,
+    pub m_NormalMin: Vector3,
+    pub m_NormalMax: Vector3,
+}
+
+/// The start of the constants of [`RenderBlockTypeVegUpdate`].
+#[min_size(0xF0), align(4), copyable]
+pub type VegUpdateConstants {
+    /// Where the camera is.
+    pub m_CameraPosition: Vector3,
+
+    /// The camera's [`m_AABNormal`](camera::camera::Camera::m_AABNormal), with its
+    /// [`m_Distance`](camera::camera::Camera::m_Distance) in the fourth components of the first six and zero in the
+    /// rest.
+    #[address(0x30)]
+    pub m_AABNormal: [Vector4; 12],
 }
