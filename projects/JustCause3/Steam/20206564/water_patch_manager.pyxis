@@ -48,3 +48,12 @@ pub fn WaterBoxAddToRenderBFBC(camera: *const Camera);
 /// [`BFBCCallback`](graphics_engine::bfbc::BFBCCallback) that ignores `user`.
 #[address(0x140_354_E40)]
 pub fn BFBCCallbackWaterBox(bfbc: *mut BFBCContext, count: i32, user: *mut void, results: *const BFBCResult);
+
+/// The height of the water's surface at the active camera, with its waves
+/// (`NWater::s_WaterLevelCachedAtCamera`): the level of the sea, or of the water box the camera is over, plus the
+/// height of the wave there. `CGameCameraManager::UpdateRender` writes it once a frame, after the camera's.
+#[address(0x142_D4C_0E4)]
+pub extern water_level_at_camera: f32;
+/// [`water_level_at_camera`] without the waves (`NWater::s_CachedAverageWaterLevelAtCamera`), written with it.
+#[address(0x142_D4C_0E0)]
+pub extern average_water_level_at_camera: f32;

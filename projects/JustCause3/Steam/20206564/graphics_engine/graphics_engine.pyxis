@@ -684,8 +684,11 @@ pub type ShadowCascades {
 /// aniso field).
 #[copyable]
 pub bitflags RenderContextFlags: u8 {
-    /// The camera is underwater. The depth-of-field composite selects its underwater shader family
-    /// when set.
+    /// The camera is underwater
+    /// ([`PostEffectsManager::IsUnderWater`](graphics_engine::post_effects::PostEffectsManager::IsUnderWater)).
+    /// When it is set, the clustered lighting draws with its full program, which adds the fog of the water
+    /// to what lies below the surface, the depth-of-field composite with its underwater shader family, and
+    /// the lens flare of the sun not at all.
     m_CameraUnderwater = 0b0000_0001,
     /// Soft particles are enabled, copied from the graphics engine.
     m_UseSoftParticles = 0b0000_0010,

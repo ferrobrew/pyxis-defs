@@ -1,0 +1,32 @@
+/// The landscape manager (`CLandscapeManager`, a `Base::CSingle` singleton), which owns the atmosphere, the
+/// terrain, and the vegetation.
+#[singleton(0x142_F15_648), min_size(0x128)]
+pub type LandscapeManager {
+    #[address(0x120)]
+    pub m_Atmosphere: *mut Atmosphere,
+}
+
+/// The sky, the weather, and the fog of the world (`CAtmosphere`).
+#[min_size(0x518)]
+pub type Atmosphere {
+    #[address(0x420)]
+    pub m_Fog: FogManager,
+}
+
+/// The fog of the air and of the water (`CFogManager`). `CFogManager::Update` hands both to the render engine
+/// once a frame, which stages the water's among its fragment constants: the colour in row 13, whose last
+/// component is the density, and the colour's direction in row 44.
+#[size(0xF8), align(8)]
+pub type FogManager {
+    /// The colour of the water's fog while the camera is above the water, waves and all. Black in the shipped
+    /// environments.
+    #[address(0xC0)]
+    pub m_WaterFogAboveColor: [f32; 3],
+    /// The colour of the water's fog while the camera is under it.
+    pub m_WaterFogBelowColor: [f32; 3],
+    pub m_LatestAirFogColor: [f32; 3],
+    /// Whichever of the two colours of the water's fog the last update chose.
+    pub m_LatestWaterFogColor: [f32; 3],
+    /// What the colours are multiplied by for the scene's range of light.
+    pub m_HdrMultiplier: f32,
+}
