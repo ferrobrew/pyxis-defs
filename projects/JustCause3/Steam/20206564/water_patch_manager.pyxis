@@ -30,6 +30,14 @@ impl WaterPatchManager {
     /// camera and sets its aspect ratio from the camera manager.
     #[address(0x140_33C_D00)]
     pub fn UpdateReflectionCamera(&mut self);
+
+    /// Whether the camera is below the surface of the water: the WaveWorks ocean's
+    /// [`m_UnderWater`](graphics_engine::render_block::NvWaterHighEndRenderBlock::m_UnderWater) while it is in use,
+    /// and whether the active camera is below the open sea otherwise. `CFogManager::Update` picks the colours of the
+    /// fog by it, `CSkyGradient::UpdateRender` draws the underwater gradient, and the ground haze and the characters'
+    /// final pose read it too.
+    #[address(0x140_33C_DD0)]
+    pub fn IsCameraBelowWaterLevel(&self) -> bool;
 }
 
 /// The cull world of the water boxes, the still water that is not the sea: one box for each, whose user data is the

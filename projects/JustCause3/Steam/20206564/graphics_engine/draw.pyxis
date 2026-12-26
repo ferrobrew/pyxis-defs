@@ -213,6 +213,19 @@ pub fn EndDraw(ctx: *mut HContext_t);
 #[address(0x141_967_2B0)]
 pub fn ResolveSurface(ctx: *mut HContext_t, params: *mut void);
 
+/// Which triangles the rasterizer leaves out, by the way their corners wind on the screen.
+#[copyable]
+pub enum CullFace: i32 {
+    CULLFACE_NONE = 0x1,
+    CULLFACE_FRONT = 0x2,
+    CULLFACE_BACK = 0x3,
+}
+
+/// Sets which triangles the rasterizer leaves out, for the draws after it. Like the other state setters it only
+/// notes the state, which the next draw or `FlushContext` binds.
+#[address(0x141_966_AB0)]
+pub fn SetCullFace(ctx: *mut HContext_t, face: CullFace);
+
 /// Sets the scissor-enable bit of the context's current rasterizer-state key, which becomes `D3D11_RASTERIZER_DESC::ScissorEnable` when the state object for that key is
 /// created. The key is looked up (and the object created on first use) by the render-state flush that
 /// precedes every draw, so the change takes effect from the next draw on. Only the enable flag lives
